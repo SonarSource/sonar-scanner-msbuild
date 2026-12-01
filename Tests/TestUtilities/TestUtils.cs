@@ -344,7 +344,7 @@ public static class TestUtils
         {
             File.Exists(source).Should().BeTrue($"the test folders need the repository's {Path.GetFileName(source)}.");
         }
-        var root = Path.Combine(Path.GetTempPath(), "SonarScannerMSBuildTests", Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(ResolveSymbolicLinks(Path.GetTempPath()), "SonarScannerMSBuildTests", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         foreach (var source in sources)
         {
@@ -359,6 +359,25 @@ public static class TestUtils
                 yield return directory;
             }
         }
+    }
+
+    /// <summary>
+    /// On macOS, the temp folder is under /var, which is a symbolic link to /private/var. Directory.GetCurrentDirectory() and child processes report the resolved path,
+    /// so the test folders must use it too, otherwise paths computed by the product code do not match the expected test folder paths.
+    /// </summary>
+    private static string ResolveSymbolicLinks(string path)
+    {
+#if NET
+        var directory = new DirectoryInfo(Path.TrimEndingDirectorySeparator(Path.GetFullPath(path)));
+        if (directory.Parent is null)
+        {
+            return directory.FullName;
+        }
+        var resolved = new DirectoryInfo(Path.Combine(ResolveSymbolicLinks(directory.Parent.FullName), directory.Name));
+        return resolved.ResolveLinkTarget(returnFinalTarget: true)?.FullName ?? resolved.FullName;
+#else
+        return path;    // .NET Framework only runs on Windows, where the temp folder is not a symbolic link.
+#endif
     }
 
     private static void ExtractResourceToFile(string resourceName, string filePath)
