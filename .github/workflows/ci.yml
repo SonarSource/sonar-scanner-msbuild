@@ -246,15 +246,15 @@ jobs:
           ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Install tools
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        uses: SonarSource/mise-action-wrapper@f6366c8008c13fbd4fde80b3640dff1fd4af1660 # 2.1.0
         # Installing multiple dotnet SDK side-by-side versions concurrently races on mise's
         env:
           MISE_JOBS: "1"
         with:
-          cache: true
           tool_versions: |
             dotnet 11.0.100 10 9
             powershell-core 7.5.4
+          persist_github_token: false
 
       - name: Make dotnet discoverable at the well-known Linux path
         run: sudo ln -sfn "$(command -v dotnet)" /usr/local/bin/dotnet
