@@ -31,6 +31,17 @@ public class ScannerEngineInput
     private const string SonarScannerAppVersion = "sonar.scanner.appVersion";
     private const string SonarScannerAppValue = "ScannerMSBuild";
     private const string SonarScannerBootstrapStartTime = "sonar.scanner.bootstrapStartTime";
+
+    // Credentials that are not part of SonarProperties.SensitivePropertyKeys (which also drives log redaction and the masked troubleshooting file).
+    // They are only filtered out of the export.
+    private static readonly string[] AdditionalExportSensitiveKeys =
+    [
+        "sonar.scanner.proxyUser",
+        "sonar.scanner.proxyPassword",
+        "sonar.scanner.keystorePassword",
+        "javax.net.ssl.keyStorePassword"
+    ];
+
     private readonly AnalysisConfig config;
 
     private readonly HashSet<string> moduleKeys = [];
@@ -52,6 +63,22 @@ public class ScannerEngineInput
         foreach (var property in scannerProperties)
         {
             result.Add(property.Key, ProcessRunnerArguments.ContainsSensitiveData(property.Key) || ProcessRunnerArguments.ContainsSensitiveData(property.Value) ? "***" : property.Value);
+        }
+        return result;
+    }
+
+    // Properties are dropped, not masked, because the export is meant to be used as scanner engine input (see PostProcessor.ExportScannerEngineInput).
+    // A property is dropped when its key or its value contains a sensitive marker, so credentials embedded in a value (-D options in sonar.scanner.javaOpts)
+    // are caught too. Dropping a harmless property that mentions a marker is the safe side of this trade-off.
+    public ScannerEngineInput CloneForExport()
+    {
+        var result = new ScannerEngineInput(config);
+        // The constructor seeds the mandatory sonar.scanner.app properties. Start empty so they go through the same filter as every other property.
+        result.scannerProperties.Clear();
+        result.moduleKeys.UnionWith(moduleKeys);
+        foreach (var property in scannerProperties.Where(x => !ContainsExportSensitiveData(x.Key) && !ContainsExportSensitiveData(x.Value)))
+        {
+            result.Add(property.Key, property.Value);
         }
         return result;
     }
@@ -129,6 +156,10 @@ public class ScannerEngineInput
 
     internal void Add(string keyPrefix, string keySuffix, IEnumerable<string> values) =>
         Add(keyPrefix, keySuffix, ToMultiValueProperty(values));
+
+    private static bool ContainsExportSensitiveData(string value) =>
+        ProcessRunnerArguments.ContainsSensitiveData(value)
+        || AdditionalExportSensitiveKeys.Any(x => value.IndexOf(x, StringComparison.OrdinalIgnoreCase) >= 0);
 
     private void Add(string key, IEnumerable<FileInfo> paths) =>
         Add(key, paths.Select(x => x.FullName));
