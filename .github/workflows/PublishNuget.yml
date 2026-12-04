@@ -32,7 +32,7 @@ jobs:
       PACKAGE_NAME: sonar-scanner-${{ inputs.version }}.nupkg
     steps:
       - name: Install tools
-        uses: step-security/mise-action@0b7e97d1c09b90582cd9b8298da4c13f6b273d5b # v5.3.0
+        uses: SonarSource/mise-action-wrapper@v2
         with:
           cache: true
           tool_versions: |
