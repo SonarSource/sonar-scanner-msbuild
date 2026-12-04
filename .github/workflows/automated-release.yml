@@ -113,7 +113,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install tools
-        uses: SonarSource/mise-action-wrapper@f6366c8008c13fbd4fde80b3640dff1fd4af1660 # 2.1.0
+        uses: SonarSource/mise-action-wrapper@v2
         with:
           tool_versions: |
             powershell-core 7.6.1

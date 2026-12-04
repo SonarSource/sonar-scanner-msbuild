@@ -246,7 +246,7 @@ jobs:
           ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Install tools
-        uses: SonarSource/mise-action-wrapper@f6366c8008c13fbd4fde80b3640dff1fd4af1660 # 2.1.0
+        uses: SonarSource/mise-action-wrapper@v2
         # Installing multiple dotnet SDK side-by-side versions concurrently races on mise's
         env:
           MISE_JOBS: "1"
