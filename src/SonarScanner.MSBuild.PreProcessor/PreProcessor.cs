@@ -84,8 +84,11 @@ public class PreProcessor
         var jreResolver = factory.CreateJreResolver(client, localSettings.UserHome);
         var resolvedJavaExePath = await jreResolver.ResolvePath(localSettings);
 
-        var scannerEngineJarPath = await factory.CreateEngineResolver(client, localSettings.UserHome).ResolvePath(localSettings);
-        if (scannerEngineJarPath is null)
+        // In dump mode no engine is launched, so it is not resolved and a missing engine is not an error. The mode is triggered by the presence of the key,
+        // an unusable value is reported by the PostProcessor when it writes the file. The JRE is still resolved as in a regular run.
+        var dumpToFile = localSettings.TryGetSetting(SonarProperties.DumpToFile, out _);
+        var scannerEngineJarPath = dumpToFile ? null : await factory.CreateEngineResolver(client, localSettings.UserHome).ResolvePath(localSettings);
+        if (!dumpToFile && scannerEngineJarPath is null)
         {
             runtime.LogError(Resources.ERR_ScannerEngineDownloadFailed);
             return false;

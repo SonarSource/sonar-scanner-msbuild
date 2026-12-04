@@ -209,6 +209,21 @@ public partial class PreProcessorTests
     }
 
     [TestMethod]
+    public async Task Execute_DumpToFile_SkipsEngineAndPersistsPath()
+    {
+        using var context = new Context(TestContext);
+        context.Factory.EngineResolver.ResolvePath(null).ReturnsForAnyArgs((string)null);
+        var path = Path.Combine(context.WorkingDir, "export.json");
+
+        (await context.Execute(CreateArgs().Append($"/d:{SonarProperties.DumpToFile}={path}"))).Should().BeTrue();
+
+        await context.Factory.EngineResolver.DidNotReceiveWithAnyArgs().ResolvePath(null);
+        var config = context.AssertAnalysisConfig(2);
+        config.EngineJarPath.Should().BeNull();
+        AssertExpectedLocalSetting(config, SonarProperties.DumpToFile, path);
+    }
+
+    [TestMethod]
     public async Task Execute_EndToEnd_ScannerEngineDownloadFails()
     {
         using var context = new Context(TestContext);

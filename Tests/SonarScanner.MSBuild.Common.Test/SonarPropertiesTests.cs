@@ -42,6 +42,7 @@ public class SonarPropertiesTests
         SonarProperties.JavaExePath,
         SonarProperties.SkipJreProvisioning,
         SonarProperties.EngineJarPath,
+        SonarProperties.DumpToFile,
         SonarProperties.HostUrl,
         SonarProperties.SonarCloudUrl,
         SonarProperties.ApiBaseUrl,
