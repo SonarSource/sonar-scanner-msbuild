@@ -27,17 +27,17 @@ runs:
   using: composite
   steps:
     - name: Install Java, Maven, .NET and Node
-      uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      uses: SonarSource/mise-action-wrapper@v2
       # Installing multiple dotnet SDK side-by-side versions concurrently races on mise.
       env:
         MISE_JOBS: "1"
       with:
-        cache: true
         tool_versions: |
           java temurin-21
           maven 3.9.15
           dotnet 11.0.100 10 9 8
           node 24
+        persist_github_token: false
 
     - name: Download Binaries artifact
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2

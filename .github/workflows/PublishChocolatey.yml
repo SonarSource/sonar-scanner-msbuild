@@ -32,11 +32,11 @@ jobs:
       NET_PACKAGE: sonar-scanner-${{ inputs.version }}-net.nupkg
     steps:
       - name: Install tools
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        uses: SonarSource/mise-action-wrapper@v2
         with:
-          cache: true
           tool_versions: |
             dotnet 11.0.100
+          persist_github_token: false
 
       - name: Get secrets
         id: secrets
