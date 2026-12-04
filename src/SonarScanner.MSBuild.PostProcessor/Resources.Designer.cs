@@ -61,6 +61,15 @@ namespace SonarScanner.MSBuild.PostProcessor {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Could not write Scanner Engine Input to '{0}'. Check that the path is valid, its parent directory exists, and you have write permission.
+        /// </summary>
+        internal static string ERROR_WritingScannerEngineInput {
+            get {
+                return ResourceManager.GetString("ERROR_WritingScannerEngineInput", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to SonarScanner for .NET End Step.
         /// </summary>
         internal static string AssemblyDescription {

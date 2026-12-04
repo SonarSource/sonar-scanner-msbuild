@@ -713,6 +713,51 @@ public class ScannerEngineInputTest
         reader.AssertProperty("sonar.unsafe.value", "***");
     }
 
+    public static IEnumerable<object[]> SensitiveProperties() =>
+        SonarProperties.SensitivePropertyKeys
+            .Concat(["sonar.scanner.proxyUser", "sonar.scanner.proxyPassword", "sonar.scanner.keystorePassword", "javax.net.ssl.keyStorePassword"])
+            .Select(x => new object[] { x });
+
+    [TestMethod]
+    [DynamicData(nameof(SensitiveProperties))]
+    public void CloneForExport_RemovesSensitiveKeysAndValues(string sensitiveKey)
+    {
+        var sut = new ScannerEngineInput(new AnalysisConfig());
+        var embeddedValue = $"-D{sensitiveKey.ToUpperInvariant()}=test-value";
+        sut.AddUserSettings(new ListPropertiesProvider([
+            new(sensitiveKey.ToUpperInvariant(), "test-value"),
+            new("sonar.scanner.javaOpts", embeddedValue),
+            new("safe.key", "safe value")
+        ]));
+        var original = sut.ToString();
+
+        var reader = new ScannerEngineInputReader(sut.CloneForExport().ToString());
+
+        reader.AssertPropertyDoesNotExist(sensitiveKey.ToUpperInvariant());
+        reader.AssertPropertyDoesNotExist("sonar.scanner.javaOpts");
+        reader.AssertProperty("safe.key", "safe value");
+        sut.ToString().Should().Be(original);
+    }
+
+    [TestMethod]
+    public void CloneForExport_RemovesSensitiveBootstrapProperty()
+    {
+        var sut = new ScannerEngineInput(new AnalysisConfig());
+        sut.AddUserSettings(new ListPropertiesProvider([new("sonar.scanner.app", "sonar.token=test-value")]));
+
+        new ScannerEngineInputReader(sut.CloneForExport().ToString()).AssertPropertyDoesNotExist("sonar.scanner.app");
+    }
+
+    [TestMethod]
+    public void CloneForExport_PreservesModulesAndSafeProperties()
+    {
+        var root = Path.Combine(TestUtils.DriveRoot(), "Project");
+        var sut = new ScannerEngineInput(new AnalysisConfig { SonarOutputDir = root, SonarProjectKey = "ProjectKey" });
+        sut.AddProject(CreateProjectData("Name", "DB2E5521-3172-47B9-BA50-864F12E6DFFF", new FileInfo(Path.Combine(root, "Project.csproj")), false, [], null, null, ProjectLanguages.CSharp));
+
+        sut.CloneForExport().ToString().Should().Be(sut.ToString());
+    }
+
     private static ProjectData CreateProjectData(string name,
                                                  string projectId,
                                                  FileInfo fullFilePath,

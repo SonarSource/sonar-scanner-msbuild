@@ -53,6 +53,33 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ScannerEngineTest {
 
   @Test
+  void dumpToFileExportsInputWithoutLaunchingEngine() throws IOException {
+    var context = AnalysisContext.forServer("Empty");
+    ORCHESTRATOR.getServer().provisionProject(context.projectKey, context.projectKey);
+    var exportPath = context.projectDir.resolve("export.json").toAbsolutePath();
+    context.begin
+      .setProperty("sonar.scanner.internal.dumpToFile", exportPath.toString())
+      .setProperty("sonar.scanner.skipJreProvisioning", "true")
+      .setProperty("sonar.buildString", "exported value");
+
+    assertThat(context.begin.execute(ORCHESTRATOR).isSuccess()).isTrue();
+    assertThat(context.build.execute().isSuccess()).isTrue();
+    var endResult = context.end.execute(ORCHESTRATOR, false);
+    assertThat(endResult.isSuccess()).isTrue();
+    // Asserted on the logs, not on the server: report processing is asynchronous, so an empty list of analyses alone would not prove that no report was submitted.
+    assertThat(endResult.getLogsLines(x -> x.contains("More about the report processing at"))).isEmpty();
+
+    try (var reader = java.nio.file.Files.newBufferedReader(exportPath)) {
+      var input = new com.google.gson.Gson().fromJson(reader, com.sonar.it.scanner.msbuild.utils.ScannerEngineInput.class);
+      assertThat(input.scannerProperties())
+        .extracting(x -> tuple(x.key(), x.value()))
+        .contains(tuple("sonar.buildString", "exported value"));
+      assertThat(input.scannerProperties()).extracting(x -> x.key()).doesNotContain("sonar.token", "sonar.login", "sonar.password");
+    }
+    assertThat(TestUtils.newWsClient(ORCHESTRATOR).projectAnalyses().search(new SearchRequest().setProject(context.projectKey)).getAnalysesList()).isEmpty();
+  }
+
+  @Test
   void scannerInput_UTF8() {
     var context = AnalysisContext.forServer(Paths.get("ScannerEngine", "UTF8Filenames_äöü").toString());
     context.begin

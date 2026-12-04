@@ -120,12 +120,17 @@ public class ScannerCommand extends BaseCommand<ScannerCommand> {
   }
 
   public BuildResult execute(Orchestrator orchestrator) {
+    return execute(orchestrator, true);
+  }
+
+  // waitForTaskProcessing is false when the end step does not submit a report (e.g. dumpToFile), as there is no Compute Engine task to wait for.
+  public BuildResult execute(Orchestrator orchestrator, boolean waitForTaskProcessing) {
     var command = createCommand(orchestrator);
     var result = new BuildResult();
     LOG.info("Scanner command start: '{}' in {}", command.toCommandLine(), command.getDirectory());
     result.addStatus(CommandExecutor.create().execute(command, new StreamConsumer.Pipe(result.getLogsWriter()), timeout.miliseconds));
     LOG.info("Scanner command finish: '{}' in {}", command.toCommandLine(), command.getDirectory());
-    if (step == Step.end) {
+    if (step == Step.end && waitForTaskProcessing) {
       if (orchestrator == null) {
         CloudUtils.waitForTaskProcessing(result.getLogs());
       } else if (result.isSuccess()) {

@@ -402,6 +402,61 @@ public class PostProcessorTests
 #endif
     }
 
+    [TestMethod]
+    public void PostProc_DumpToFile_ExportsAfterCoverageAndTelemetryWithoutEngine()
+    {
+        SubstituteSettings(true);
+        var path = Path.Combine(settings.AnalysisBaseDirectory, "export.json");
+        config.LocalSettings = [new(SonarProperties.DumpToFile, path)];
+        scannerEngineInput.Add("sonar", "token", "test-value");
+        scannerEngineInput.Add("safe", "key", "safe value");
+        string telemetryOutputPathAtExport = null;
+        var coverageTelemetryLoggedAtExport = false;
+        runtime.File.When(x => x.WriteAllText(path, Arg.Any<string>())).Do(
+            _ =>
+            {
+                telemetryOutputPathAtExport = runtime.Telemetry.OutputPath;
+                coverageTelemetryLoggedAtExport = runtime.Telemetry.Messages.ContainsKey("dotnetenterprise.s4net.endstep.coverage_conversion");
+            });
+
+        Execute().Should().BeTrue();
+
+        engine.DidNotReceiveWithAnyArgs().Execute(null, null, null);
+        telemetryOutputPathAtExport.Should().Be(settings.SonarOutputDirectory, "telemetry must be written before the export");
+        coverageTelemetryLoggedAtExport.Should().BeTrue("coverage processing must complete before the export");
+        runtime.Telemetry.OutputPath.Should().Be(settings.SonarOutputDirectory);
+        AssertProcessCoverageReportsCalledIfNetFramework();
+        runtime.File.Received(1).WriteAllText(path, Arg.Is<string>(x => x == scannerEngineInput.CloneForExport().ToString()));
+        runtime.File.Received(1).WriteAllText(
+            Path.Combine(settings.SonarOutputDirectory, "ScannerEngineInput.json"),
+            Arg.Is<string>(x => x == scannerEngineInput.CloneWithoutSensitiveData().ToString()));
+        new ScannerEngineInputReader(scannerEngineInput.CloneForExport().ToString()).AssertPropertyDoesNotExist(SonarProperties.SonarToken);
+    }
+
+    [TestMethod]
+    [DataRow("io")]
+    [DataRow("permission")]
+    [DataRow("path")]
+    [DataRow("unsupported")]
+    public void PostProc_DumpToFile_WriteFailure(string failure)
+    {
+        var path = Path.Combine(settings.AnalysisBaseDirectory, "export.json");
+        config.LocalSettings = [new(SonarProperties.DumpToFile, path)];
+        Exception exception = failure switch
+        {
+            "io" => new IOException(),
+            "permission" => new UnauthorizedAccessException(),
+            "path" => new ArgumentException("Invalid export path."),
+            _ => new NotSupportedException()
+        };
+        runtime.File.When(x => x.WriteAllText(path, Arg.Any<string>())).Do(_ => throw exception);
+
+        Execute().Should().BeFalse();
+
+        engine.DidNotReceiveWithAnyArgs().Execute(null, null, null);
+        runtime.Logger.Should().HaveErrors(1);
+    }
+
     private static EnvironmentVariableScope CleanScope() =>
         new EnvironmentVariableScope()
             .SetVariable(EnvironmentVariables.SonarScannerJavaOptsVariableName, null)
