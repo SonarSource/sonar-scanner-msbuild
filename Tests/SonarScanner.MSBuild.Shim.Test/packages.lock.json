@@ -95,16 +95,16 @@
       },
       "WireMock.Net": {
         "type": "Direct",
-        "requested": "[2.34.0, )",
-        "resolved": "2.34.0",
-        "contentHash": "IIlkiG2SFe/xOrAGDit+7oMydRgcRfW/WdjMLn45pBDq0Gnjr94x6szZ2o9CJNjTanB2mpUUUe6OdjYJfhLqNA==",
+        "requested": "[2.35.0, )",
+        "resolved": "2.35.0",
+        "contentHash": "xaNNsMMHkBPo9GkwjF7Q8Wpf36ZAQTej/zsRvYDhnU/bFL3ayPqTtHYB9JfXDSPQjY6+k35La45bGcMVXPUceg==",
         "dependencies": {
-          "WireMock.Net.GraphQL": "2.34.0",
-          "WireMock.Net.Matchers.SystemTextJsonPath": "2.34.0",
-          "WireMock.Net.MimePart": "2.34.0",
-          "WireMock.Net.Minimal": "2.34.0",
-          "WireMock.Net.OpenTelemetry": "2.34.0",
-          "WireMock.Net.ProtoBuf": "2.34.0"
+          "WireMock.Net.GraphQL": "2.35.0",
+          "WireMock.Net.Matchers.SystemTextJsonPath": "2.35.0",
+          "WireMock.Net.MimePart": "2.35.0",
+          "WireMock.Net.Minimal": "2.35.0",
+          "WireMock.Net.OpenTelemetry": "2.35.0",
+          "WireMock.Net.ProtoBuf": "2.35.0"
         }
       },
       "AnyOf": {
@@ -780,16 +780,16 @@
       },
       "Microsoft.AspNetCore": {
         "type": "Transitive",
-        "resolved": "2.3.9",
-        "contentHash": "AIeuKxwW84P9H0isRs2rwee15M2Gl4sPH3GWBJdzQnOovcXqZtytYjarxDdCW3QZSxewgjHHldsVy0m5+4KFXQ==",
+        "resolved": "2.3.14",
+        "contentHash": "o5Fo8MdxPDefBdsH3UalblTW4HCgV0WJk97+tHZRzeGgDwZFbNRIhdGsvSiXWTUtCjgD/biPNXqZslzAaA3yYQ==",
         "dependencies": {
-          "Microsoft.AspNetCore.Diagnostics": "2.3.0",
-          "Microsoft.AspNetCore.HostFiltering": "2.3.0",
-          "Microsoft.AspNetCore.Hosting": "2.3.0",
-          "Microsoft.AspNetCore.Routing": "2.3.0",
+          "Microsoft.AspNetCore.Diagnostics": "2.3.13",
+          "Microsoft.AspNetCore.HostFiltering": "2.3.13",
+          "Microsoft.AspNetCore.Hosting": "2.3.13",
+          "Microsoft.AspNetCore.Routing": "2.3.13",
           "Microsoft.AspNetCore.Server.IISIntegration": "2.1.7",
-          "Microsoft.AspNetCore.Server.Kestrel": "2.3.0",
-          "Microsoft.AspNetCore.Server.Kestrel.Https": "2.3.0",
+          "Microsoft.AspNetCore.Server.Kestrel": "2.3.13",
+          "Microsoft.AspNetCore.Server.Kestrel.Https": "2.3.13",
           "Microsoft.Extensions.Configuration.CommandLine": "8.0.0",
           "Microsoft.Extensions.Configuration.EnvironmentVariables": "8.0.0",
           "Microsoft.Extensions.Configuration.FileExtensions": "8.0.1",
@@ -823,22 +823,22 @@
       },
       "Microsoft.AspNetCore.Connections.Abstractions": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "ULFSa+/L+WiAHVlIFHyg0OmHChU9Hx+K+xnt0hbIU5XmT1EGy0pNDx23QAzDtAy9jxQrTG6MX0MdvMeU4D4c7w==",
+        "resolved": "2.3.12",
+        "contentHash": "A9txS8L4hXnKtoeaenC2H0I/g+UAvEYzA/1SDNWLqPJCynqSkJpb9t5v3E+/8Epk9kLEIYRSDlux37WrLILu6w==",
         "dependencies": {
-          "Microsoft.AspNetCore.Http.Features": "2.3.0",
+          "Microsoft.AspNetCore.Http.Features": "2.3.11",
           "System.IO.Pipelines": "8.0.0"
         }
       },
       "Microsoft.AspNetCore.Diagnostics": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "aOKcgHUcxYAIWz0daLh9f27dgeyYmrl4b+ejoEldabvIbSAVCLIIGe490LQmrz67t94PKyVKymmj+5HLKFv8IQ==",
+        "resolved": "2.3.13",
+        "contentHash": "qrBv+3hy3u+WZ+JA4VfwZlQYpY82AV8Rxq02kJNZOQmU/oVJD4incXEFOCwIoGH/v3IoV1PSW3PC+pw1KxCrZg==",
         "dependencies": {
-          "Microsoft.AspNetCore.Diagnostics.Abstractions": "2.3.0",
-          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.0",
-          "Microsoft.AspNetCore.Http.Extensions": "2.3.0",
-          "Microsoft.AspNetCore.WebUtilities": "2.3.0",
+          "Microsoft.AspNetCore.Diagnostics.Abstractions": "2.3.12",
+          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.12",
+          "Microsoft.AspNetCore.Http.Extensions": "2.3.12",
+          "Microsoft.AspNetCore.WebUtilities": "2.3.12",
           "Microsoft.Extensions.FileProviders.Physical": "8.0.0",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.2",
           "Microsoft.Extensions.Options": "8.0.2",
@@ -848,28 +848,28 @@
       },
       "Microsoft.AspNetCore.Diagnostics.Abstractions": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "zlraKnYaX7UPhmVMlrQ1ecpUep2LxKjJQsTox5gEFv5tCfsLNmtY0B/5cKFkK9ee4U0EOg2/Hvpmnb4NKS7yrA=="
+        "resolved": "2.3.12",
+        "contentHash": "5v3P9w4OtYHrjwvr+9WtDrUazF+RvWqxf25TjbofQ3t1/V2Cp4dZbgyahy9ycQJvdURDh9IZjgM66o39kYnpkw=="
       },
       "Microsoft.AspNetCore.HostFiltering": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "RxzjFVnyx/TDfMkgpJZpFfoDC277NEBTOzl8s7hO47o5teXE50TNheKJUlRXf9/ZyQmoo/yuYQQMH/gwgNgqQw==",
+        "resolved": "2.3.13",
+        "contentHash": "VP9OlktPRasL2pc6Xx22e3HhVv5QRa07zxhu/6Cb8J+An5zWl2/Fr1bm7iTlksYp/66EKPcyYBzjfAySvOSflQ==",
         "dependencies": {
-          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.0",
-          "Microsoft.AspNetCore.Http": "2.3.0",
-          "Microsoft.AspNetCore.Http.Extensions": "2.3.0",
+          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.12",
+          "Microsoft.AspNetCore.Http": "2.3.12",
+          "Microsoft.AspNetCore.Http.Extensions": "2.3.12",
           "Microsoft.Extensions.Options": "8.0.2"
         }
       },
       "Microsoft.AspNetCore.Hosting": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "JI/AVsh5OIZu0l2LpuQVUEYKHyLgeXV9uPiGf/IfF3r5sXj/Zcb2tpyxdVMM7y91+V8AUk/ZfwmEkf7pivT8xQ==",
+        "resolved": "2.3.13",
+        "contentHash": "hNB7B9mtUzrJ9T8qZe8Dvm9DqSSLIASCihVqHDbq2gWGKkF6bQ3qw1Oo2PLqMCsTzf9F2sAPo9V3LO8cMP3ZNg==",
         "dependencies": {
-          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.0",
-          "Microsoft.AspNetCore.Http": "2.3.0",
-          "Microsoft.AspNetCore.Http.Extensions": "2.3.0",
+          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.12",
+          "Microsoft.AspNetCore.Http": "2.3.12",
+          "Microsoft.AspNetCore.Http.Extensions": "2.3.12",
           "Microsoft.Extensions.Configuration": "8.0.0",
           "Microsoft.Extensions.Configuration.EnvironmentVariables": "8.0.0",
           "Microsoft.Extensions.Configuration.FileExtensions": "8.0.1",
@@ -885,20 +885,20 @@
       },
       "Microsoft.AspNetCore.Hosting.Abstractions": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "4ivq53W2k6Nj4eez9wc81ytfGj6HR1NaZJCpOrvghJo9zHuQF57PLhPoQH5ItyCpHXnrN/y7yJDUm+TGYzrx0w==",
+        "resolved": "2.3.13",
+        "contentHash": "YrOgh0Ha0ugcezAQTXl+brILuym6OI5LFxajRWL04oRYQR1ngslsCB2lb+tWLqNm0fIr2U02K+AWSkeymh6uZA==",
         "dependencies": {
-          "Microsoft.AspNetCore.Hosting.Server.Abstractions": "2.3.0",
-          "Microsoft.AspNetCore.Http.Abstractions": "2.3.0",
+          "Microsoft.AspNetCore.Hosting.Server.Abstractions": "2.3.12",
+          "Microsoft.AspNetCore.Http.Abstractions": "2.3.12",
           "Microsoft.Extensions.Hosting.Abstractions": "8.0.1"
         }
       },
       "Microsoft.AspNetCore.Hosting.Server.Abstractions": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "F5iHx7odAbFKBV1DNPDkFFcVmD5Tk7rk+tYm3LMQxHEFFdjlg5QcYb5XhHAefl5YaaPeG6ad+/ck8kSG3/D6kw==",
+        "resolved": "2.3.12",
+        "contentHash": "iN4fwAGyvHchL5PcETPZHuzi71FknjgOsLBZIzxlJQGMSrz6oqoLTO0oIUW5+LGPSq0Pn/1T4d4kNgfxTv7OLA==",
         "dependencies": {
-          "Microsoft.AspNetCore.Http.Features": "2.3.0",
+          "Microsoft.AspNetCore.Http.Features": "2.3.11",
           "Microsoft.Extensions.Configuration.Abstractions": "8.0.0"
         }
       },
@@ -925,12 +925,12 @@
       },
       "Microsoft.AspNetCore.Http.Extensions": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "EY2u/wFF5jsYwGXXswfQWrSsFPmiXsniAlUWo3rv/MGYf99ZFsENDnZcQP6W3c/+xQmQXq0NauzQ7jyy+o1LDQ==",
+        "resolved": "2.3.12",
+        "contentHash": "qMK/Q25fj2R97RNNnbK2WmQTBN6wAa1t0sWSyOb3XA8JYkZTGxWjoVJ3P7ntdmEdV8EVfTrV1DCQl390GAOeXg==",
         "dependencies": {
-          "Microsoft.AspNetCore.Http.Abstractions": "2.3.0",
+          "Microsoft.AspNetCore.Http.Abstractions": "2.3.11",
           "Microsoft.Extensions.FileProviders.Abstractions": "8.0.0",
-          "Microsoft.Net.Http.Headers": "2.3.0",
+          "Microsoft.Net.Http.Headers": "2.3.11",
           "System.Buffers": "4.6.0"
         }
       },
@@ -954,11 +954,11 @@
       },
       "Microsoft.AspNetCore.Routing": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "no5/VC0CAQuT4PK4rp2K5fqwuSfzr2mdB6m1XNfWVhHnwzpRQzKAu9flChiT/JTLKwVI0Vq2MSmSW2OFMDCNXg==",
+        "resolved": "2.3.13",
+        "contentHash": "2MrDdbN3r/j8F+9sH4ni8FK6qdFsPAC88kFhWSEc7P7JwdviqiVojNXmg6CbSj9p7sN2TdZNx0DVQdgyXD6CgA==",
         "dependencies": {
-          "Microsoft.AspNetCore.Http.Extensions": "2.3.0",
-          "Microsoft.AspNetCore.Routing.Abstractions": "2.3.0",
+          "Microsoft.AspNetCore.Http.Extensions": "2.3.12",
+          "Microsoft.AspNetCore.Routing.Abstractions": "2.3.12",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.2",
           "Microsoft.Extensions.ObjectPool": "8.0.11",
           "Microsoft.Extensions.Options": "8.0.2"
@@ -966,10 +966,10 @@
       },
       "Microsoft.AspNetCore.Routing.Abstractions": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "ZkFpUrSmp6TocxZLBEX3IBv5dPMbQuMs6L/BPl0WRfn32UVOtNYJQ0bLdh3cL9LMV0rmTW/5R0w8CBYxr0AOUw==",
+        "resolved": "2.3.12",
+        "contentHash": "g2xDJYC5E8eZjLScLR3JihGacpgfW0iMjc5AaVb3CVzXuwt4Nhi/BDe4l4v2Y2d7BAkZ+s2FVhVYexr4NpD9BA==",
         "dependencies": {
-          "Microsoft.AspNetCore.Http.Abstractions": "2.3.0"
+          "Microsoft.AspNetCore.Http.Abstractions": "2.3.11"
         }
       },
       "Microsoft.AspNetCore.Server.IISIntegration": {
@@ -994,29 +994,29 @@
       },
       "Microsoft.AspNetCore.Server.Kestrel": {
         "type": "Transitive",
-        "resolved": "2.3.9",
-        "contentHash": "ZZG+ZgrLza8eJ5lSfLP0UjcNXW/paNiFtpLY01QnCVnUT+GWU9MJAeZUAoD5WcqNYhB6Z/MZdlr526Mv7nlaGQ==",
+        "resolved": "2.3.14",
+        "contentHash": "Gy4StfM2/qTQOjvRd6pQZD+0+ktmr6U0uoKfxsaGyXXTGgcX6TYAkyvaaLJkRgShnzxnARIqwTaC1XWotfzUyQ==",
         "dependencies": {
-          "Microsoft.AspNetCore.Hosting": "2.3.0",
-          "Microsoft.AspNetCore.Server.Kestrel.Core": "2.3.8",
-          "Microsoft.AspNetCore.Server.Kestrel.Https": "2.3.0",
-          "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets": "2.3.9",
+          "Microsoft.AspNetCore.Hosting": "2.3.13",
+          "Microsoft.AspNetCore.Server.Kestrel.Core": "2.3.13",
+          "Microsoft.AspNetCore.Server.Kestrel.Https": "2.3.13",
+          "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets": "2.3.14",
           "System.IO.Pipelines": "8.0.0"
         }
       },
       "Microsoft.AspNetCore.Server.Kestrel.Core": {
         "type": "Transitive",
-        "resolved": "2.3.8",
-        "contentHash": "cuYIlTjfALfzcVuOIpfBkk6z11YL8Tkpeaa29EHzht2qhz601ZgjdR/8RpeumUM9Pbwo32PEv/3PGLTPKn/iEw==",
+        "resolved": "2.3.13",
+        "contentHash": "mSxCuFfUJfDT+dGiXaLPT+fRsfxwIrlS1HlAIVjGEDBbxqLk/QQbI9r29xv32Yyw6tUejNAFBh/bGcEkw2Y0UA==",
         "dependencies": {
-          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.0",
-          "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions": "2.3.0",
-          "Microsoft.AspNetCore.WebUtilities": "2.3.0",
+          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.12",
+          "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions": "2.3.12",
+          "Microsoft.AspNetCore.WebUtilities": "2.3.12",
           "Microsoft.Extensions.Configuration": "8.0.0",
           "Microsoft.Extensions.Configuration.Binder": "8.0.2",
           "Microsoft.Extensions.Logging.Abstractions": "8.0.2",
           "Microsoft.Extensions.Options": "8.0.2",
-          "Microsoft.Net.Http.Headers": "2.3.0",
+          "Microsoft.Net.Http.Headers": "2.3.12",
           "System.Memory": "4.6.0",
           "System.Numerics.Vectors": "4.6.0",
           "System.Runtime.CompilerServices.Unsafe": "6.1.0",
@@ -1026,29 +1026,29 @@
       },
       "Microsoft.AspNetCore.Server.Kestrel.Https": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "jwgIow32LzyTM2dTakZlNZVe0ZsHneo3IYvmJjMU81vNzwf+RGafj3quX+uJjyunziX0rPaGl5F2hjaJrE8h1g==",
+        "resolved": "2.3.13",
+        "contentHash": "eOiDhcxg4I2+o+s1hTJ0cSiGsH5Bpa49QV1bfcwR1a82ocgY7YLpqNJHE3guKexbIc6UUj8aoYo/eEcuFndQcQ==",
         "dependencies": {
-          "Microsoft.AspNetCore.Http.Abstractions": "2.3.0",
-          "Microsoft.AspNetCore.Server.Kestrel.Core": "2.3.0"
+          "Microsoft.AspNetCore.Http.Abstractions": "2.3.12",
+          "Microsoft.AspNetCore.Server.Kestrel.Core": "2.3.12"
         }
       },
       "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions": {
         "type": "Transitive",
-        "resolved": "2.3.0",
-        "contentHash": "ya1kzWCtB4GnTU7nlSZdk06mQTycpR7yxCyLirltCyf9lItarSxiV045EJR9AxMvYiRVFQ3G4Tq4mmfgvpYs2g==",
+        "resolved": "2.3.13",
+        "contentHash": "5He1Kt5yqJkekJQnJ2Y734sYK5IYoY1Zfc5obhIOzVb6OVyNpREtqHII2HV3FOaE51DEFqQEgOh9qO0tkdAhdA==",
         "dependencies": {
-          "Microsoft.AspNetCore.Connections.Abstractions": "2.3.0",
+          "Microsoft.AspNetCore.Connections.Abstractions": "2.3.12",
           "System.IO.Pipelines": "8.0.0"
         }
       },
       "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets": {
         "type": "Transitive",
-        "resolved": "2.3.9",
-        "contentHash": "DYJ2v5if3iNJwftq4xuc7WwoEb9MCQkbnE5/969G+8t1OCBAZ9I0vX1+kKBwsqUrCT3FfIhUrDhRY5RuL6ZU1g==",
+        "resolved": "2.3.14",
+        "contentHash": "1jt6bIg+fJckPZTvbkIwQnI2cKVIBwW/hS543T6JPcsMu3l9jagU1dNLc6iJ/6wX+mHBOZtaXHgIgimJ7b5iEQ==",
         "dependencies": {
-          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.0",
-          "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions": "2.3.0",
+          "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.13",
+          "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions": "2.3.13",
           "Microsoft.Extensions.Options": "8.0.2"
         }
       },
@@ -1067,6 +1067,25 @@
         "contentHash": "e+kYYRb0HmNo5FTOcjXkP0mIEFHEyygm4ea/iLWpdumsACzCH078nZMfnk6RQFmtSrnNbh654c8nNtmUSwQoow==",
         "dependencies": {
           "System.Threading.Tasks.Extensions": "4.6.3"
+        }
+      },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "Transitive",
+        "resolved": "10.0.2",
+        "contentHash": "LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw==",
+        "dependencies": {
+          "System.Formats.Asn1": "10.0.2",
+          "System.Memory": "4.6.3",
+          "System.Runtime.CompilerServices.Unsafe": "6.1.2"
+        }
+      },
+      "Microsoft.Bcl.TimeProvider": {
+        "type": "Transitive",
+        "resolved": "8.0.1",
+        "contentHash": "C7kWHJnMRY7EvJev2S8+yJHZ1y7A4ZlLbA4NE+O23BDIAN5mHeqND1m+SKv1ChRS5YlCDW7yAMUe7lttRsJaAA==",
+        "dependencies": {
+          "Microsoft.Bcl.AsyncInterfaces": "8.0.0",
+          "System.ValueTuple": "4.5.0"
         }
       },
       "Microsoft.CodeAnalysis.Analyzers": {
@@ -1367,58 +1386,56 @@
       },
       "Microsoft.IdentityModel.Abstractions": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "5nInt1KKSpKQBlhe6gXz4yKxRzRUQa21vCvSIIKKzAI2e1r9PHQOZc7aRzBA8L/JCvBxLbCxelvUqun6qwWPJg=="
+        "resolved": "8.23.0",
+        "contentHash": "JjiBkKj12OKvuWr+kB5sQwb7fmWW5bi03Mq/rd2Fu/7YwZ1RWQO9KhI9lBxki4o1VvY0wzqny8c7nwx1uuZzVg=="
       },
       "Microsoft.IdentityModel.JsonWebTokens": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "CZMom/ZoWcgjxLMxmCmcEkuoA0OA4swN1CGeMBQyxF/hEZgRbWK9EnWVJ9/oMUq3D1+OGJjnbN+W6gFq9kZcEg==",
+        "resolved": "8.23.0",
+        "contentHash": "ePEm+mv5iswzckE3mygh52uFUeQpVlHa1B10nS4jpEyNV5tL1mLgRS9U5sMaRlhsPRsZ1DJP0+FhxSrOIfMGIg==",
         "dependencies": {
-          "Microsoft.IdentityModel.Tokens": "6.34.0",
-          "System.Text.Encoding": "4.3.0",
-          "System.Text.Encodings.Web": "4.7.2",
-          "System.Text.Json": "4.7.2"
+          "Microsoft.Bcl.TimeProvider": "8.0.1",
+          "Microsoft.IdentityModel.Tokens": "8.23.0"
         }
       },
       "Microsoft.IdentityModel.Logging": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "E0AbluNkI30/VKa96PxJhhFZDx/NGYIXFrRIRq1N5/V0TToaiuc3hM90QLFszT2BBQefnp/wjm12ilSudmt9bg==",
+        "resolved": "8.23.0",
+        "contentHash": "wSXXOoV4b4hhRcC492jyNBZkO0LWrcWtWP5Cl5ujrON3vTMlufXDT39gTZfBhFAZCV2XJtNU6DLHMDR6E9YpUg==",
         "dependencies": {
-          "Microsoft.IdentityModel.Abstractions": "6.34.0"
+          "Microsoft.IdentityModel.Abstractions": "8.23.0"
         }
       },
       "Microsoft.IdentityModel.Protocols": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "xrqYK+V3FW+fMQ5oI7cwku2wj1RHz8qym3kh+rD+BTgCw1RmfFyWrLQ8/rVEqTl2nn4NcC0N+sHk0Q4qQ8dK9A==",
+        "resolved": "8.23.0",
+        "contentHash": "wQxyMdH/9Q25/kF7B56YgyqEaUBXJEQ5IY0TEKNH3oAPewNxVOl0ENuaKu0sazR0kw4owQDDSF+AvWcEFEvo2g==",
         "dependencies": {
-          "Microsoft.IdentityModel.Logging": "6.34.0",
-          "Microsoft.IdentityModel.Tokens": "6.34.0"
+          "Microsoft.IdentityModel.Tokens": "8.23.0"
         }
       },
       "Microsoft.IdentityModel.Protocols.OpenIdConnect": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "SN3eZtssgpfnTCUlKsTJn9/0UiSc/HsbGLFl5Xp8vXFLXBeweWiDu54jFngSirjtJd6lSw3GgZhK5LZvVXGGLQ==",
+        "resolved": "8.23.0",
+        "contentHash": "QvvFeTznlWHZ7w3aE4cJ+Ln2BnKzKleVG+H7ywiNcQtGUWmo2XS3LJDizpTyv9N0b8FDWYOnvWAxNynaJapwMQ==",
         "dependencies": {
-          "Microsoft.IdentityModel.Protocols": "6.34.0",
-          "System.IdentityModel.Tokens.Jwt": "6.34.0",
-          "System.Text.Encoding": "4.3.0",
-          "System.Text.Encodings.Web": "4.7.2",
-          "System.Text.Json": "4.7.2"
+          "Microsoft.IdentityModel.Protocols": "8.23.0",
+          "System.IdentityModel.Tokens.Jwt": "8.23.0",
+          "System.Text.Json": "8.0.5"
         }
       },
       "Microsoft.IdentityModel.Tokens": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "PEPcGMqbEwEwbpQ6nTld9Nqq6V5BPZSOfk71qXZ7h7DuGuxa13bWvjImhJba5Ko88YvIuZuOBJWFZmjLfwbNXA==",
+        "resolved": "8.23.0",
+        "contentHash": "PUowLq8gqICt+oepHWmKBOJmnVmWoQ5dOVn2CgwFMBZZOAEMHgCQLWs8ONYdsjAyjhDHaFy+AAx0OMG/oV06Zw==",
         "dependencies": {
-          "Microsoft.IdentityModel.Logging": "6.34.0",
-          "System.Text.Encoding": "4.3.0",
-          "System.Text.Encodings.Web": "4.7.2",
-          "System.Text.Json": "4.7.2"
+          "Microsoft.Bcl.Cryptography": "10.0.2",
+          "Microsoft.Bcl.TimeProvider": "8.0.1",
+          "Microsoft.Extensions.Logging.Abstractions": "2.1.0",
+          "Microsoft.IdentityModel.Logging": "8.23.0",
+          "System.Diagnostics.DiagnosticSource": "6.0.2",
+          "System.Memory": "4.6.3",
+          "System.Text.Json": "8.0.5"
         }
       },
       "Microsoft.Net.Http.Headers": {
@@ -1478,8 +1495,11 @@
       },
       "Namotion.Reflection": {
         "type": "Transitive",
-        "resolved": "2.1.2",
-        "contentHash": "7tSHAzX8GWKy0qrW6OgQWD7kAZiqzhq+m1503qczuwuK6ZYhOGCQUxw+F3F4KkRM70aB6RMslsRVSCFeouIehw=="
+        "resolved": "3.5.1",
+        "contentHash": "CGXrV11PhO+56wOlp8nqPMgy+RFHetMQ+FD/We8CrIMYo0yEFiOoN8QekE6qMSuZZtJzqQW2OWKLQJZOw75Pag==",
+        "dependencies": {
+          "Microsoft.CSharp": "4.7.0"
+        }
       },
       "Newtonsoft.Json": {
         "type": "Transitive",
@@ -1488,28 +1508,36 @@
       },
       "NJsonSchema": {
         "type": "Transitive",
-        "resolved": "10.9.0",
-        "contentHash": "IBPo6Srxn2MEcIFM3HdM4QImrJbsIeujENQyzHL2Pv6wLsKSYAyAEilecRqaLOhoy3snEiPLx7hhv7opbhOxKQ==",
+        "resolved": "11.6.2",
+        "contentHash": "AnJ5QFeBVPdVplRPT4Z692y7+q5wegWXzyv6Wp4kBP3UUXmTYNLLWhihbQjZDHsA7KC/dWqAIndH61pzcP8oIQ==",
         "dependencies": {
-          "Namotion.Reflection": "2.1.2",
-          "Newtonsoft.Json": "9.0.1"
+          "NJsonSchema.Annotations": "11.6.2",
+          "Namotion.Reflection": "3.5.0",
+          "Newtonsoft.Json": "13.0.3",
+          "System.Text.Json": "9.0.9"
         }
+      },
+      "NJsonSchema.Annotations": {
+        "type": "Transitive",
+        "resolved": "11.6.2",
+        "contentHash": "C0CfVivVJjyEr/m/z2QXuzPnChVwFLqd+5kM+cE4gkM5ukF+QI30IPrep88wSPeYaeQL3LB/RG5PFGOxVsdHNg=="
       },
       "NJsonSchema.Extensions": {
         "type": "Transitive",
-        "resolved": "0.2.0",
-        "contentHash": "zLHUfuCmnaaQbKxqvTALrxhXV6Pbdy4G3ZlAI+7oaXdJmSyQPpMHGcxDBmw0+qHziT7jVImxU1BjcidKJHeprg==",
+        "resolved": "0.3.0",
+        "contentHash": "uNNwyczLGg54RsV2XHyAILhYY/8BRwp/V3bgHAJ3iaAlHpsewFYVutyhb4kw2ytiFHsF1zj/vXVoIJJ1SZ39HQ==",
         "dependencies": {
-          "NJsonSchema": "10.9.0"
+          "NJsonSchema": "11.6.2"
         }
       },
       "NSwag.Core": {
         "type": "Transitive",
-        "resolved": "13.16.1",
-        "contentHash": "xiX+H3Bv6zxrqJExPepO5WQVutkDUMdlUA3NqQ8VguwsYwJlkV05eF8XvmbJn/yGJWUag7vLImuXAoj0/327Bg==",
+        "resolved": "14.8.0",
+        "contentHash": "i8J4WtEa4vrbSGPtsW7tnvyRZ8EpC8Sx/GjsNQN0XXbH7f+zo6madEXW4KPobI52BIu8MoeNeVdCY71LqtGeOQ==",
         "dependencies": {
-          "NJsonSchema": "10.7.2",
-          "Newtonsoft.Json": "9.0.1"
+          "NJsonSchema": "11.6.2",
+          "Namotion.Reflection": "3.5.1",
+          "Newtonsoft.Json": "13.0.3"
         }
       },
       "OpenTelemetry": {
@@ -1666,13 +1694,22 @@
           "System.Runtime.CompilerServices.Unsafe": "6.1.2"
         }
       },
+      "System.Formats.Asn1": {
+        "type": "Transitive",
+        "resolved": "10.0.2",
+        "contentHash": "9Hee6iQ74pDgdRNIL6lO8Vlx2onVWd5aDnqwk4Pvo0h5FklBd7QwcQDKgxeLuhiy0o3ibzUVO0KFQe0/hPXU+Q==",
+        "dependencies": {
+          "System.Memory": "4.6.3",
+          "System.ValueTuple": "4.6.1"
+        }
+      },
       "System.IdentityModel.Tokens.Jwt": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "c0misfmFT3QxKY+a16PGlj+DtiUzoPaf26m2avyPZaLRc9vlIdLtmovfRY5MqN+y/SEoBSRXrgVaeZGPgFQQ6w==",
+        "resolved": "8.23.0",
+        "contentHash": "mUuRjk0KKvF3dlF7CKcnjHn/4TFaWRDGjDRtn1rACitoIflv96apfLD9KPDisyCEuc/0ierocnHCvIXBvCL4Sw==",
         "dependencies": {
-          "Microsoft.IdentityModel.JsonWebTokens": "6.34.0",
-          "Microsoft.IdentityModel.Tokens": "6.34.0"
+          "Microsoft.IdentityModel.JsonWebTokens": "8.23.0",
+          "Microsoft.IdentityModel.Tokens": "8.23.0"
         }
       },
       "System.IO": {
@@ -1762,11 +1799,6 @@
         "resolved": "4.5.1",
         "contentHash": "L3R/xk1s+AJB/ZRrwXyjXMmKp+RNgLP92LSidWEM0iCouznJoiiBloDCxRTjmo8hTDAKSWaMrltsttUzg1RhjA=="
       },
-      "System.Text.Encoding": {
-        "type": "Transitive",
-        "resolved": "4.3.0",
-        "contentHash": "BiIg+KWaSDOITze6jGQynxg64naAPtqGHBwDrLaCtixsa5bKiR8dpPOHA7ge3C0JJQizJE+sfkz1wV+BAKAYZw=="
-      },
       "System.Text.Encoding.CodePages": {
         "type": "Transitive",
         "resolved": "8.0.0",
@@ -1831,92 +1863,92 @@
       },
       "WireMock.Net.Abstractions": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "5KuYpEeLTv3vP3ypNV4eSZLRtKaws5j9BqSQsM8Gemfhqw+UxiOufnGT7THm+DGbcS1CV6SXtgfVOaXdZ3wmww=="
+        "resolved": "2.35.0",
+        "contentHash": "BV4CGRW19qRohVuwiUK4RrFzQ2X1TzxHMfvi+UJqK/HNq0cXs60tCFO4nM3LmA/T/6/9R7MkFrLcSxdY3NxMwg=="
       },
       "WireMock.Net.GraphQL": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "S0dOdtMoHxABhMeZmDBkLEtSU6nKr8oPGajQZsWpJ0bTOFYnSc1LAVtV+JFQPdzH8HYkAmcRtOFOHMYkZ5ekkA==",
+        "resolved": "2.35.0",
+        "contentHash": "1BtECM1ioNVgLqcpR+soxFN+4Caq/Hwy6hgkW0IT6YMSgmHwQ4fnIfOqyLGk2wz01xDdKxSUUfJVjM0G1hnwaA==",
         "dependencies": {
           "GraphQL.NewtonsoftJson": "8.5.0",
-          "WireMock.Net.Shared": "2.34.0"
+          "WireMock.Net.Shared": "2.35.0"
         }
       },
       "WireMock.Net.Matchers.SystemTextJsonPath": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "1VUNfox5iBRk/wiUpphd69OL3xSzMG1Is/UuTAg55ESx/XTWbfNXFdNC0o5lcdGwAgKaaEnxq4O6U/ydSnGfcQ==",
+        "resolved": "2.35.0",
+        "contentHash": "CrERA5IZob5Eay0Q9hVqjaGS6sY33qu+L9WWRARjlq8108fiGxJ2T/GW0yP8Ns0tfcLsO7JsXHfLjjyVZ7JvZw==",
         "dependencies": {
           "JsonPath.Net": "2.2.0",
-          "WireMock.Net.Shared": "2.34.0"
+          "WireMock.Net.Shared": "2.35.0"
         }
       },
       "WireMock.Net.MimePart": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "4FI3rkX2RKIXIhRAEYIiNdJN15eafLz5m21VnZzURcq/uw4ZxOJ+ZpWKi58fQXda4T1c3paZEqycRRUXOktDaw==",
+        "resolved": "2.35.0",
+        "contentHash": "8UbCLYl+vYS+EB3n8SHZ5nKG5fEj+RvEXmAvL9v6IFn5ImpH2QusALHOdxx9V13k32mFrhsGqcxhyVz5/huE+g==",
         "dependencies": {
           "Stef.Validation": "0.3.0",
-          "WireMock.Net.Shared": "2.34.0"
+          "WireMock.Net.Shared": "2.35.0"
         }
       },
       "WireMock.Net.Minimal": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "i0B/d2C5rl9kg5H9Iez9Lo6zYcbWVPRHNVamNiN73Xal/isUfSMLX9yjEebFgvBSfJrfelkWQ8QLDJNNSreRmg==",
+        "resolved": "2.35.0",
+        "contentHash": "FTb0kqXwPPQcjUIAwuEjFRIfPV6Rc+pcl4aDzCxzH2f5RH6gVmHyjx+NjtZbw3B4rnhAhrepKyPby7r30dV0rQ==",
         "dependencies": {
           "JmesPath.Net": "1.1.0",
-          "Microsoft.AspNetCore": "2.3.9",
-          "Microsoft.AspNetCore.Server.Kestrel": "2.3.9",
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "6.34.0",
-          "NJsonSchema.Extensions": "0.2.0",
-          "NSwag.Core": "13.16.1",
+          "Microsoft.AspNetCore": "2.3.14",
+          "Microsoft.AspNetCore.Server.Kestrel": "2.3.14",
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.23.0",
+          "NJsonSchema.Extensions": "0.3.0",
+          "NSwag.Core": "14.8.0",
           "Scriban.Signed": "7.6.1",
           "SimMetrics.Net": "1.0.5",
           "TinyMapper.Signed": "4.0.0",
-          "WireMock.Net.OpenApiParser": "2.34.0",
-          "WireMock.Net.Shared": "2.34.0",
-          "WireMock.Org.Abstractions": "2.34.0"
+          "WireMock.Net.OpenApiParser": "2.35.0",
+          "WireMock.Net.Shared": "2.35.0",
+          "WireMock.Org.Abstractions": "2.35.0"
         }
       },
       "WireMock.Net.OpenApiParser": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "5RQXZ35GEJyiad5Vjt5tM6Ivr+/H3se/1HK23qhOv1YXo4f88U+i1AFrMSRlfY4We6RNr7MD1B6gdpBLCb96cA==",
+        "resolved": "2.35.0",
+        "contentHash": "7dDSYOXl4IzKz4cQdjmLcYgmgupBXdTkHDAAdoumt9cSqvVDH/snldpIZAXeHT5ApGUHfN6SVQoROv+kFBdT5g==",
         "dependencies": {
           "Newtonsoft.Json": "13.0.4",
           "RamlToOpenApiConverter.SourceOnly": "0.50.0",
           "RandomDataGenerator.Net": "1.0.19.1",
           "SharpYaml": "2.1.5",
           "Stef.Validation": "0.3.0",
-          "WireMock.Net.Abstractions": "2.34.0"
+          "WireMock.Net.Abstractions": "2.35.0"
         }
       },
       "WireMock.Net.OpenTelemetry": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "rt0/oYwwfloj2XL144vN0h/RWuLodqOi7+uW2M3RM2/7lEM38qVquTtxq/zahU0tzgvkdsZHYcjgfwetuZ3GDg==",
+        "resolved": "2.35.0",
+        "contentHash": "v6o2G1sxHbOrZsNlTfogi6zSYSk1OgkEq9E7vGCDccmngdWPkht2jPksibCsuoYSWBQvL+1PuueXMNk7FZuwRg==",
         "dependencies": {
           "OpenTelemetry.Exporter.OpenTelemetryProtocol": "1.15.3",
           "OpenTelemetry.Extensions.Hosting": "1.15.3",
           "OpenTelemetry.Instrumentation.AspNetCore": "1.15.2",
-          "WireMock.Net.Shared": "2.34.0"
+          "WireMock.Net.Shared": "2.35.0"
         }
       },
       "WireMock.Net.ProtoBuf": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "QzsNRZQtb+HrzcetrtMMmUn0ZEWPt0fucsn+LIbxVyrZETjZt5FPpKZCCVqNS3lvxKO3v+BNyfcbWkGK0B+5IA==",
+        "resolved": "2.35.0",
+        "contentHash": "CigVOEm8BmDV4AM1W4M5BWDe+PL+qSzJUziJz950KOQjD2vpJ4xDQhRkEgxxv+G/M2Dg/hZfs2asAWofQhj7qg==",
         "dependencies": {
           "ProtoBufJsonConverter": "0.12.0",
-          "WireMock.Net.Shared": "2.34.0"
+          "WireMock.Net.Shared": "2.35.0"
         }
       },
       "WireMock.Net.Shared": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "ZFeL46Kiu9FcZVhktpoAsNsUMjf1Vj+4B6amTYm9P4BV6X1b1hzTJRtMDdgQZtrfnI6cNbDNLVnBoApFyUDtjw==",
+        "resolved": "2.35.0",
+        "contentHash": "OYRssPrnhLbKKG8JNSZlp+hQnrKW4Zq9hh7y6B7f8nwSUPH/roftT9nIpI4PJrH7pfHCA3PT6LGsf2MMt1oJuA==",
         "dependencies": {
           "AnyOf": "0.5.0.1",
           "Handlebars.Net.Helpers": "2.5.5",
@@ -1932,13 +1964,13 @@
           "Microsoft.AspNetCore.WebUtilities": "2.3.14",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2",
           "Stef.Validation": "0.3.0",
-          "WireMock.Net.Abstractions": "2.34.0"
+          "WireMock.Net.Abstractions": "2.35.0"
         }
       },
       "WireMock.Org.Abstractions": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "SP3HBWAPzmBSc7tVa5/hKI3rKfuGZO9Sb1GB91sz3v9ZqYEDnzt0d1X24MG1+oGJ1fDQJimT9Q25n0GTR4CPtQ=="
+        "resolved": "2.35.0",
+        "contentHash": "DM7atAKGFzy7BqNphX/rBrccG0IlQkjrgUDwgvZi7Zy8kUXxplC3g/HvnSYOF6QdNH4nrsLatlujOGd0JkdTYw=="
       },
       "XPath2": {
         "type": "Transitive",
@@ -1979,7 +2011,7 @@
           "Microsoft.NET.Test.Sdk": "[18.12.0, )",
           "NSubstitute": "[6.2.0, )",
           "SonarScanner.MSBuild.Common": "[12.2.0, )",
-          "WireMock.Net": "[2.34.0, )",
+          "WireMock.Net": "[2.35.0, )",
           "altcover": "[9.0.189, )"
         }
       }
@@ -2076,16 +2108,16 @@
       },
       "WireMock.Net": {
         "type": "Direct",
-        "requested": "[2.34.0, )",
-        "resolved": "2.34.0",
-        "contentHash": "IIlkiG2SFe/xOrAGDit+7oMydRgcRfW/WdjMLn45pBDq0Gnjr94x6szZ2o9CJNjTanB2mpUUUe6OdjYJfhLqNA==",
+        "requested": "[2.35.0, )",
+        "resolved": "2.35.0",
+        "contentHash": "xaNNsMMHkBPo9GkwjF7Q8Wpf36ZAQTej/zsRvYDhnU/bFL3ayPqTtHYB9JfXDSPQjY6+k35La45bGcMVXPUceg==",
         "dependencies": {
-          "WireMock.Net.GraphQL": "2.34.0",
-          "WireMock.Net.Matchers.SystemTextJsonPath": "2.34.0",
-          "WireMock.Net.MimePart": "2.34.0",
-          "WireMock.Net.Minimal": "2.34.0",
-          "WireMock.Net.OpenTelemetry": "2.34.0",
-          "WireMock.Net.ProtoBuf": "2.34.0"
+          "WireMock.Net.GraphQL": "2.35.0",
+          "WireMock.Net.Matchers.SystemTextJsonPath": "2.35.0",
+          "WireMock.Net.MimePart": "2.35.0",
+          "WireMock.Net.Minimal": "2.35.0",
+          "WireMock.Net.OpenTelemetry": "2.35.0",
+          "WireMock.Net.ProtoBuf": "2.35.0"
         }
       },
       "AnyOf": {
@@ -2745,6 +2777,11 @@
           "System.Diagnostics.DiagnosticSource": "5.0.0"
         }
       },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "Transitive",
+        "resolved": "10.0.2",
+        "contentHash": "LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw=="
+      },
       "Microsoft.CodeAnalysis.Analyzers": {
         "type": "Transitive",
         "resolved": "5.9.0-1.26328.17",
@@ -2771,11 +2808,6 @@
         "type": "Transitive",
         "resolved": "18.12.0",
         "contentHash": "OhOPSaCAQhBJgXF1OrX0uK3eTkwZ1XnM44iGLZplYgKrmgKzQUdv9xtGGaE568RuQ738TlrTJ3pm9aWL5FH7iw=="
-      },
-      "Microsoft.CSharp": {
-        "type": "Transitive",
-        "resolved": "4.5.0",
-        "contentHash": "kaj6Wb4qoMuH3HySFJhxwQfe8R/sJsNJnANrvv8WdFPMoNbKY5htfNscv+LHCu5ipz+49m2e+WQXpLXr9XYemQ=="
       },
       "Microsoft.Extensions.Configuration": {
         "type": "Transitive",
@@ -2906,54 +2938,50 @@
       },
       "Microsoft.IdentityModel.Abstractions": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "5nInt1KKSpKQBlhe6gXz4yKxRzRUQa21vCvSIIKKzAI2e1r9PHQOZc7aRzBA8L/JCvBxLbCxelvUqun6qwWPJg=="
+        "resolved": "8.23.0",
+        "contentHash": "JjiBkKj12OKvuWr+kB5sQwb7fmWW5bi03Mq/rd2Fu/7YwZ1RWQO9KhI9lBxki4o1VvY0wzqny8c7nwx1uuZzVg=="
       },
       "Microsoft.IdentityModel.JsonWebTokens": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "CZMom/ZoWcgjxLMxmCmcEkuoA0OA4swN1CGeMBQyxF/hEZgRbWK9EnWVJ9/oMUq3D1+OGJjnbN+W6gFq9kZcEg==",
+        "resolved": "8.23.0",
+        "contentHash": "ePEm+mv5iswzckE3mygh52uFUeQpVlHa1B10nS4jpEyNV5tL1mLgRS9U5sMaRlhsPRsZ1DJP0+FhxSrOIfMGIg==",
         "dependencies": {
-          "Microsoft.IdentityModel.Tokens": "6.34.0",
-          "System.Text.Encoding": "4.3.0",
-          "System.Text.Encodings.Web": "4.7.2",
-          "System.Text.Json": "4.7.2"
+          "Microsoft.IdentityModel.Tokens": "8.23.0"
         }
       },
       "Microsoft.IdentityModel.Logging": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "E0AbluNkI30/VKa96PxJhhFZDx/NGYIXFrRIRq1N5/V0TToaiuc3hM90QLFszT2BBQefnp/wjm12ilSudmt9bg==",
+        "resolved": "8.23.0",
+        "contentHash": "wSXXOoV4b4hhRcC492jyNBZkO0LWrcWtWP5Cl5ujrON3vTMlufXDT39gTZfBhFAZCV2XJtNU6DLHMDR6E9YpUg==",
         "dependencies": {
-          "Microsoft.IdentityModel.Abstractions": "6.34.0"
+          "Microsoft.IdentityModel.Abstractions": "8.23.0"
         }
       },
       "Microsoft.IdentityModel.Protocols": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "xrqYK+V3FW+fMQ5oI7cwku2wj1RHz8qym3kh+rD+BTgCw1RmfFyWrLQ8/rVEqTl2nn4NcC0N+sHk0Q4qQ8dK9A==",
+        "resolved": "8.23.0",
+        "contentHash": "wQxyMdH/9Q25/kF7B56YgyqEaUBXJEQ5IY0TEKNH3oAPewNxVOl0ENuaKu0sazR0kw4owQDDSF+AvWcEFEvo2g==",
         "dependencies": {
-          "Microsoft.IdentityModel.Logging": "6.34.0",
-          "Microsoft.IdentityModel.Tokens": "6.34.0"
+          "Microsoft.IdentityModel.Tokens": "8.23.0"
         }
       },
       "Microsoft.IdentityModel.Protocols.OpenIdConnect": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "SN3eZtssgpfnTCUlKsTJn9/0UiSc/HsbGLFl5Xp8vXFLXBeweWiDu54jFngSirjtJd6lSw3GgZhK5LZvVXGGLQ==",
+        "resolved": "8.23.0",
+        "contentHash": "QvvFeTznlWHZ7w3aE4cJ+Ln2BnKzKleVG+H7ywiNcQtGUWmo2XS3LJDizpTyv9N0b8FDWYOnvWAxNynaJapwMQ==",
         "dependencies": {
-          "Microsoft.IdentityModel.Protocols": "6.34.0",
-          "System.IdentityModel.Tokens.Jwt": "6.34.0"
+          "Microsoft.IdentityModel.Protocols": "8.23.0",
+          "System.IdentityModel.Tokens.Jwt": "8.23.0"
         }
       },
       "Microsoft.IdentityModel.Tokens": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "PEPcGMqbEwEwbpQ6nTld9Nqq6V5BPZSOfk71qXZ7h7DuGuxa13bWvjImhJba5Ko88YvIuZuOBJWFZmjLfwbNXA==",
+        "resolved": "8.23.0",
+        "contentHash": "PUowLq8gqICt+oepHWmKBOJmnVmWoQ5dOVn2CgwFMBZZOAEMHgCQLWs8ONYdsjAyjhDHaFy+AAx0OMG/oV06Zw==",
         "dependencies": {
-          "Microsoft.CSharp": "4.5.0",
-          "Microsoft.IdentityModel.Logging": "6.34.0",
-          "System.Security.Cryptography.Cng": "4.5.0"
+          "Microsoft.Bcl.Cryptography": "10.0.2",
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.0",
+          "Microsoft.IdentityModel.Logging": "8.23.0"
         }
       },
       "Microsoft.NETCore.Platforms": {
@@ -3021,11 +3049,8 @@
       },
       "Namotion.Reflection": {
         "type": "Transitive",
-        "resolved": "2.1.2",
-        "contentHash": "7tSHAzX8GWKy0qrW6OgQWD7kAZiqzhq+m1503qczuwuK6ZYhOGCQUxw+F3F4KkRM70aB6RMslsRVSCFeouIehw==",
-        "dependencies": {
-          "Microsoft.CSharp": "4.3.0"
-        }
+        "resolved": "3.5.1",
+        "contentHash": "CGXrV11PhO+56wOlp8nqPMgy+RFHetMQ+FD/We8CrIMYo0yEFiOoN8QekE6qMSuZZtJzqQW2OWKLQJZOw75Pag=="
       },
       "Newtonsoft.Json": {
         "type": "Transitive",
@@ -3034,28 +3059,35 @@
       },
       "NJsonSchema": {
         "type": "Transitive",
-        "resolved": "10.9.0",
-        "contentHash": "IBPo6Srxn2MEcIFM3HdM4QImrJbsIeujENQyzHL2Pv6wLsKSYAyAEilecRqaLOhoy3snEiPLx7hhv7opbhOxKQ==",
+        "resolved": "11.6.2",
+        "contentHash": "AnJ5QFeBVPdVplRPT4Z692y7+q5wegWXzyv6Wp4kBP3UUXmTYNLLWhihbQjZDHsA7KC/dWqAIndH61pzcP8oIQ==",
         "dependencies": {
-          "Namotion.Reflection": "2.1.2",
-          "Newtonsoft.Json": "9.0.1"
+          "NJsonSchema.Annotations": "11.6.2",
+          "Namotion.Reflection": "3.5.0",
+          "Newtonsoft.Json": "13.0.3"
         }
+      },
+      "NJsonSchema.Annotations": {
+        "type": "Transitive",
+        "resolved": "11.6.2",
+        "contentHash": "C0CfVivVJjyEr/m/z2QXuzPnChVwFLqd+5kM+cE4gkM5ukF+QI30IPrep88wSPeYaeQL3LB/RG5PFGOxVsdHNg=="
       },
       "NJsonSchema.Extensions": {
         "type": "Transitive",
-        "resolved": "0.2.0",
-        "contentHash": "zLHUfuCmnaaQbKxqvTALrxhXV6Pbdy4G3ZlAI+7oaXdJmSyQPpMHGcxDBmw0+qHziT7jVImxU1BjcidKJHeprg==",
+        "resolved": "0.3.0",
+        "contentHash": "uNNwyczLGg54RsV2XHyAILhYY/8BRwp/V3bgHAJ3iaAlHpsewFYVutyhb4kw2ytiFHsF1zj/vXVoIJJ1SZ39HQ==",
         "dependencies": {
-          "NJsonSchema": "10.9.0"
+          "NJsonSchema": "11.6.2"
         }
       },
       "NSwag.Core": {
         "type": "Transitive",
-        "resolved": "13.16.1",
-        "contentHash": "xiX+H3Bv6zxrqJExPepO5WQVutkDUMdlUA3NqQ8VguwsYwJlkV05eF8XvmbJn/yGJWUag7vLImuXAoj0/327Bg==",
+        "resolved": "14.8.0",
+        "contentHash": "i8J4WtEa4vrbSGPtsW7tnvyRZ8EpC8Sx/GjsNQN0XXbH7f+zo6madEXW4KPobI52BIu8MoeNeVdCY71LqtGeOQ==",
         "dependencies": {
-          "NJsonSchema": "10.7.2",
-          "Newtonsoft.Json": "9.0.1"
+          "NJsonSchema": "11.6.2",
+          "Namotion.Reflection": "3.5.1",
+          "Newtonsoft.Json": "13.0.3"
         }
       },
       "OpenTelemetry": {
@@ -3245,11 +3277,11 @@
       },
       "System.IdentityModel.Tokens.Jwt": {
         "type": "Transitive",
-        "resolved": "6.34.0",
-        "contentHash": "c0misfmFT3QxKY+a16PGlj+DtiUzoPaf26m2avyPZaLRc9vlIdLtmovfRY5MqN+y/SEoBSRXrgVaeZGPgFQQ6w==",
+        "resolved": "8.23.0",
+        "contentHash": "mUuRjk0KKvF3dlF7CKcnjHn/4TFaWRDGjDRtn1rACitoIflv96apfLD9KPDisyCEuc/0ierocnHCvIXBvCL4Sw==",
         "dependencies": {
-          "Microsoft.IdentityModel.JsonWebTokens": "6.34.0",
-          "Microsoft.IdentityModel.Tokens": "6.34.0"
+          "Microsoft.IdentityModel.JsonWebTokens": "8.23.0",
+          "Microsoft.IdentityModel.Tokens": "8.23.0"
         }
       },
       "System.IO": {
@@ -3393,11 +3425,6 @@
         "resolved": "6.0.0",
         "contentHash": "AUADIc0LIEQe7MzC+I0cl0rAT8RrTAKFHl53yHjEUzNVIaUlhFY11vc2ebiVJzVBuOzun6F7FBA+8KAbGTTedQ=="
       },
-      "System.Security.Cryptography.Cng": {
-        "type": "Transitive",
-        "resolved": "4.5.0",
-        "contentHash": "WG3r7EyjUe9CMPFSs6bty5doUqT+q9pbI80hlNzo2SkPkZ4VTuZkGWjpp77JB8+uaL4DFPRdBsAY+DX3dBK92A=="
-      },
       "System.Security.Cryptography.ProtectedData": {
         "type": "Transitive",
         "resolved": "6.0.0",
@@ -3432,16 +3459,6 @@
           "System.Runtime": "4.3.0",
           "System.Text.Encoding": "4.3.0"
         }
-      },
-      "System.Text.Encodings.Web": {
-        "type": "Transitive",
-        "resolved": "4.7.2",
-        "contentHash": "iTUgB/WtrZ1sWZs84F2hwyQhiRH6QNjQv2DkwrH+WP6RoFga2Q1m3f9/Q7FG8cck8AdHitQkmkXSY8qylcDmuA=="
-      },
-      "System.Text.Json": {
-        "type": "Transitive",
-        "resolved": "4.7.2",
-        "contentHash": "TcMd95wcrubm9nHvJEQs70rC0H/8omiSGGpU4FQ/ZA1URIqD4pjmFJh2Mfv1yH1eHgJDWTi2hMDXwTET+zOOyg=="
       },
       "System.Text.RegularExpressions": {
         "type": "Transitive",
@@ -3539,90 +3556,90 @@
       },
       "WireMock.Net.Abstractions": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "5KuYpEeLTv3vP3ypNV4eSZLRtKaws5j9BqSQsM8Gemfhqw+UxiOufnGT7THm+DGbcS1CV6SXtgfVOaXdZ3wmww=="
+        "resolved": "2.35.0",
+        "contentHash": "BV4CGRW19qRohVuwiUK4RrFzQ2X1TzxHMfvi+UJqK/HNq0cXs60tCFO4nM3LmA/T/6/9R7MkFrLcSxdY3NxMwg=="
       },
       "WireMock.Net.GraphQL": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "S0dOdtMoHxABhMeZmDBkLEtSU6nKr8oPGajQZsWpJ0bTOFYnSc1LAVtV+JFQPdzH8HYkAmcRtOFOHMYkZ5ekkA==",
+        "resolved": "2.35.0",
+        "contentHash": "1BtECM1ioNVgLqcpR+soxFN+4Caq/Hwy6hgkW0IT6YMSgmHwQ4fnIfOqyLGk2wz01xDdKxSUUfJVjM0G1hnwaA==",
         "dependencies": {
           "GraphQL.NewtonsoftJson": "8.5.0",
-          "WireMock.Net.Shared": "2.34.0"
+          "WireMock.Net.Shared": "2.35.0"
         }
       },
       "WireMock.Net.Matchers.SystemTextJsonPath": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "1VUNfox5iBRk/wiUpphd69OL3xSzMG1Is/UuTAg55ESx/XTWbfNXFdNC0o5lcdGwAgKaaEnxq4O6U/ydSnGfcQ==",
+        "resolved": "2.35.0",
+        "contentHash": "CrERA5IZob5Eay0Q9hVqjaGS6sY33qu+L9WWRARjlq8108fiGxJ2T/GW0yP8Ns0tfcLsO7JsXHfLjjyVZ7JvZw==",
         "dependencies": {
           "JsonPath.Net": "2.2.0",
-          "WireMock.Net.Shared": "2.34.0"
+          "WireMock.Net.Shared": "2.35.0"
         }
       },
       "WireMock.Net.MimePart": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "4FI3rkX2RKIXIhRAEYIiNdJN15eafLz5m21VnZzURcq/uw4ZxOJ+ZpWKi58fQXda4T1c3paZEqycRRUXOktDaw==",
+        "resolved": "2.35.0",
+        "contentHash": "8UbCLYl+vYS+EB3n8SHZ5nKG5fEj+RvEXmAvL9v6IFn5ImpH2QusALHOdxx9V13k32mFrhsGqcxhyVz5/huE+g==",
         "dependencies": {
           "Stef.Validation": "0.3.0",
-          "WireMock.Net.Shared": "2.34.0"
+          "WireMock.Net.Shared": "2.35.0"
         }
       },
       "WireMock.Net.Minimal": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "i0B/d2C5rl9kg5H9Iez9Lo6zYcbWVPRHNVamNiN73Xal/isUfSMLX9yjEebFgvBSfJrfelkWQ8QLDJNNSreRmg==",
+        "resolved": "2.35.0",
+        "contentHash": "FTb0kqXwPPQcjUIAwuEjFRIfPV6Rc+pcl4aDzCxzH2f5RH6gVmHyjx+NjtZbw3B4rnhAhrepKyPby7r30dV0rQ==",
         "dependencies": {
           "JmesPath.Net": "1.1.0",
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "6.34.0",
-          "NJsonSchema.Extensions": "0.2.0",
-          "NSwag.Core": "13.16.1",
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.23.0",
+          "NJsonSchema.Extensions": "0.3.0",
+          "NSwag.Core": "14.8.0",
           "Scriban.Signed": "7.6.1",
           "SimMetrics.Net": "1.0.5",
           "TinyMapper.Signed": "4.0.0",
-          "WireMock.Net.OpenApiParser": "2.34.0",
-          "WireMock.Net.Shared": "2.34.0",
-          "WireMock.Org.Abstractions": "2.34.0"
+          "WireMock.Net.OpenApiParser": "2.35.0",
+          "WireMock.Net.Shared": "2.35.0",
+          "WireMock.Org.Abstractions": "2.35.0"
         }
       },
       "WireMock.Net.OpenApiParser": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "5RQXZ35GEJyiad5Vjt5tM6Ivr+/H3se/1HK23qhOv1YXo4f88U+i1AFrMSRlfY4We6RNr7MD1B6gdpBLCb96cA==",
+        "resolved": "2.35.0",
+        "contentHash": "7dDSYOXl4IzKz4cQdjmLcYgmgupBXdTkHDAAdoumt9cSqvVDH/snldpIZAXeHT5ApGUHfN6SVQoROv+kFBdT5g==",
         "dependencies": {
           "Newtonsoft.Json": "13.0.4",
           "RamlToOpenApiConverter.SourceOnly": "0.50.0",
           "RandomDataGenerator.Net": "1.0.19.1",
           "SharpYaml": "2.1.5",
           "Stef.Validation": "0.3.0",
-          "WireMock.Net.Abstractions": "2.34.0"
+          "WireMock.Net.Abstractions": "2.35.0"
         }
       },
       "WireMock.Net.OpenTelemetry": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "rt0/oYwwfloj2XL144vN0h/RWuLodqOi7+uW2M3RM2/7lEM38qVquTtxq/zahU0tzgvkdsZHYcjgfwetuZ3GDg==",
+        "resolved": "2.35.0",
+        "contentHash": "v6o2G1sxHbOrZsNlTfogi6zSYSk1OgkEq9E7vGCDccmngdWPkht2jPksibCsuoYSWBQvL+1PuueXMNk7FZuwRg==",
         "dependencies": {
           "OpenTelemetry.Exporter.OpenTelemetryProtocol": "1.15.3",
           "OpenTelemetry.Extensions.Hosting": "1.15.3",
           "OpenTelemetry.Instrumentation.AspNetCore": "1.15.2",
-          "WireMock.Net.Shared": "2.34.0"
+          "WireMock.Net.Shared": "2.35.0"
         }
       },
       "WireMock.Net.ProtoBuf": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "QzsNRZQtb+HrzcetrtMMmUn0ZEWPt0fucsn+LIbxVyrZETjZt5FPpKZCCVqNS3lvxKO3v+BNyfcbWkGK0B+5IA==",
+        "resolved": "2.35.0",
+        "contentHash": "CigVOEm8BmDV4AM1W4M5BWDe+PL+qSzJUziJz950KOQjD2vpJ4xDQhRkEgxxv+G/M2Dg/hZfs2asAWofQhj7qg==",
         "dependencies": {
           "ProtoBufJsonConverter": "0.12.0",
-          "WireMock.Net.Shared": "2.34.0"
+          "WireMock.Net.Shared": "2.35.0"
         }
       },
       "WireMock.Net.Shared": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "ZFeL46Kiu9FcZVhktpoAsNsUMjf1Vj+4B6amTYm9P4BV6X1b1hzTJRtMDdgQZtrfnI6cNbDNLVnBoApFyUDtjw==",
+        "resolved": "2.35.0",
+        "contentHash": "OYRssPrnhLbKKG8JNSZlp+hQnrKW4Zq9hh7y6B7f8nwSUPH/roftT9nIpI4PJrH7pfHCA3PT6LGsf2MMt1oJuA==",
         "dependencies": {
           "AnyOf": "0.5.0.1",
           "Handlebars.Net.Helpers": "2.5.5",
@@ -3635,13 +3652,13 @@
           "JsonConverter.Newtonsoft.Json": "0.13.0",
           "JsonConverter.System.Text.Json": "0.13.0",
           "Stef.Validation": "0.3.0",
-          "WireMock.Net.Abstractions": "2.34.0"
+          "WireMock.Net.Abstractions": "2.35.0"
         }
       },
       "WireMock.Org.Abstractions": {
         "type": "Transitive",
-        "resolved": "2.34.0",
-        "contentHash": "SP3HBWAPzmBSc7tVa5/hKI3rKfuGZO9Sb1GB91sz3v9ZqYEDnzt0d1X24MG1+oGJ1fDQJimT9Q25n0GTR4CPtQ=="
+        "resolved": "2.35.0",
+        "contentHash": "DM7atAKGFzy7BqNphX/rBrccG0IlQkjrgUDwgvZi7Zy8kUXxplC3g/HvnSYOF6QdNH4nrsLatlujOGd0JkdTYw=="
       },
       "XPath2": {
         "type": "Transitive",
@@ -3682,7 +3699,7 @@
           "Microsoft.NET.Test.Sdk": "[18.12.0, )",
           "NSubstitute": "[6.2.0, )",
           "SonarScanner.MSBuild.Common": "[12.2.0, )",
-          "WireMock.Net": "[2.34.0, )",
+          "WireMock.Net": "[2.35.0, )",
           "altcover": "[9.0.189, )"
         }
       }
