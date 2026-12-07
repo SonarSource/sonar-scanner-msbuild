@@ -197,6 +197,7 @@ jobs:
           /d:sonar.token="$env:SONAR_TOKEN"
           /d:sonar.cs.opencover.reportsPaths="${{ github.workspace }}\Coverage\*.xml"
           /d:sonar.cs.vstest.reportsPaths="${{ github.workspace }}\TestResults\*.trx"
+          /d:sonar.coverage.exclusions="scripts/**/*.ps1"
           /d:sonar.sca.exclusions="its/projects/**"
 
       - name: Build and analyze
