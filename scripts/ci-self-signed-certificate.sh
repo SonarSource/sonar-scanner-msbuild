@@ -8,6 +8,8 @@ openssl req -newkey rsa:2048 -x509 -sha256 -addext "subjectAltName = DNS:localho
   -out "$CERTS_DIR/system-trusted.crt" -subj "/C=CS/ST=U/L=U/O=U/OU=U" -keyout "$CERTS_DIR/system-trusted.key"
 openssl pkcs12 -export -out "$CERTS_DIR/system-trusted.p12" -inkey "$CERTS_DIR/system-trusted.key" \
   -in "$CERTS_DIR/system-trusted.crt" -passout pass:changeit
+# The JDK (and its cacerts) may come from a restored mise cache that already contains the alias from a previous run.
+keytool -delete -storepass changeit -cacerts -alias system-trusted >/dev/null 2>&1 || true
 keytool -import -storepass changeit -noprompt -cacerts -alias system-trusted -file "$CERTS_DIR/system-trusted.crt"
 
 case "$(uname -s)" in
