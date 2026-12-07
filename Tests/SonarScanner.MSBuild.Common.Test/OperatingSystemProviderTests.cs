@@ -34,26 +34,26 @@ public class OperatingSystemProviderTests
     }
 
     [TestMethod]
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     public void OperatingSystem_Windows() =>
         new OperatingSystemProvider(Substitute.For<IFileWrapper>(), Substitute.For<ILogger>()).OperatingSystem().Should().Be(PlatformOS.Windows);
 
     [TestMethod]
-    [TestCategory(TestCategories.NoWindows)]
-    [TestCategory(TestCategories.NoLinux)]
+    [OSCondition(OperatingSystems.OSX)]
+
     public void OperatingSystem_MacOS() =>
         new OperatingSystemProvider(Substitute.For<IFileWrapper>(), Substitute.For<ILogger>()).OperatingSystem().Should().Be(PlatformOS.MacOSX);
 
     [TestMethod]
-    [TestCategory(TestCategories.NoWindows)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Linux)]
+
     public void OperatingSystem_Linux() =>
         new OperatingSystemProvider(Substitute.For<IFileWrapper>(), Substitute.For<ILogger>()).OperatingSystem().Should().Be(PlatformOS.Linux);
 
     [TestMethod]
-    [TestCategory(TestCategories.NoWindows)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Linux)]
+
     [DataRow("/etc/os-release", "alpine", true)]
     [DataRow("/etc/os-release", "ubuntu", false)]
     [DataRow("/etc/os-release", "\"rocky\"", false)] // https://github.com/which-distro/os-release/blob/main/rocky/8.6
@@ -65,8 +65,8 @@ public class OperatingSystemProviderTests
         new OperatingSystemProvider(FileWrapperWithOSFile(path, id), Substitute.For<ILogger>()).OperatingSystem().Should().Be(isAlpine ? PlatformOS.Alpine : PlatformOS.Linux);
 
     [TestMethod]
-    [TestCategory(TestCategories.NoWindows)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Linux)]
+
     public void OperatingSystem_InvalidAccess_IsLinux()
     {
         var exception = new UnauthorizedAccessException();
@@ -81,32 +81,32 @@ public class OperatingSystemProviderTests
     }
 
     [TestMethod]
-    [TestCategory(TestCategories.NoLinux)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Linux)]
     public void OperatingSystem_WindowsAndMacOS_AreNotAlpine() =>
         new OperatingSystemProvider(FileWrapperForAlpine(), Substitute.For<ILogger>()).OperatingSystem().Should().NotBe(PlatformOS.Alpine);
 
     [TestMethod]
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     public void IsUnix_OnWindows_IsFalse() =>
         new OperatingSystemProvider(Substitute.For<IFileWrapper>(), Substitute.For<ILogger>()).IsUnix().Should().Be(false);
 
     [TestMethod]
-    [TestCategory(TestCategories.NoWindows)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     public void IsUnix_OnUnix_IsTrue() =>
         new OperatingSystemProvider(Substitute.For<IFileWrapper>(), Substitute.For<ILogger>()).IsUnix().Should().Be(true);
 
     [TestMethod]
-    [TestCategory(TestCategories.NoWindows)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Linux)]
+
     public void IsUnix_OnAlpine_IsTrue() =>
         new OperatingSystemProvider(FileWrapperForAlpine(), Substitute.For<ILogger>()).IsUnix().Should().Be(true);
 
 #if NET
 
     [TestMethod]
-    [TestCategory(TestCategories.NoWindows)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Linux)]
+
     public void SetPermission()
     {
         var filePath = TestUtils.CreateFile(TestUtils.CreateTestSpecificFolderWithSubPaths(TestContext), "testfile.txt", "content");

@@ -227,8 +227,8 @@ public class ProcessRunnerTests
     }
 
     [TestMethod]
-    [TestCategory(TestCategories.NoMacOS)]
-    [TestCategory(TestCategories.NoLinux)]
+    [OSCondition(OperatingSystems.Windows)]
+
     public void ProcRunner_StandardInput_BatchfileWithCodePageSetTo_UTF8()
     {
         var context = new ProcessRunnerContext(TestContext, $"""

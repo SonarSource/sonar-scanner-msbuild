@@ -59,8 +59,8 @@ public class TarGzUnpackTests
         runtime.Logger.Should().HaveDebugOnce($"There was an error when trying to set permissions for '{filePath}'. Sample exception message");
     }
 
-    [TestCategory(TestCategories.NoMacOS)]
-    [TestCategory(TestCategories.NoLinux)]
+    [OSCondition(OperatingSystems.Windows)]
+
     [TestMethod]
     public void TarGzUnpacking_BackslashRootedPath()
     {

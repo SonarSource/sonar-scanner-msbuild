@@ -26,8 +26,8 @@ public class WildcardPatternMatcherTest
     /// <summary>
     /// Based on https://github.com/SonarSource/sonar-plugin-api/blob/master/plugin-api/src/test/java/org/sonar/api/utils/WildcardPatternTest.java.
     /// </summary>
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     [TestMethod]
     [DataRow("Foo", "Foo", true)]
     [DataRow("foo", "FOO", false)]
@@ -97,7 +97,7 @@ public class WildcardPatternMatcherTest
     public void IsMatch_MatchesPatternsAsExpected_WindowsPaths(string pattern, string input, bool expectedResult) =>
         WildcardPatternMatcher.IsMatch(pattern, input, false).Should().Be(expectedResult);
 
-    [TestCategory(TestCategories.NoWindows)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     [TestMethod]
     [DataRow("Foo", "Foo", true)]
     [DataRow("foo", "FOO", false)]

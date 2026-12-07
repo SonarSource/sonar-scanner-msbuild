@@ -28,12 +28,6 @@ if ($TestToRun -eq "IT") {
     Set-Location -Path "$PSScriptRoot/.."
 
 
-    if (-not [string]::IsNullOrWhiteSpace($TestFilter)) {
-        $TestFilter = "Testcategory!=NoUnixNeedsReview & Testcategory!=NoLinux & $TestFilter"
-    } else {
-        $TestFilter = "Testcategory!=NoUnixNeedsReview & Testcategory!=NoLinux"
-    }
-
     $solutionFile = "$PSScriptRoot/../SonarScanner.MSBuild.sln"
     # Parse the .sln file to extract project paths
     $testProjects = Select-String -Path $solutionFile -Pattern "Project.*=.*" |
@@ -64,5 +58,6 @@ if ($TestToRun -eq "IT") {
     }
 
     Write-Host "Running tests with filter: $TestFilter"
-    dotnet test --no-build --framework net10.0 --logger "console;verbosity=minimal" --filter "$TestFilter" --results-directory "/tmp/TestResults"
+    $filterArgs = if ([string]::IsNullOrWhiteSpace($TestFilter)) { @() } else { @("--filter", $TestFilter) }
+    dotnet test --no-build --framework net10.0 --logger "console;verbosity=minimal" @filterArgs --results-directory "/tmp/TestResults"
 }

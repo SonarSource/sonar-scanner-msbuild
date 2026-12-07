@@ -39,8 +39,8 @@ public partial class ScannerEngineInputGeneratorTest
     }
 
     // On Unix, there always is a best common root "/" and there are never projects outside of the root.
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     [TestMethod]
     public void ComputeProjectBaseDir_BestCommonRoot_ProjectOutsideRoot_LogsWarning()
     {
@@ -62,8 +62,8 @@ public partial class ScannerEngineInputGeneratorTest
     }
 
     // On Linux there always is a best common root "/".
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     [TestMethod]
     public void ComputeProjectBaseDir_NoBestCommonRoot_ReturnsNull()
     {
@@ -124,8 +124,8 @@ public partial class ScannerEngineInputGeneratorTest
     }
 
     // On Unix, there always is a best common root "/".
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     [TestMethod]
     public void ComputeProjectBaseDir_BestCommonRoot_CaseSensitive_NoRoot_ReturnsNull()
     {
@@ -145,8 +145,8 @@ public partial class ScannerEngineInputGeneratorTest
     }
 
     // Case sensitive tests don't apply to Unix.
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     [TestMethod]
     public void ComputeProjectBaseDir_BestCommonRoot_CaseInsensitive()
     {
@@ -165,8 +165,8 @@ public partial class ScannerEngineInputGeneratorTest
     }
 
     // On Unix, there always is a best common root "/".
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     [TestMethod]
     public void ComputeProjectBaseDir_WorkingDirectory_FilesOutsideWorkingDirectory_NoCommonRoot()
     {
@@ -276,8 +276,8 @@ public partial class ScannerEngineInputGeneratorTest
     }
 
     [TestMethod]
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     public void ComputeProjectBaseDir_Windows()
     {
         VerifyProjectBaseDir(

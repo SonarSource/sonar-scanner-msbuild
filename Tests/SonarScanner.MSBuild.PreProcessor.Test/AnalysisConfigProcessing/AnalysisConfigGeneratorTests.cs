@@ -575,8 +575,8 @@ public class AnalysisConfigGeneratorTests
         config.LocalSettings.Should().NotContain(x => x.Id == "sonar.tests");
     }
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     [TestMethod]
     public void GenerateFile_TrustStoreProperties_Mapped()
     {
@@ -597,8 +597,8 @@ public class AnalysisConfigGeneratorTests
         Property.TryGetProperty("javax.net.ssl.trustStorePassword", config.ScannerOptsSettings, out _).Should().BeFalse();
     }
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
+
     [TestMethod]
     public void GenerateFile_TrustStorePropertiesNullValue_Unmapped()
     {
