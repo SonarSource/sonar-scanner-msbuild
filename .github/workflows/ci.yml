@@ -280,7 +280,7 @@ jobs:
       checks: write
     steps:
       - name: Setup Cloudflare WARP
-        uses: SonarSource/gh-action_setup-cloudflare-warp@v1
+        uses: SonarSource/gh-action_setup-cloudflare-warp@v2
         id: warp
 
       - name: Remove pre-existing .bash_profile
@@ -374,7 +374,7 @@ jobs:
             testInclude: "**/cloud/*"
     steps:
       - name: Setup Cloudflare WARP
-        uses: SonarSource/gh-action_setup-cloudflare-warp@v1
+        uses: SonarSource/gh-action_setup-cloudflare-warp@v2
         id: warp
 
       - name: Remove pre-existing .bash_profile
