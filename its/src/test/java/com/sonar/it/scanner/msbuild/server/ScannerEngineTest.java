@@ -19,9 +19,12 @@
  */
 package com.sonar.it.scanner.msbuild.server;
 
+import com.google.gson.Gson;
 import com.sonar.it.scanner.msbuild.utils.AnalysisContext;
 import com.sonar.it.scanner.msbuild.utils.ContextExtension;
 import com.sonar.it.scanner.msbuild.utils.OSPlatform;
+import com.sonar.it.scanner.msbuild.utils.ScannerEngineInput;
+import com.sonar.it.scanner.msbuild.utils.ScannerEngineInput.ScannerProperty;
 import com.sonar.it.scanner.msbuild.utils.TestUtils;
 import com.sonar.it.scanner.msbuild.utils.Timeout;
 import com.sonar.orchestrator.util.StreamConsumer;
@@ -30,6 +33,7 @@ import com.sonar.orchestrator.util.command.CommandExecutor;
 import java.io.File;
 import java.io.IOException;
 import java.io.StringWriter;
+import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.regex.Pattern;
@@ -60,23 +64,46 @@ class ScannerEngineTest {
     context.begin
       .setProperty("sonar.scanner.internal.dumpToFile", exportPath.toString())
       .setProperty("sonar.scanner.skipJreProvisioning", "true")
+      .setProperty("sonar.scanner.proxyPassword", "secret-proxy-password")
       .setProperty("sonar.buildString", "exported value");
 
     assertThat(context.begin.execute(ORCHESTRATOR).isSuccess()).isTrue();
     assertThat(context.build.execute().isSuccess()).isTrue();
-    var endResult = context.end.execute(ORCHESTRATOR, false);
+    var endResult = context.end
+      .setProperty("sonar.scanner.proxyPassword", "secret-proxy-password")
+      .execute(ORCHESTRATOR, false);
     assertThat(endResult.isSuccess()).isTrue();
     // Asserted on the logs, not on the server: report processing is asynchronous, so an empty list of analyses alone would not prove that no report was submitted.
     assertThat(endResult.getLogsLines(x -> x.contains("More about the report processing at"))).isEmpty();
 
-    try (var reader = java.nio.file.Files.newBufferedReader(exportPath)) {
-      var input = new com.google.gson.Gson().fromJson(reader, com.sonar.it.scanner.msbuild.utils.ScannerEngineInput.class);
+    try (var reader = Files.newBufferedReader(exportPath)) {
+      var input = new Gson().fromJson(reader, ScannerEngineInput.class);
       assertThat(input.scannerProperties())
         .extracting(x -> tuple(x.key(), x.value()))
         .contains(tuple("sonar.buildString", "exported value"));
-      assertThat(input.scannerProperties()).extracting(x -> x.key()).doesNotContain("sonar.token", "sonar.login", "sonar.password");
+      assertThat(input.scannerProperties())
+        .extracting(ScannerProperty::key)
+        .doesNotContain("sonar.token", "sonar.login", "sonar.password", "sonar.scanner.proxyPassword");
     }
     assertThat(TestUtils.newWsClient(ORCHESTRATOR).projectAnalyses().search(new SearchRequest().setProject(context.projectKey)).getAnalysesList()).isEmpty();
+  }
+
+  @Test
+  void dumpToFileFailsWhenExportPathIsUnwritable() {
+    var context = AnalysisContext.forServer("Empty");
+    ORCHESTRATOR.getServer().provisionProject(context.projectKey, context.projectKey);
+    var exportPath = context.projectDir.resolve("missing-dir").resolve("export.json").toAbsolutePath();
+    context.begin
+      .setProperty("sonar.scanner.internal.dumpToFile", exportPath.toString())
+      .setProperty("sonar.scanner.skipJreProvisioning", "true");
+
+    assertThat(context.begin.execute(ORCHESTRATOR).isSuccess()).isTrue();
+    assertThat(context.build.execute().isSuccess()).isTrue();
+    var endResult = context.end.execute(ORCHESTRATOR, false);
+    assertThat(endResult.isSuccess()).isFalse();
+    assertThat(endResult.getLogs()).contains("Could not write Scanner Engine Input to '" + exportPath + "'.");
+    assertThat(endResult.getLogsLines(x -> x.contains("More about the report processing at"))).isEmpty();
+    assertThat(Files.exists(exportPath)).isFalse();
   }
 
   @Test

@@ -224,6 +224,17 @@ public partial class PreProcessorTests
     }
 
     [TestMethod]
+    public async Task Execute_DumpToFile_EmptyValue_ReturnsFalseAndLogsError()
+    {
+        using var context = new Context(TestContext);
+
+        (await context.Execute(CreateArgs().Append($"/d:{SonarProperties.DumpToFile}="))).Should().BeFalse();
+
+        await context.Factory.EngineResolver.DidNotReceiveWithAnyArgs().ResolvePath(null);
+        context.Factory.Runtime.Logger.Should().HaveErrors($"The format of the analysis property {SonarProperties.DumpToFile}= is invalid");
+    }
+
+    [TestMethod]
     public async Task Execute_EndToEnd_ScannerEngineDownloadFails()
     {
         using var context = new Context(TestContext);

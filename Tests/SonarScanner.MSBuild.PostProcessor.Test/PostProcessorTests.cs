@@ -426,35 +426,41 @@ public class PostProcessorTests
         coverageTelemetryLoggedAtExport.Should().BeTrue("coverage processing must complete before the export");
         runtime.Telemetry.OutputPath.Should().Be(settings.SonarOutputDirectory);
         AssertProcessCoverageReportsCalledIfNetFramework();
-        runtime.File.Received(1).WriteAllText(path, Arg.Is<string>(x => x == scannerEngineInput.CloneForExport().ToString()));
+        runtime.File.Received(1).WriteAllText(path, Arg.Is<string>(x => x == scannerEngineInput.CloneWithoutSensitiveData(null).ToString()));
         runtime.File.Received(1).WriteAllText(
             Path.Combine(settings.SonarOutputDirectory, "ScannerEngineInput.json"),
             Arg.Is<string>(x => x == scannerEngineInput.CloneWithoutSensitiveData().ToString()));
-        new ScannerEngineInputReader(scannerEngineInput.CloneForExport().ToString()).AssertPropertyDoesNotExist(SonarProperties.SonarToken);
+        new ScannerEngineInputReader(scannerEngineInput.CloneWithoutSensitiveData(null).ToString()).AssertPropertyDoesNotExist(SonarProperties.SonarToken);
     }
 
     [TestMethod]
     [DataRow("io")]
-    [DataRow("permission")]
-    [DataRow("path")]
-    [DataRow("unsupported")]
-    public void PostProc_DumpToFile_WriteFailure(string failure)
+    [DataRow("unexpected")]
+    public void PostProc_DumpToFile_WriteFails_LogsErrorAndReturnsFalse(string failure)
     {
         var path = Path.Combine(settings.AnalysisBaseDirectory, "export.json");
         config.LocalSettings = [new(SonarProperties.DumpToFile, path)];
-        Exception exception = failure switch
-        {
-            "io" => new IOException(),
-            "permission" => new UnauthorizedAccessException(),
-            "path" => new ArgumentException("Invalid export path."),
-            _ => new NotSupportedException()
-        };
+        Exception exception = failure == "io"
+            ? new IOException("Disk full.")
+            : new InvalidOperationException("Unexpected failure.");
         runtime.File.When(x => x.WriteAllText(path, Arg.Any<string>())).Do(_ => throw exception);
 
         Execute().Should().BeFalse();
 
         engine.DidNotReceiveWithAnyArgs().Execute(null, null, null);
-        runtime.Logger.Should().HaveErrors(1);
+        runtime.Logger.Should().HaveErrors($"Could not write Scanner Engine Input to '{path}'. {exception.Message}");
+    }
+
+    [TestMethod]
+    public void PostProc_DumpToFile_NoProjectsToAnalyze_DoesNotWriteExportAndReturnsFalse()
+    {
+        var path = Path.Combine(settings.AnalysisBaseDirectory, "export.json");
+        config.LocalSettings = [new(SonarProperties.DumpToFile, path)];
+
+        Execute(withProject: false).Should().BeFalse();
+
+        runtime.File.DidNotReceiveWithAnyArgs().WriteAllText(null, null);
+        engine.DidNotReceiveWithAnyArgs().Execute(null, null, null);
     }
 
     private static EnvironmentVariableScope CleanScope() =>

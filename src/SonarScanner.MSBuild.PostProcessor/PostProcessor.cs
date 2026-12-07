@@ -76,10 +76,9 @@ public class PostProcessor
             runtime.Telemetry[TelemetryKeys.EndstepCoverageConversion] = ProcessCoverageReport(config, settings, input);
             runtime.Telemetry.Write(settings.SonarOutputDirectory);
             DumpScannerEngineInput(settings, input);
-            // The export comes last, after coverage processing and telemetry, so it holds what a regular analysis would have sent to the engine.
-            // The setting is read from the merged provider: the begin step persisted it in the local settings of the analysis config.
+            // Export runs last (after coverage and telemetry) so the file matches what a regular analysis sends to the engine.
             return config.CreatePropertyProvider(true, runtime.Logger).TryGetProperty(SonarProperties.DumpToFile, out var dumpToFile)
-                ? ExportScannerEngineInput(dumpToFile.Value, input)
+                ? ExportScannerEngineInput(input, dumpToFile.Value)
                 : sonarEngine.Execute(config, input.ToString(), cmdLineArgs);
         }
         else
@@ -91,19 +90,17 @@ public class PostProcessor
     internal void SetScannerEngineInputGenerator(ScannerEngineInputGenerator scannerEngineInputGenerator) =>
         this.scannerEngineInputGenerator = scannerEngineInputGenerator;
 
-    private bool ExportScannerEngineInput(string path, ScannerEngineInput input)
+    private bool ExportScannerEngineInput(ScannerEngineInput input, string path)
     {
-        // The exported file is meant to be used as scanner engine input again. That is why sensitive properties are removed instead of being masked
-        // like in the troubleshooting file (see DumpScannerEngineInput): a masked value would be used as a real credential, a missing one can be provided again.
-        // The path is provided by the user, so a path that cannot be written is reported as an error and not as a crash of the end step.
+        // The exported file is meant to be used as scanner engine input again, so sensitive properties are removed instead of masked.
         try
         {
-            runtime.File.WriteAllText(path, input.CloneForExport().ToString());
+            runtime.File.WriteAllText(path, input.CloneWithoutSensitiveData(null).ToString());
             return true;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Security.SecurityException)
+        catch (Exception ex)
         {
-            runtime.LogError(Resources.ERROR_WritingScannerEngineInput, path);
+            runtime.LogError(Resources.ERROR_WritingScannerEngineInput, path, ex.Message);
             return false;
         }
     }
