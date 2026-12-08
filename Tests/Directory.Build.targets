@@ -35,4 +35,8 @@
     <Using Include="TestUtilities.Assertions" />
   </ItemGroup>
 
+  <!-- Readable trx names (<project>_<tfm>_<timestamp>.trx) for the CI test summaries. -->
+  <PropertyGroup Condition="'$(ContinuousIntegrationBuild)' == 'true'">
+    <VSTestLogger>trx%3BLogFilePrefix=$(MSBuildProjectName)</VSTestLogger>
+  </PropertyGroup>
 </Project>
