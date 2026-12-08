@@ -262,8 +262,7 @@ public partial class ScannerEngineInputGeneratorTest
     }
 
     // SONARMSBRU-335 Case sensitive test is only relevant for Windows OS, as it is case insensitive by default
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     public void Generate_SharedFiles_CaseInsensitive()
     {

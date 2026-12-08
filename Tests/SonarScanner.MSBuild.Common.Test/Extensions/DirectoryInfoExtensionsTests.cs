@@ -27,8 +27,7 @@ public class DirectoryInfoExtensionsTests
     public void WithTrailingSeparator_Null() =>
         ((Action)(() => DirectoryInfoExtensions.WithTrailingDirectorySeparator(null))).Should().Throw<ArgumentNullException>().And.ParamName.Should().Be("directory");
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     [DataRow(@"C:\SomeDirectory", @"C:\SomeDirectory\")]
     [DataRow(@"C:\SomeDirectory\", @"C:\SomeDirectory\")]
@@ -36,7 +35,7 @@ public class DirectoryInfoExtensionsTests
     public void WithTrailingSeparator_EndsWithBackslash_Windows(string directory, string expected) =>
         new DirectoryInfo(directory).WithTrailingDirectorySeparator().Should().Be(expected);
 
-    [TestCategory(TestCategories.NoWindows)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     [TestMethod]
     [DataRow(@"/mnt/c/SomeDirectory", @"/mnt/c/SomeDirectory/")]
     [DataRow(@"/mnt/c/SomeDirectory/", @"/mnt/c/SomeDirectory/")]
@@ -84,8 +83,7 @@ public class DirectoryInfoExtensionsTests
     public void Parts_Null() =>
         ((Action)(() => DirectoryInfoExtensions.Parts(null))).Should().Throw<ArgumentNullException>().And.ParamName.Should().Be("directory");
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     [DataRow(@"C:\", @"C:\")]
     [DataRow(@"C:\Foo\Bar", @"C:\", "Foo", "Bar")]
@@ -93,7 +91,7 @@ public class DirectoryInfoExtensionsTests
     public void Parts_Windows(string directory, params string[] parts) =>
         new DirectoryInfo(directory).Parts().Should().BeEquivalentTo(parts);
 
-    [TestCategory(TestCategories.NoWindows)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     [TestMethod]
     [DataRow("/mnt/c/", "/", "mnt", "c")]
     [DataRow("/mnt/c/Foo/Bar", "/", "mnt", "c", "Foo", "Bar")]
@@ -113,8 +111,7 @@ public class DirectoryInfoExtensionsTests
     public void BestCommonPrefix_Empty() =>
         DirectoryInfoExtensions.BestCommonPrefix([], StringComparer.Ordinal).Should().BeNull();
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     [DataRow(null, @"C:\", @"D:\Dir")]
     [DataRow(
@@ -160,7 +157,7 @@ public class DirectoryInfoExtensionsTests
     public void BestCommonPrefix_Windows(string commonPrefix, params string[] paths) =>
         paths.Select(x => new DirectoryInfo(x)).BestCommonPrefix(StringComparer.Ordinal).Should().BeEquivalentTo(commonPrefix is null ? null : new { FullName = commonPrefix });
 
-    [TestCategory(TestCategories.NoWindows)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     [TestMethod]
     [DataRow("/", @"/C/", @"/D/Dir")]
     [DataRow(
@@ -206,8 +203,7 @@ public class DirectoryInfoExtensionsTests
     public void BestCommonPrefix_Unix(string commonPrefix, params string[] paths) =>
         paths.Select(x => new DirectoryInfo(x)).BestCommonPrefix(StringComparer.Ordinal).Should().BeEquivalentTo(commonPrefix is null ? null : new { FullName = commonPrefix });
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     [DynamicData(nameof(CommonPrefixCasing_Windows))]
     public void BestCommonPrefix_Comparer_Windows(string[] paths, StringComparer comparer, string expected) =>
@@ -221,7 +217,7 @@ public class DirectoryInfoExtensionsTests
             [new[] { @"c:\InRoot.cs", @"C:\SubDir\A.cs" }, StringComparer.InvariantCulture, null]
         ];
 
-    [TestCategory(TestCategories.NoWindows)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     [TestMethod]
     [DynamicData(nameof(CommonPrefixCasing_Unix))]
     public void BestCommonPrefix_Comparer_Unix(string[] paths, StringComparer comparer, string expected) =>

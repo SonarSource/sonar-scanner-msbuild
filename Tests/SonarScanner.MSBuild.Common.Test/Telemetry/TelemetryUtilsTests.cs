@@ -93,7 +93,7 @@ public class TelemetryUtilsTests
     public void LoggedTelemetryFromProperties(string propertyId, string value, params string[] exepectedTelemetry) =>
         AssertTelemetry(propertyId, value, exepectedTelemetry);
 
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.OSX)]
     [TestMethod]
     [DataRow(SonarProperties.JavaExePath, "invalidFileName.exe;*>\0//", "dotnetenterprise.s4net.params.sonar_scanner_javaexepath.source=CLI")]
     public void LoggedTelemetryFromPropertiesNoMacOS(string propertyId, string value, params string[] exepectedTelemetry) =>

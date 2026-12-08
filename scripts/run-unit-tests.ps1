@@ -11,7 +11,7 @@ function Run-Tests-With-Coverage ([string]$ProjectPath) {
     # Built as its own variable and passed as a single quoted argument. Interpolating $SourcesDirectory/$ProjectNameLiteral directly inside an unquoted /p:Key=Val,...
     # token broke under pwsh's native-argument-passing to dotnet, silently.
     $MsbuildProperties = "AltCover=true,AltCoverForce=true,AltCoverVisibleBranches=true,AltCoverAssemblyFilter=testhost|AltCover|Microsoft|protobuf|Humanizer|GraphQL|StructuredLogger|Test,AltCoverAttributeFilter=ExcludeFromCodeCoverage,AltCoverReport=$SourcesDirectory/Coverage/$ProjectNameLiteral.xml"
-    dotnet test $ProjectPath --configuration $BuildConfiguration --results-directory "$SourcesDirectory\TestResults" --no-build --no-restore --filter "TestCategory!=NoWindows" "/p:$MsbuildProperties"
+    dotnet test $ProjectPath --configuration $BuildConfiguration --results-directory "$SourcesDirectory\TestResults" --no-build --no-restore "/p:$MsbuildProperties"
     Test-ExitCode "ERROR: Unit tests for '$ProjectPath' FAILED."
 }
 

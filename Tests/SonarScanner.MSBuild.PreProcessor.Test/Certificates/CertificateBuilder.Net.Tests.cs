@@ -33,7 +33,7 @@ namespace SonarScanner.MSBuild.PreProcessor.Test.Certificates;
 // Mocking OCSP requires a lot of work, is error-prone and is not worth the effort.
 public partial class CertificateBuilderTests
 {
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.OSX)]
     [TestMethod]
     public async Task CrlListIsRequestedWithCustomTrustStore()
     {
@@ -64,7 +64,7 @@ public partial class CertificateBuilderTests
         crlServer.LogEntries.Should().Contain(x => x.RequestMessage.Path == "/Revoked.crl");
     }
 
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.OSX)]
     [TestMethod]
     public async Task CrlListIsRequestedAndRevokedCertificateIsDetected()
     {

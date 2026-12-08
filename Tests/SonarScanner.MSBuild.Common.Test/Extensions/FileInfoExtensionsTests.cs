@@ -23,8 +23,7 @@ namespace SonarScanner.MSBuild.Common.Extensions.Test;
 [TestClass]
 public class FileInfoExtensionsTests
 {
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     [DataRow(@"C:\Src\File.cs", @"C:\Src\")]
     [DataRow(@"C:\Src\File.cs", @"C:\Src")]
@@ -41,15 +40,14 @@ public class FileInfoExtensionsTests
     public void IsInDirectory_True_Windows(string file, string directory) =>
         new FileInfo(file).IsInDirectory(new DirectoryInfo(directory)).Should().BeTrue();
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     [DataRow(@"C:\SrcFile.cs", @"C:\Src")]
     [DataRow(@"C:\Src\File.cs", @"C:\Src\Bar")]
     public void IsInDirectory_False_Windows(string file, string directory) =>
         new FileInfo(file).IsInDirectory(new DirectoryInfo(directory)).Should().BeFalse();
 
-    [TestCategory(TestCategories.NoWindows)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     [TestMethod]
     [DataRow(@"/mnt/c/Src/File.cs", @"/mnt/c/Src/")]
     [DataRow(@"/mnt/c/Src/File.cs", @"/mnt/c/Src")]
@@ -61,7 +59,7 @@ public class FileInfoExtensionsTests
     public void IsInDirectory_True_Unix(string file, string directory) =>
         new FileInfo(file).IsInDirectory(new DirectoryInfo(directory)).Should().BeTrue();
 
-    [TestCategory(TestCategories.NoWindows)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     [TestMethod]
     [DataRow(@"/mnt/c/SrcFile.cs", @"/mnt/c/Src")]
     [DataRow(@"/mnt/c/Src/File.cs", @"/mnt/c/Src/Bar")]

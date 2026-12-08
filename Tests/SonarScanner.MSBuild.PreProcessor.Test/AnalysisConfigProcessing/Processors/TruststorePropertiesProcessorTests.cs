@@ -51,8 +51,7 @@ public class TruststorePropertiesProcessorTests
         Property.TryGetProperty("javax.net.ssl.trustStore", config.LocalSettings, out _).Should().BeFalse();
     }
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     public void Update_TrustStorePropertiesNullValue_NotMapped_Windows()
     {
@@ -75,8 +74,7 @@ public class TruststorePropertiesProcessorTests
         Property.TryGetProperty("javax.net.ssl.trustStore", config.LocalSettings, out _).Should().BeFalse();
     }
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     public void Update_TrustStorePropertiesValue_Mapped()
     {
@@ -195,8 +193,7 @@ public class TruststorePropertiesProcessorTests
         config.LocalSettings.Should().ContainSingle(x => x.Id == id && x.Value == value);
     }
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     [DataRow(@"C:\path\to\truststore.pfx", @"""C:/path/to/truststore.pfx""")]
     [DataRow(@"C:\path\to\My trustore.pfx", @"""C:/path/to/My trustore.pfx""")]
@@ -245,8 +242,7 @@ public class TruststorePropertiesProcessorTests
         Property.TryGetProperty(SonarProperties.TruststorePassword, config.LocalSettings, out _).Should().BeFalse();
     }
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     [DataRow("itchange", @"""itchange""")]
     [DataRow("it change", @"""it change""")]
@@ -323,7 +319,7 @@ public class TruststorePropertiesProcessorTests
         AssertExpectedScannerOptsSettings("javax.net.ssl.trustStore", javaHomeCacerts.Replace(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar), config);
     }
 
-    [TestCategory(TestCategories.NoLinux)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Linux)]
     [TestMethod]
     public void Update_TrustedByTheSystem_Windows()
     {
@@ -339,7 +335,7 @@ public class TruststorePropertiesProcessorTests
         AssertExpectedScannerOptsSettings("javax.net.ssl.trustStoreType", "Windows-ROOT", config);
     }
 
-    [TestCategory(TestCategories.NoLinux)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Linux)]
     [TestMethod]
     public void Update_TrustedByTheSystemPasswordProvided_Windows()
     {

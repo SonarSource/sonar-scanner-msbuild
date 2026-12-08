@@ -330,7 +330,7 @@ public class BuildVNextCoverageReportProcessorTests
         sut.FindFallbackCoverageFiles().Should().BeEmpty();
     }
 
-    [TestCategory(TestCategories.NoLinux)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Linux)]
     [TestMethod]
     public void FindFallbackCoverageFiles_FilesLocatedCorrectly_Windows_Mac()
     {
@@ -346,8 +346,7 @@ public class BuildVNextCoverageReportProcessorTests
         sut.FindFallbackCoverageFiles().Should().BeEquivalentTo(lowerCasePath, upperCasePath);
     }
 
-    [TestCategory(TestCategories.NoWindows)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Linux)]
     [TestMethod]
     public void FindFallbackCoverageFiles_FilesLocatedCorrectly_Linux()
     {

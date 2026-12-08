@@ -195,8 +195,7 @@ public class AdditionalFilesServiceTest
         files.Tests.Should().BeEmpty();
     }
 
-    [TestCategory(TestCategories.NoLinux)]
-    [TestCategory(TestCategories.NoMacOS)]
+    [OSCondition(OperatingSystems.Windows)]
     [TestMethod]
     [DataRow("build-wrapper-dump.json")]
     [DataRow("./compile_commands.json")]
@@ -208,7 +207,7 @@ public class AdditionalFilesServiceTest
     public void AdditionalFiles_ExcludedFilesIgnored_Windows(string excluded) =>
         AdditionalFiles_ExcludedFilesIgnored(excluded);
 
-    [TestCategory(TestCategories.NoWindows)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     [TestMethod]
     [DataRow("build-wrapper-dump.json")]
     [DataRow("./compile_commands.json")]

@@ -193,7 +193,7 @@ public class FileWrapperTests
     }
 
     [TestMethod]
-    [TestCategory(TestCategories.NoWindows)]
+    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     public void ShortName_ReturnsLongNameOnNix()
     {
         var sut = FileWrapper.Instance;
@@ -203,8 +203,7 @@ public class FileWrapperTests
     }
 
     [TestMethod]
-    [TestCategory(TestCategories.NoMacOS)]
-    [TestCategory(TestCategories.NoLinux)]
+    [OSCondition(OperatingSystems.Windows)]
     [DataRow("")]
     [DataRow(@"\\?\")]
     public void ShortName_WithFileNameLongerThanMaxPath_ReturnsShortName(string extendedPath)
@@ -232,8 +231,7 @@ public class FileWrapperTests
     }
 
     [TestMethod]
-    [TestCategory(TestCategories.NoMacOS)]
-    [TestCategory(TestCategories.NoLinux)]
+    [OSCondition(OperatingSystems.Windows)]
     public void ShortName_WithFileNameLongerThanMaxPath_Nonexisting()
     {
         var sut = FileWrapper.Instance;
