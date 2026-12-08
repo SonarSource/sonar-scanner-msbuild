@@ -196,7 +196,6 @@ public class AdditionalFilesServiceTest
     }
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     [DataRow("build-wrapper-dump.json")]
     [DataRow("./compile_commands.json")]

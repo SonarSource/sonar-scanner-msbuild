@@ -111,7 +111,6 @@ public class SonarEngineOutputTests
 
     [TestMethod]
     [OSCondition(OperatingSystems.Windows)]
-
     public void ProcRunner_SonarEngineOutputDelegate_MixedOutput_HandledGracefully()
     {
         // Verifies that non-JSON and empty lines mixed in with valid JSON log output are all handled

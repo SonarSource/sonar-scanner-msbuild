@@ -35,25 +35,21 @@ public class OperatingSystemProviderTests
 
     [TestMethod]
     [OSCondition(OperatingSystems.Windows)]
-
     public void OperatingSystem_Windows() =>
         new OperatingSystemProvider(Substitute.For<IFileWrapper>(), Substitute.For<ILogger>()).OperatingSystem().Should().Be(PlatformOS.Windows);
 
     [TestMethod]
     [OSCondition(OperatingSystems.OSX)]
-
     public void OperatingSystem_MacOS() =>
         new OperatingSystemProvider(Substitute.For<IFileWrapper>(), Substitute.For<ILogger>()).OperatingSystem().Should().Be(PlatformOS.MacOSX);
 
     [TestMethod]
     [OSCondition(OperatingSystems.Linux)]
-
     public void OperatingSystem_Linux() =>
         new OperatingSystemProvider(Substitute.For<IFileWrapper>(), Substitute.For<ILogger>()).OperatingSystem().Should().Be(PlatformOS.Linux);
 
     [TestMethod]
     [OSCondition(OperatingSystems.Linux)]
-
     [DataRow("/etc/os-release", "alpine", true)]
     [DataRow("/etc/os-release", "ubuntu", false)]
     [DataRow("/etc/os-release", "\"rocky\"", false)] // https://github.com/which-distro/os-release/blob/main/rocky/8.6
@@ -66,7 +62,6 @@ public class OperatingSystemProviderTests
 
     [TestMethod]
     [OSCondition(OperatingSystems.Linux)]
-
     public void OperatingSystem_InvalidAccess_IsLinux()
     {
         var exception = new UnauthorizedAccessException();
@@ -87,7 +82,6 @@ public class OperatingSystemProviderTests
 
     [TestMethod]
     [OSCondition(OperatingSystems.Windows)]
-
     public void IsUnix_OnWindows_IsFalse() =>
         new OperatingSystemProvider(Substitute.For<IFileWrapper>(), Substitute.For<ILogger>()).IsUnix().Should().Be(false);
 
@@ -98,7 +92,6 @@ public class OperatingSystemProviderTests
 
     [TestMethod]
     [OSCondition(OperatingSystems.Linux)]
-
     public void IsUnix_OnAlpine_IsTrue() =>
         new OperatingSystemProvider(FileWrapperForAlpine(), Substitute.For<ILogger>()).IsUnix().Should().Be(true);
 
@@ -106,7 +99,6 @@ public class OperatingSystemProviderTests
 
     [TestMethod]
     [OSCondition(OperatingSystems.Linux)]
-
     public void SetPermission()
     {
         var filePath = TestUtils.CreateFile(TestUtils.CreateTestSpecificFolderWithSubPaths(TestContext), "testfile.txt", "content");

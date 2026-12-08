@@ -823,7 +823,6 @@ public class E2EAnalysisTests
     // On .NET Framework, UseWPF/UseWindowsForms make the SDK inject PresentationCore,PresentationFramework, WindowsBase and System.Windows.Forms into @(Reference) with IsImplicitlyDefined=true.
     [TestMethod]
     [OSCondition(OperatingSystems.Windows)]
-
     public void E2E_TelemetryFiles_AssemblyReferences_Written()
     {
         var context = CreateContext();

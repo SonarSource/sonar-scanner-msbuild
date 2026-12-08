@@ -204,7 +204,6 @@ public class FileWrapperTests
 
     [TestMethod]
     [OSCondition(OperatingSystems.Windows)]
-
     [DataRow("")]
     [DataRow(@"\\?\")]
     public void ShortName_WithFileNameLongerThanMaxPath_ReturnsShortName(string extendedPath)
@@ -233,7 +232,6 @@ public class FileWrapperTests
 
     [TestMethod]
     [OSCondition(OperatingSystems.Windows)]
-
     public void ShortName_WithFileNameLongerThanMaxPath_Nonexisting()
     {
         var sut = FileWrapper.Instance;

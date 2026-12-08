@@ -57,7 +57,7 @@ if ($TestToRun -eq "IT") {
         }
     }
 
-    Write-Host "Running tests with filter: $TestFilter"
+    Write-Host "Running tests with filter: $($TestFilter ? $TestFilter : '<none>')"
     $filterArgs = if ([string]::IsNullOrWhiteSpace($TestFilter)) { @() } else { @("--filter", $TestFilter) }
     dotnet test --no-build --framework net10.0 --logger "console;verbosity=minimal" @filterArgs --results-directory "/tmp/TestResults"
 }

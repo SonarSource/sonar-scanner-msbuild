@@ -57,7 +57,6 @@ public partial class PreProcessorTests
     // Windows enforces file locks at the OS level.
     // Unix does not enforce file locks at the OS level, so this doesn't work.
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     public async Task Execute_CannotCreateDirectories_ReturnsFalseAndLogsError()
     {

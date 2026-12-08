@@ -24,7 +24,6 @@ namespace SonarScanner.MSBuild.Common.Extensions.Test;
 public class FileInfoExtensionsTests
 {
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     [DataRow(@"C:\Src\File.cs", @"C:\Src\")]
     [DataRow(@"C:\Src\File.cs", @"C:\Src")]
@@ -42,7 +41,6 @@ public class FileInfoExtensionsTests
         new FileInfo(file).IsInDirectory(new DirectoryInfo(directory)).Should().BeTrue();
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     [DataRow(@"C:\SrcFile.cs", @"C:\Src")]
     [DataRow(@"C:\Src\File.cs", @"C:\Src\Bar")]

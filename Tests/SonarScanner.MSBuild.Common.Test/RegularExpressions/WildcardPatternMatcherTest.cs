@@ -27,7 +27,6 @@ public class WildcardPatternMatcherTest
     /// Based on https://github.com/SonarSource/sonar-plugin-api/blob/master/plugin-api/src/test/java/org/sonar/api/utils/WildcardPatternTest.java.
     /// </summary>
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     [DataRow("Foo", "Foo", true)]
     [DataRow("foo", "FOO", false)]

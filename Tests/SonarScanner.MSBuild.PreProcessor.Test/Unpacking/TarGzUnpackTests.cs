@@ -60,7 +60,6 @@ public class TarGzUnpackTests
     }
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     public void TarGzUnpacking_BackslashRootedPath()
     {

@@ -347,7 +347,6 @@ public class BuildVNextCoverageReportProcessorTests
     }
 
     [OSCondition(OperatingSystems.Linux)]
-
     [TestMethod]
     public void FindFallbackCoverageFiles_FilesLocatedCorrectly_Linux()
     {

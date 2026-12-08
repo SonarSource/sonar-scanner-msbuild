@@ -576,7 +576,6 @@ public class AnalysisConfigGeneratorTests
     }
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     public void GenerateFile_TrustStoreProperties_Mapped()
     {
@@ -598,7 +597,6 @@ public class AnalysisConfigGeneratorTests
     }
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     public void GenerateFile_TrustStorePropertiesNullValue_Unmapped()
     {

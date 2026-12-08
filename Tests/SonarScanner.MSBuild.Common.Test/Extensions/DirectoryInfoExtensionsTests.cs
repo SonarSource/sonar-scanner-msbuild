@@ -28,7 +28,6 @@ public class DirectoryInfoExtensionsTests
         ((Action)(() => DirectoryInfoExtensions.WithTrailingDirectorySeparator(null))).Should().Throw<ArgumentNullException>().And.ParamName.Should().Be("directory");
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     [DataRow(@"C:\SomeDirectory", @"C:\SomeDirectory\")]
     [DataRow(@"C:\SomeDirectory\", @"C:\SomeDirectory\")]
@@ -85,7 +84,6 @@ public class DirectoryInfoExtensionsTests
         ((Action)(() => DirectoryInfoExtensions.Parts(null))).Should().Throw<ArgumentNullException>().And.ParamName.Should().Be("directory");
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     [DataRow(@"C:\", @"C:\")]
     [DataRow(@"C:\Foo\Bar", @"C:\", "Foo", "Bar")]
@@ -114,7 +112,6 @@ public class DirectoryInfoExtensionsTests
         DirectoryInfoExtensions.BestCommonPrefix([], StringComparer.Ordinal).Should().BeNull();
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     [DataRow(null, @"C:\", @"D:\Dir")]
     [DataRow(
@@ -207,7 +204,6 @@ public class DirectoryInfoExtensionsTests
         paths.Select(x => new DirectoryInfo(x)).BestCommonPrefix(StringComparer.Ordinal).Should().BeEquivalentTo(commonPrefix is null ? null : new { FullName = commonPrefix });
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     [DynamicData(nameof(CommonPrefixCasing_Windows))]
     public void BestCommonPrefix_Comparer_Windows(string[] paths, StringComparer comparer, string expected) =>

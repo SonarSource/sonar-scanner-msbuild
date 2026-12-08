@@ -52,7 +52,6 @@ public class TruststorePropertiesProcessorTests
     }
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     public void Update_TrustStorePropertiesNullValue_NotMapped_Windows()
     {
@@ -76,7 +75,6 @@ public class TruststorePropertiesProcessorTests
     }
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     public void Update_TrustStorePropertiesValue_Mapped()
     {
@@ -196,7 +194,6 @@ public class TruststorePropertiesProcessorTests
     }
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     [DataRow(@"C:\path\to\truststore.pfx", @"""C:/path/to/truststore.pfx""")]
     [DataRow(@"C:\path\to\My trustore.pfx", @"""C:/path/to/My trustore.pfx""")]
@@ -246,7 +243,6 @@ public class TruststorePropertiesProcessorTests
     }
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     [DataRow("itchange", @"""itchange""")]
     [DataRow("it change", @"""it change""")]

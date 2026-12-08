@@ -117,7 +117,6 @@ public class UtilitiesTests
     // Windows enforces file locks at the OS level resulting in IOException.
     // Unix does not enforce file locks at the OS level, so no exception is thrown.
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     public void TryEnsureEmptyDirectories_WhenIOException_ReturnsFalse()
     {

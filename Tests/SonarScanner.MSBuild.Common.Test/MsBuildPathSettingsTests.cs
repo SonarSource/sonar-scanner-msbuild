@@ -82,7 +82,6 @@ public class MsBuildPathSettingsTests
             Path.Combine(TestUtils.DriveRoot(), "app data", "Microsoft", "MSBuild", "Current", "Microsoft.Common.targets", "ImportBefore"));
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     public void ImportBeforePaths_Windows_System_Account() =>
         MsBuildPathSettings(PlatformOS.Windows).ImportBeforePaths().Should().BeEquivalentTo(
@@ -109,7 +108,6 @@ public class MsBuildPathSettingsTests
             Path.Combine(TestUtils.DriveRoot(), "windows", "Sysnative", "app data", "Microsoft", "MSBuild", "Current", "Microsoft.Common.targets", "ImportBefore"));
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     public void ImportBeforePaths_Windows_System_Account_WOW64_Missing() =>
         MsBuildPathSettings(PlatformOS.Windows, directoryExistsFunc: x => !x.Contains("WOW64")) // paths with wow64 do not exist, others exist
@@ -175,7 +173,6 @@ public class MsBuildPathSettingsTests
     }
 
     [OSCondition(OperatingSystems.Windows)]
-
     [TestMethod]
     public void GlobalTargetsPaths_Windows_WhenProgramFilesNotEmpty_ReturnsExpectedPaths() =>
         MsBuildPathSettings(PlatformOS.Windows, [(Environment.SpecialFolder.ProgramFiles, Path.Combine(TestUtils.DriveRoot(), "Program"))])
