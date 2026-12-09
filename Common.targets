@@ -44,6 +44,16 @@
     <Using Include="System.Threading.Tasks" />
   </ItemGroup>
 
+  <!-- Source generator polyfill for C# language features (init/record need IsExternalInit on netstandard2.0 / net462 / net48).
+       Types are generated internal + [Embedded], so they never leak into or conflict with other assemblies. Only IsExternalInit is needed. -->
+  <ItemGroup Condition="'$(ProjectName)' != 'LogArgs'">
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <PolySharpIncludeGeneratedTypes>System.Runtime.CompilerServices.IsExternalInit</PolySharpIncludeGeneratedTypes>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
     <Deterministic>true</Deterministic>
