@@ -71,11 +71,21 @@ public class NuGetTest
     }
 
     [TestMethod]
+    public void ValidateEntries()
+    {
+        using var archive = Verifier.UnzipFile("NuGet", "dotnet-sonarscanner.*.nupkg");
+        Verifier.ValidateEntries(archive);
+    }
+
+    [TestMethod]
     public void NuGetPackage_IsSigned()
     {
         TestOrchestration.RequireReleaseBranch();
-        using var archive = Verifier.UnzipFile("NuGet", "dotnet-sonarscanner.*.nupkg");
-        Verifier.ValidatePackageSignature(archive);
+        using (var archive = Verifier.UnzipFile("NuGet", "dotnet-sonarscanner.*.nupkg"))
+        {
+            Verifier.ValidatePackageSignature(archive);
+        }
+        Verifier.ValidatePackageIntegrity(Verifier.FindFile("NuGet", "dotnet-sonarscanner.*.nupkg"));
     }
 
     private static string[] NuGetSignatureFiles() =>
