@@ -41,6 +41,13 @@ public static class Verifier
     private const string TestSubject = """CN="SonarSource US, Inc.(TEST ONLY)", O="SonarSource US, Inc.", L=Austin, S=Texas, C=US""";   // Azure Trusted Signing, test profile
     private const string NuGetSubject = "CN=SonarSource SA, O=SonarSource SA, L=Vernier, S=Genève, C=CH";                              // DigiCert, NuGet package signature
 
+    private static readonly Dictionary<string, HashAlgorithmName> DigestAlgorithms = new()
+    {
+        ["2.16.840.1.101.3.4.2.1"] = HashAlgorithmName.SHA256,
+        ["2.16.840.1.101.3.4.2.2"] = HashAlgorithmName.SHA384,
+        ["2.16.840.1.101.3.4.2.3"] = HashAlgorithmName.SHA512,
+    };
+
     // The Azure signing action uses the release profile exactly when IS_RELEASE_BRANCH is true: non-PR builds of master and branch-*
     private static string ExpectedBinarySubject => TestOrchestration.IsReleaseBranch ? ReleaseSubject : TestSubject;
 
@@ -143,13 +150,8 @@ public static class Verifier
         var content = new AsnReader(cms.ContentInfo.Content, AsnEncodingRules.BER).ReadSequence();
         content.ReadSequence();
         var digestInfo = content.ReadSequence();
-        var algorithm = digestInfo.ReadSequence().ReadObjectIdentifier() switch
-        {
-            "2.16.840.1.101.3.4.2.1" => HashAlgorithmName.SHA256,
-            "2.16.840.1.101.3.4.2.2" => HashAlgorithmName.SHA384,
-            "2.16.840.1.101.3.4.2.3" => HashAlgorithmName.SHA512,
-            var oid => throw new AssertFailedException($"Unexpected Authenticode digest algorithm {oid}"),
-        };
+        var oid = digestInfo.ReadSequence().ReadObjectIdentifier();
+        var algorithm = DigestAlgorithms.Should().ContainKey(oid, "the Authenticode digest algorithm should be SHA-2").WhoseValue;
         return (algorithm, digestInfo.ReadOctetString());
     }
 
