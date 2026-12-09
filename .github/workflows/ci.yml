@@ -99,13 +99,8 @@ jobs:
 
       - name: Zip .NET packages
         run: |
-          function Zip-Assemblies([string]$Source, [string]$Destination) {
-              # Don't use Compress-Archive because https://github.com/SonarSource/sonar-scanner-msbuild/issues/2086
-              tar -c -a -C "$Source" --options "zip:compression-level=9" -f "$Destination" *
-          }
-
-          Zip-Assemblies "$env:PACKAGING_BINARIES_NET" "$env:PACKAGING_BINARIES/sonar-scanner-$env:FULL_VERSION-net.zip"
-          Zip-Assemblies "$env:PACKAGING_BINARIES_NET_FRAMEWORK" "$env:PACKAGING_BINARIES/sonar-scanner-$env:FULL_VERSION-net-framework.zip"
+          ./scripts/zip-assemblies.ps1 -Source "$env:PACKAGING_BINARIES_NET" -Destination "$env:PACKAGING_BINARIES/sonar-scanner-$env:FULL_VERSION-net.zip"
+          ./scripts/zip-assemblies.ps1 -Source "$env:PACKAGING_BINARIES_NET_FRAMEWORK" -Destination "$env:PACKAGING_BINARIES/sonar-scanner-$env:FULL_VERSION-net-framework.zip"
 
       - name: Package dotnet global tool
         run: nuget pack Packaging\NuGet\dotnet-sonarscanner.nuspec -Version $env:PATCH_VERSION -OutputDirectory $env:PACKAGING_BINARIES_NUGET
