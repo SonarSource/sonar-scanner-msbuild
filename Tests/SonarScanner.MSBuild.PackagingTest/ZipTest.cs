@@ -291,7 +291,7 @@ public class ZipTest
     {
         var entries = Verifier.UnzippedFileList(null, pattern);
         entries.Should().Contain(x => x.Contains('/'), "the archive should contain nested entries");
-        entries.Where(x => x.Contains('\\')).Should().BeEmpty("archive entries should use '/' as path separator");
+        entries.Should().NotContain(x => x.Contains('\\'), "archive entries should use '/' as path separator");
     }
 
     [TestMethod]
