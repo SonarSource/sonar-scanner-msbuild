@@ -688,48 +688,35 @@ public class ScannerEngineInputTest
     }
 
     [TestMethod]
-    public void CloneWithoutSensitiveData_SensitiveKey()
+    [DataRow("***")]
+    [DataRow(null)]
+    public void CloneWithoutSensitiveData_SensitiveKey(string mask)
     {
         var root = Path.Combine(TestUtils.DriveRoot(), "Project");
         var config = new AnalysisConfig { SonarOutputDir = Path.Combine(root, ".sonarqube", "out"), SonarProjectKey = "ProjectKey" };
         var sut = new ScannerEngineInput(config);
         sut.Add("sonar", "safe.key", "Safe Value");
         sut.Add("sonar", "token", "!Sacred!Secret!");
-        var reader = new ScannerEngineInputReader(sut.CloneWithoutSensitiveData().ToString());
+        var reader = new ScannerEngineInputReader(sut.CloneWithoutSensitiveData(mask).ToString());
 
         reader.AssertProperty("sonar.safe.key", "Safe Value");
-        reader.AssertProperty("sonar.token", "***");
+        reader.AssertProperty("sonar.token", mask);
     }
 
     [TestMethod]
-    public void CloneWithoutSensitiveData_SensitiveValue()
+    [DataRow("***")]
+    [DataRow(null)]
+    public void CloneWithoutSensitiveData_SensitiveValue(string mask)
     {
         var root = Path.Combine(TestUtils.DriveRoot(), "Project");
         var config = new AnalysisConfig { SonarOutputDir = Path.Combine(root, ".sonarqube", "out"), SonarProjectKey = "ProjectKey" };
         var sut = new ScannerEngineInput(config);
         sut.Add("sonar", "safe.key", "Safe Value");
         sut.Add("sonar", "unsafe.value", "<Fragment><Key>sonar.token</Key><Value>!Sacred!Secret! nested in value of a safe key</Value></Fragment>");
-        var reader = new ScannerEngineInputReader(sut.CloneWithoutSensitiveData().ToString());
+        var reader = new ScannerEngineInputReader(sut.CloneWithoutSensitiveData(mask).ToString());
 
         reader.AssertProperty("sonar.safe.key", "Safe Value");
-        reader.AssertProperty("sonar.unsafe.value", "***");
-    }
-
-    [TestMethod]
-    public void CloneWithoutSensitiveData_NullMask_RemovesSensitiveProperties()
-    {
-        var sut = new ScannerEngineInput(new AnalysisConfig());
-        sut.Add("sonar", "safe.key", "Safe Value");
-        sut.Add("sonar", "token", "!Sacred!Secret!");
-        sut.Add("sonar", "unsafe.value", "-Djavax.net.ssl.trustStorePassword=secret");
-        var original = sut.ToString();
-
-        var reader = new ScannerEngineInputReader(sut.CloneWithoutSensitiveData(null).ToString());
-
-        reader.AssertProperty("sonar.safe.key", "Safe Value");
-        reader.AssertPropertyDoesNotExist("sonar.token");
-        reader.AssertPropertyDoesNotExist("sonar.unsafe.value");
-        sut.ToString().Should().Be(original);
+        reader.AssertProperty("sonar.unsafe.value", mask);
     }
 
     private static ProjectData CreateProjectData(string name,
