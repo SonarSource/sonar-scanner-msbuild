@@ -96,14 +96,8 @@ public class SonarPropertiesTests
         SonarProperties.SensitivePropertyKeys.Concat(NonSensitivePropertyKeys).Should().BeEquivalentTo(fields);
     }
 
-    private static IEnumerable<object[]> SensitivePropertyKeys =>
-        SonarProperties.SensitivePropertyKeys.Select(x => new object[] { x });
-
-    private static IEnumerable<object[]> NonSensitiveProperties =>
-        NonSensitivePropertyKeys.Select(x => new object[] { x });
-
     [TestMethod]
-    [DynamicData(nameof(SensitivePropertyKeys))]
+    [DynamicData(nameof(SonarProperties.SensitivePropertyKeys), typeof(SonarProperties))]
     public void ContainsSensitiveData_SensitiveKey_ReturnsTrue(string key)
     {
         SonarProperties.ContainsSensitiveData(key).Should().BeTrue();
@@ -112,7 +106,7 @@ public class SonarPropertiesTests
     }
 
     [TestMethod]
-    [DynamicData(nameof(NonSensitiveProperties))]
+    [DynamicData(nameof(NonSensitivePropertyKeys))]
     [DataRow(null)]
     public void ContainsSensitiveData_NonSensitiveText_ReturnsFalse(string text) =>
         SonarProperties.ContainsSensitiveData(text).Should().BeFalse();
