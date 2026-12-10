@@ -172,4 +172,10 @@ Config file: {5}</value>
   <data name="MSG_WritingScannerEngineInput" xml:space="preserve">
     <value>Writing Scanner Engine Input to {0}</value>
   </data>
+  <data name="MSG_DumpedScannerEngineInput" xml:space="preserve">
+    <value>Dumped Scanner Engine Input to {0}</value>
+  </data>
+  <data name="ERROR_WritingScannerEngineInput" xml:space="preserve">
+    <value>Could not write Scanner Engine Input to '{0}'. {1}</value>
+  </data>
 </root>
