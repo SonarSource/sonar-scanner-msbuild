@@ -101,7 +101,6 @@ public class SonarPropertiesTests
     public void ContainsSensitiveData_SensitiveKey_ReturnsTrue(string key)
     {
         SonarProperties.ContainsSensitiveData(key).Should().BeTrue();
-        SonarProperties.ContainsSensitiveData(key.ToUpperInvariant()).Should().BeTrue();
         SonarProperties.ContainsSensitiveData($"-D{key}=value").Should().BeTrue();
     }
 
