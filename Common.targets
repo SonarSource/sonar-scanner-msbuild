@@ -46,7 +46,7 @@
 
   <!-- Source generator polyfill for C# language features (init/record need IsExternalInit on netstandard2.0 / net462 / net48).
        Types are generated internal + [Embedded], so they never leak into or conflict with other assemblies. Only IsExternalInit is needed. -->
-  <ItemGroup Condition="'$(ProjectName)' != 'LogArgs'">
+  <ItemGroup>
     <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
   </ItemGroup>
 
