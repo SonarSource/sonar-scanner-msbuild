@@ -33,23 +33,6 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(ProjectName)' != 'LogArgs'">
-    <Using Include="System" />
-    <Using Include="System.Collections.Generic" />
-    <Using Include="System.Diagnostics" />
-    <Using Include="System.IO" />
-    <Using Include="System.Linq" />
-    <Using Include="System.Reflection" />
-    <Using Include="System.Text" />
-    <Using Include="System.Threading.Tasks" />
-  </ItemGroup>
-
-  <!-- Source generator polyfills for C# language features (e.g. IsExternalInit for init/record on netstandard2.0 / net462 / net48).
-       Types are generated internal + [Embedded], so they never leak into or conflict with other assemblies. -->
-  <ItemGroup>
-    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
-  </ItemGroup>
-
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
     <Deterministic>true</Deterministic>
@@ -59,6 +42,20 @@
     <Compile Include="$(MSBuildThisFileDirectory)\AssemblyInfo.Shared.cs">
       <Link>Properties\AssemblyInfo.Shared.cs</Link>
     </Compile>
+    <!-- Source generator polyfills for C# language features (e.g. IsExternalInit for init/record on netstandard2.0 / net462 / net48).
+         Types are generated internal + [Embedded], so they never leak into or conflict with other assemblies. -->
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(ProjectName)' != 'LogArgs'">
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.Diagnostics" />
+    <Using Include="System.IO" />
+    <Using Include="System.Linq" />
+    <Using Include="System.Reflection" />
+    <Using Include="System.Text" />
+    <Using Include="System.Threading.Tasks" />
   </ItemGroup>
 
   <!-- Explicit reference to ensure consistent lock files across platforms (Linux/Windows).
