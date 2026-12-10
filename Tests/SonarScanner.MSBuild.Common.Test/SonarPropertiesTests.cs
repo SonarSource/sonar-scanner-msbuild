@@ -95,4 +95,25 @@ public class SonarPropertiesTests
 
         SonarProperties.SensitivePropertyKeys.Concat(NonSensitivePropertyKeys).Should().BeEquivalentTo(fields);
     }
+
+    private static IEnumerable<object[]> SensitivePropertyKeys =>
+        SonarProperties.SensitivePropertyKeys.Select(x => new object[] { x });
+
+    private static IEnumerable<object[]> NonSensitiveProperties =>
+        NonSensitivePropertyKeys.Select(x => new object[] { x });
+
+    [TestMethod]
+    [DynamicData(nameof(SensitivePropertyKeys))]
+    public void ContainsSensitiveData_SensitiveKey_ReturnsTrue(string key)
+    {
+        SonarProperties.ContainsSensitiveData(key).Should().BeTrue();
+        SonarProperties.ContainsSensitiveData(key.ToUpperInvariant()).Should().BeTrue();
+        SonarProperties.ContainsSensitiveData($"-D{key}=value").Should().BeTrue();
+    }
+
+    [TestMethod]
+    [DynamicData(nameof(NonSensitiveProperties))]
+    [DataRow(null)]
+    public void ContainsSensitiveData_NonSensitiveText_ReturnsFalse(string text) =>
+        SonarProperties.ContainsSensitiveData(text).Should().BeFalse();
 }

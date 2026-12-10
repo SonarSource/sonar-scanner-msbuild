@@ -51,7 +51,7 @@ public class ScannerEngineInput
         result.moduleKeys.UnionWith(moduleKeys);
         foreach (var property in scannerProperties)
         {
-            result.Add(property.Key, ProcessRunnerArguments.ContainsSensitiveData(property.Key) || ProcessRunnerArguments.ContainsSensitiveData(property.Value) ? mask : property.Value);
+            result.Add(property.Key, SonarProperties.ContainsSensitiveData(property.Key) || SonarProperties.ContainsSensitiveData(property.Value) ? mask : property.Value);
         }
         return result;
     }
