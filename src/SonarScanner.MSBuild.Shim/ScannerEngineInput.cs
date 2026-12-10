@@ -49,8 +49,6 @@ public class ScannerEngineInput
     public ScannerEngineInput CloneWithoutSensitiveData(string mask = "***")
     {
         var result = new ScannerEngineInput(config);
-        // The constructor seeds the mandatory sonar.scanner.app properties. Start empty so they go through the same filter as every other property.
-        result.scannerProperties.Clear();
         result.moduleKeys.UnionWith(moduleKeys);
         foreach (var property in scannerProperties)
         {

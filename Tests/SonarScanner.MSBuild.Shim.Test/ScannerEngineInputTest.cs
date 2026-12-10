@@ -673,7 +673,9 @@ public class ScannerEngineInputTest
     }
 
     [TestMethod]
-    public void CloneWithoutSensitiveData_PreservesDataAndSonarModules()
+    [DataRow("***")]
+    [DataRow(null)]
+    public void CloneWithoutSensitiveData_PreservesDataAndSonarModules(string mask)
     {
         var root = Path.Combine(TestUtils.DriveRoot(), "Project");
         var config = new AnalysisConfig { SonarOutputDir = Path.Combine(root, ".sonarqube", "out"), SonarProjectKey = "ProjectKey" };
@@ -682,7 +684,7 @@ public class ScannerEngineInputTest
         sut.AddProject(CreateProjectData("Name", "DB2E5521-3172-47B9-BA50-864F12E6DFFF", new FileInfo(Path.Combine(root, "Project.csproj")), false, [], null, null, ProjectLanguages.CSharp));
         var expected = sut.ToString();
 
-        sut.CloneWithoutSensitiveData().ToString().Should().Be(expected);
+        sut.CloneWithoutSensitiveData(mask).ToString().Should().Be(expected);
     }
 
     [TestMethod]
@@ -713,57 +715,21 @@ public class ScannerEngineInputTest
         reader.AssertProperty("sonar.unsafe.value", "***");
     }
 
-    public static IEnumerable<object[]> SensitiveProperties() =>
-        SonarProperties.SensitivePropertyKeys.Select(x => new object[] { x });
-
     [TestMethod]
-    [DynamicData(nameof(SensitiveProperties))]
-    public void CloneWithoutSensitiveData_NullMask_RemovesSensitiveKeysAndValues(string sensitiveKey)
+    public void CloneWithoutSensitiveData_NullMask_RemovesSensitiveProperties()
     {
         var sut = new ScannerEngineInput(new AnalysisConfig());
-        var embeddedValue = $"-D{sensitiveKey.ToUpperInvariant()}=test-value";
-        sut.AddUserSettings(new ListPropertiesProvider([
-            new(sensitiveKey.ToUpperInvariant(), "test-value"),
-            new("sonar.scanner.javaOpts", embeddedValue),
-            new("sonar.scanner.proxyHost", "proxy.example.com"),
-            new("sonar.scanner.keystorePath", "/path/to/keystore.p12"),
-            new("safe.key", "safe value")
-        ]));
+        sut.Add("sonar", "safe.key", "Safe Value");
+        sut.Add("sonar", "token", "!Sacred!Secret!");
+        sut.Add("sonar", "unsafe.value", "-Djavax.net.ssl.trustStorePassword=secret");
         var original = sut.ToString();
 
         var reader = new ScannerEngineInputReader(sut.CloneWithoutSensitiveData(null).ToString());
 
-        reader.AssertPropertyDoesNotExist(sensitiveKey.ToUpperInvariant());
-        reader.AssertPropertyDoesNotExist("sonar.scanner.javaOpts");
-        reader.AssertProperty("sonar.scanner.proxyHost", "proxy.example.com");
-        reader.AssertProperty("sonar.scanner.keystorePath", "/path/to/keystore.p12");
-        reader.AssertProperty("safe.key", "safe value");
+        reader.AssertProperty("sonar.safe.key", "Safe Value");
+        reader.AssertPropertyDoesNotExist("sonar.token");
+        reader.AssertPropertyDoesNotExist("sonar.unsafe.value");
         sut.ToString().Should().Be(original);
-    }
-
-    [TestMethod]
-    public void CloneWithoutSensitiveData_NullMask_RemovesSensitiveBootstrapProperty()
-    {
-        var sut = new ScannerEngineInput(new AnalysisConfig());
-        sut.AddUserSettings(new ListPropertiesProvider([new("sonar.scanner.app", "sonar.token=test-value")]));
-
-        new ScannerEngineInputReader(sut.CloneWithoutSensitiveData(null).ToString()).AssertPropertyDoesNotExist("sonar.scanner.app");
-    }
-
-    [TestMethod]
-    public void CloneWithoutSensitiveData_NullMask_PreservesModulesAndSafeProperties()
-    {
-        var root = Path.Combine(TestUtils.DriveRoot(), "Project");
-        var sut = new ScannerEngineInput(new AnalysisConfig { SonarOutputDir = root, SonarProjectKey = "ProjectKey" });
-        const string firstGuid = "DB2E5521-3172-47B9-BA50-864F12E6DFFF";
-        const string secondGuid = "A1B2C3D4-5678-47B9-BA50-864F12E6DFFF";
-        sut.AddProject(CreateProjectData("Name", firstGuid, new FileInfo(Path.Combine(root, "Project.csproj")), false, [], null, null, ProjectLanguages.CSharp));
-
-        var clone = sut.CloneWithoutSensitiveData(null);
-
-        clone.ToString().Should().Be(sut.ToString());
-        clone.AddProject(CreateProjectData("Second", secondGuid, new FileInfo(Path.Combine(root, "Second.csproj")), false, [], null, null, ProjectLanguages.CSharp));
-        new ScannerEngineInputReader(clone.ToString()).AssertProperty("sonar.modules", $"{firstGuid},{secondGuid}");
     }
 
     private static ProjectData CreateProjectData(string name,

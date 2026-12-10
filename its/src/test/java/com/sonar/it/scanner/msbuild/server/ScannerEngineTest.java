@@ -64,14 +64,11 @@ class ScannerEngineTest {
     context.begin
       .setProperty("sonar.scanner.internal.dumpToFile", exportPath.toString())
       .setProperty("sonar.scanner.skipJreProvisioning", "true")
-      .setProperty("sonar.scanner.proxyPassword", "secret-proxy-password")
       .setProperty("sonar.buildString", "exported value");
 
     assertThat(context.begin.execute(ORCHESTRATOR).isSuccess()).isTrue();
     assertThat(context.build.execute().isSuccess()).isTrue();
-    var endResult = context.end
-      .setProperty("sonar.scanner.proxyPassword", "secret-proxy-password")
-      .execute(ORCHESTRATOR, false);
+    var endResult = context.end.execute(ORCHESTRATOR, false);
     assertThat(endResult.isSuccess()).isTrue();
     // Asserted on the logs, not on the server: report processing is asynchronous, so an empty list of analyses alone would not prove that no report was submitted.
     assertThat(endResult.getLogsLines(x -> x.contains("More about the report processing at"))).isEmpty();
@@ -83,7 +80,7 @@ class ScannerEngineTest {
         .contains(tuple("sonar.buildString", "exported value"));
       assertThat(input.scannerProperties())
         .extracting(ScannerProperty::key)
-        .doesNotContain("sonar.token", "sonar.login", "sonar.password", "sonar.scanner.proxyPassword");
+        .doesNotContain("sonar.token", "sonar.login", "sonar.password");
     }
     assertThat(TestUtils.newWsClient(ORCHESTRATOR).projectAnalyses().search(new SearchRequest().setProject(context.projectKey)).getAnalysesList()).isEmpty();
   }

@@ -87,7 +87,7 @@ public class PreProcessor
         // Skip engine resolution in dump mode since the end step exports the input instead of running the engine.
         var dumpToFile = localSettings.TryGetSetting(SonarProperties.DumpToFile, out _);
         var scannerEngineJarPath = dumpToFile ? null : await factory.CreateEngineResolver(client, localSettings.UserHome).ResolvePath(localSettings);
-        if (!dumpToFile && scannerEngineJarPath is null)
+        if (scannerEngineJarPath is null && !dumpToFile)
         {
             runtime.LogError(Resources.ERR_ScannerEngineDownloadFailed);
             return false;

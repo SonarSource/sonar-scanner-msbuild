@@ -96,6 +96,7 @@ public class PostProcessor
         try
         {
             runtime.File.WriteAllText(path, input.CloneWithoutSensitiveData(null).ToString());
+            runtime.LogInfo(Resources.MSG_WritingScannerEngineInput, path);
             return true;
         }
         catch (Exception ex)

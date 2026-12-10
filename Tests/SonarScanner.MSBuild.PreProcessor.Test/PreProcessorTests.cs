@@ -212,7 +212,6 @@ public partial class PreProcessorTests
     public async Task Execute_DumpToFile_SkipsEngineAndPersistsPath()
     {
         using var context = new Context(TestContext);
-        context.Factory.EngineResolver.ResolvePath(null).ReturnsForAnyArgs((string)null);
         var path = Path.Combine(context.WorkingDir, "export.json");
 
         (await context.Execute(CreateArgs().Append($"/d:{SonarProperties.DumpToFile}={path}"))).Should().BeTrue();
