@@ -138,6 +138,15 @@ namespace SonarScanner.MSBuild.PostProcessor {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dumped Scanner Engine Input to {0}.
+        /// </summary>
+        internal static string MSG_DumpedScannerEngineInput {
+            get {
+                return ResourceManager.GetString("MSG_DumpedScannerEngineInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Loading the SonarQube analysis config from {0}.
         /// </summary>
         internal static string MSG_LoadingConfig {

@@ -412,11 +412,13 @@ public class PostProcessorTests
         scannerEngineInput.Add("safe", "key", "safe value");
         string telemetryOutputPathAtExport = null;
         var coverageTelemetryLoggedAtExport = false;
+        string exported = null;
         runtime.File.When(x => x.WriteAllText(path, Arg.Any<string>())).Do(
-            _ =>
+            x =>
             {
                 telemetryOutputPathAtExport = runtime.Telemetry.OutputPath;
                 coverageTelemetryLoggedAtExport = runtime.Telemetry.Messages.ContainsKey("dotnetenterprise.s4net.endstep.coverage_conversion");
+                exported = x.ArgAt<string>(1);
             });
 
         Execute().Should().BeTrue();
@@ -424,14 +426,16 @@ public class PostProcessorTests
         engine.DidNotReceiveWithAnyArgs().Execute(null, null, null);
         telemetryOutputPathAtExport.Should().Be(settings.SonarOutputDirectory, "telemetry must be written before the export");
         coverageTelemetryLoggedAtExport.Should().BeTrue("coverage processing must complete before the export");
-        runtime.Telemetry.OutputPath.Should().Be(settings.SonarOutputDirectory);
         AssertProcessCoverageReportsCalledIfNetFramework();
-        runtime.Logger.Should().HaveInfoOnce($"Writing Scanner Engine Input to {path}");
-        runtime.File.Received(1).WriteAllText(path, Arg.Is<string>(x => x == scannerEngineInput.CloneWithoutSensitiveData(null).ToString()));
+        runtime.Logger.Should().HaveDebugs($"Writing Scanner Engine Input to {path}");
+        runtime.Logger.Should().HaveInfoOnce($"Dumped Scanner Engine Input to {path}");
+        runtime.File.Received(1).WriteAllText(path, Arg.Any<string>());
         runtime.File.Received(1).WriteAllText(
             Path.Combine(settings.SonarOutputDirectory, "ScannerEngineInput.json"),
             Arg.Is<string>(x => x == scannerEngineInput.CloneWithoutSensitiveData().ToString()));
-        new ScannerEngineInputReader(scannerEngineInput.CloneWithoutSensitiveData(null).ToString()).AssertPropertyDoesNotExist(SonarProperties.SonarToken);
+        var reader = new ScannerEngineInputReader(exported);
+        reader.AssertPropertyDoesNotExist(SonarProperties.SonarToken);
+        reader.AssertProperty("safe.key", "safe value");
     }
 
     [TestMethod]

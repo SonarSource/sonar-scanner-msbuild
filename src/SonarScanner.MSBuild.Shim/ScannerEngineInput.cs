@@ -31,7 +31,6 @@ public class ScannerEngineInput
     private const string SonarScannerAppVersion = "sonar.scanner.appVersion";
     private const string SonarScannerAppValue = "ScannerMSBuild";
     private const string SonarScannerBootstrapStartTime = "sonar.scanner.bootstrapStartTime";
-
     private readonly AnalysisConfig config;
 
     private readonly HashSet<string> moduleKeys = [];

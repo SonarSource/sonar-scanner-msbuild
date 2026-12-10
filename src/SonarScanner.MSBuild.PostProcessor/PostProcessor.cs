@@ -93,10 +93,11 @@ public class PostProcessor
     private bool ExportScannerEngineInput(ScannerEngineInput input, string path)
     {
         // The exported file is meant to be used as scanner engine input again, so sensitive properties are removed instead of masked.
+        runtime.LogDebug(Resources.MSG_WritingScannerEngineInput, path);
         try
         {
             runtime.File.WriteAllText(path, input.CloneWithoutSensitiveData(null).ToString());
-            runtime.LogInfo(Resources.MSG_WritingScannerEngineInput, path);
+            runtime.LogInfo(Resources.MSG_DumpedScannerEngineInput, path);
             return true;
         }
         catch (Exception ex)
