@@ -673,7 +673,9 @@ public class ScannerEngineInputTest
     }
 
     [TestMethod]
-    public void CloneWithoutSensitiveData_PreservesDataAndSonarModules()
+    [DataRow("***")]
+    [DataRow(null)]
+    public void CloneWithoutSensitiveData_PreservesDataAndSonarModules(string mask)
     {
         var root = Path.Combine(TestUtils.DriveRoot(), "Project");
         var config = new AnalysisConfig { SonarOutputDir = Path.Combine(root, ".sonarqube", "out"), SonarProjectKey = "ProjectKey" };
@@ -682,35 +684,39 @@ public class ScannerEngineInputTest
         sut.AddProject(CreateProjectData("Name", "DB2E5521-3172-47B9-BA50-864F12E6DFFF", new FileInfo(Path.Combine(root, "Project.csproj")), false, [], null, null, ProjectLanguages.CSharp));
         var expected = sut.ToString();
 
-        sut.CloneWithoutSensitiveData().ToString().Should().Be(expected);
+        sut.CloneWithoutSensitiveData(mask).ToString().Should().Be(expected);
     }
 
     [TestMethod]
-    public void CloneWithoutSensitiveData_SensitiveKey()
+    [DataRow("***")]
+    [DataRow(null)]
+    public void CloneWithoutSensitiveData_SensitiveKey(string mask)
     {
         var root = Path.Combine(TestUtils.DriveRoot(), "Project");
         var config = new AnalysisConfig { SonarOutputDir = Path.Combine(root, ".sonarqube", "out"), SonarProjectKey = "ProjectKey" };
         var sut = new ScannerEngineInput(config);
         sut.Add("sonar", "safe.key", "Safe Value");
         sut.Add("sonar", "token", "!Sacred!Secret!");
-        var reader = new ScannerEngineInputReader(sut.CloneWithoutSensitiveData().ToString());
+        var reader = new ScannerEngineInputReader(sut.CloneWithoutSensitiveData(mask).ToString());
 
         reader.AssertProperty("sonar.safe.key", "Safe Value");
-        reader.AssertProperty("sonar.token", "***");
+        reader.AssertProperty("sonar.token", mask);
     }
 
     [TestMethod]
-    public void CloneWithoutSensitiveData_SensitiveValue()
+    [DataRow("***")]
+    [DataRow(null)]
+    public void CloneWithoutSensitiveData_SensitiveValue(string mask)
     {
         var root = Path.Combine(TestUtils.DriveRoot(), "Project");
         var config = new AnalysisConfig { SonarOutputDir = Path.Combine(root, ".sonarqube", "out"), SonarProjectKey = "ProjectKey" };
         var sut = new ScannerEngineInput(config);
         sut.Add("sonar", "safe.key", "Safe Value");
         sut.Add("sonar", "unsafe.value", "<Fragment><Key>sonar.token</Key><Value>!Sacred!Secret! nested in value of a safe key</Value></Fragment>");
-        var reader = new ScannerEngineInputReader(sut.CloneWithoutSensitiveData().ToString());
+        var reader = new ScannerEngineInputReader(sut.CloneWithoutSensitiveData(mask).ToString());
 
         reader.AssertProperty("sonar.safe.key", "Safe Value");
-        reader.AssertProperty("sonar.unsafe.value", "***");
+        reader.AssertProperty("sonar.unsafe.value", mask);
     }
 
     private static ProjectData CreateProjectData(string name,

@@ -45,13 +45,13 @@ public class ScannerEngineInput
         Add(SonarScannerAppVersion, Utilities.ScannerVersion);
     }
 
-    public ScannerEngineInput CloneWithoutSensitiveData()
+    public ScannerEngineInput CloneWithoutSensitiveData(string mask = "***")
     {
         var result = new ScannerEngineInput(config);
         result.moduleKeys.UnionWith(moduleKeys);
         foreach (var property in scannerProperties)
         {
-            result.Add(property.Key, ProcessRunnerArguments.ContainsSensitiveData(property.Key) || ProcessRunnerArguments.ContainsSensitiveData(property.Value) ? "***" : property.Value);
+            result.Add(property.Key, SonarProperties.ContainsSensitiveData(property.Key) || SonarProperties.ContainsSensitiveData(property.Value) ? mask : property.Value);
         }
         return result;
     }

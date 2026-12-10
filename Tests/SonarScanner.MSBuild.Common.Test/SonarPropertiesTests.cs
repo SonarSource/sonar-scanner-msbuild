@@ -42,6 +42,7 @@ public class SonarPropertiesTests
         SonarProperties.JavaExePath,
         SonarProperties.SkipJreProvisioning,
         SonarProperties.EngineJarPath,
+        SonarProperties.DumpToFile,
         SonarProperties.HostUrl,
         SonarProperties.SonarCloudUrl,
         SonarProperties.ApiBaseUrl,
@@ -94,4 +95,19 @@ public class SonarPropertiesTests
 
         SonarProperties.SensitivePropertyKeys.Concat(NonSensitivePropertyKeys).Should().BeEquivalentTo(fields);
     }
+
+    [TestMethod]
+    [DynamicData(nameof(SonarProperties.SensitivePropertyKeys), typeof(SonarProperties))]
+    public void ContainsSensitiveData_SensitiveKey_ReturnsTrue(string key)
+    {
+        SonarProperties.ContainsSensitiveData(key).Should().BeTrue();
+        SonarProperties.ContainsSensitiveData(key.ToUpperInvariant()).Should().BeTrue();
+        SonarProperties.ContainsSensitiveData($"-D{key}=value").Should().BeTrue();
+    }
+
+    [TestMethod]
+    [DynamicData(nameof(NonSensitivePropertyKeys))]
+    [DataRow(null)]
+    public void ContainsSensitiveData_NonSensitiveText_ReturnsFalse(string text) =>
+        SonarProperties.ContainsSensitiveData(text).Should().BeFalse();
 }

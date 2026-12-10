@@ -402,6 +402,67 @@ public class PostProcessorTests
 #endif
     }
 
+    [TestMethod]
+    public void Execute_DumpToFile_ExportsAfterCoverageAndTelemetryWithoutEngine()
+    {
+        SubstituteSettings(true);
+        var path = Path.Combine(settings.AnalysisBaseDirectory, "export.json");
+        config.LocalSettings = [new(SonarProperties.DumpToFile, path)];
+        scannerEngineInput.Add("sonar", "token", "test-value");
+        scannerEngineInput.Add("safe", "key", "safe value");
+        string telemetryOutputPathAtExport = null;
+        var coverageTelemetryLoggedAtExport = false;
+        string exported = null;
+        runtime.File.When(x => x.WriteAllText(path, Arg.Any<string>())).Do(
+            x =>
+            {
+                telemetryOutputPathAtExport = runtime.Telemetry.OutputPath;
+                coverageTelemetryLoggedAtExport = runtime.Telemetry.Messages.ContainsKey("dotnetenterprise.s4net.endstep.coverage_conversion");
+                exported = x.ArgAt<string>(1);
+            });
+
+        Execute().Should().BeTrue();
+
+        engine.DidNotReceiveWithAnyArgs().Execute(null, null, null);
+        telemetryOutputPathAtExport.Should().Be(settings.SonarOutputDirectory, "telemetry must be written before the export");
+        coverageTelemetryLoggedAtExport.Should().BeTrue("coverage processing must complete before the export");
+        AssertProcessCoverageReportsCalledIfNetFramework();
+        runtime.Logger.Should().HaveDebugs($"Writing Scanner Engine Input to {path}");
+        runtime.Logger.Should().HaveInfoOnce($"Dumped Scanner Engine Input to {path}");
+        runtime.File.Received(1).WriteAllText(path, Arg.Any<string>());
+        runtime.File.Received(1).WriteAllText(
+            Path.Combine(settings.SonarOutputDirectory, "ScannerEngineInput.json"),
+            Arg.Is<string>(x => x == scannerEngineInput.CloneWithoutSensitiveData().ToString()));
+        var reader = new ScannerEngineInputReader(exported);
+        reader.AssertPropertyDoesNotExist(SonarProperties.SonarToken);
+        reader.AssertProperty("safe.key", "safe value");
+    }
+
+    [TestMethod]
+    public void Execute_DumpToFile_WriteFails_LogsErrorAndReturnsFalse()
+    {
+        var path = Path.Combine(settings.AnalysisBaseDirectory, "export.json");
+        config.LocalSettings = [new(SonarProperties.DumpToFile, path)];
+        runtime.File.When(x => x.WriteAllText(path, Arg.Any<string>())).Do(_ => throw new Exception("Some message"));
+
+        Execute().Should().BeFalse();
+
+        engine.DidNotReceiveWithAnyArgs().Execute(null, null, null);
+        runtime.Logger.Should().HaveErrors($"Could not write Scanner Engine Input to '{path}'. Some message");
+    }
+
+    [TestMethod]
+    public void Execute_DumpToFile_NoProjectsToAnalyze_DoesNotWriteExportAndReturnsFalse()
+    {
+        var path = Path.Combine(settings.AnalysisBaseDirectory, "export.json");
+        config.LocalSettings = [new(SonarProperties.DumpToFile, path)];
+
+        Execute(withProject: false).Should().BeFalse();
+
+        runtime.File.DidNotReceiveWithAnyArgs().WriteAllText(null, null);
+        engine.DidNotReceiveWithAnyArgs().Execute(null, null, null);
+    }
+
     private static EnvironmentVariableScope CleanScope() =>
         new EnvironmentVariableScope()
             .SetVariable(EnvironmentVariables.SonarScannerJavaOptsVariableName, null)

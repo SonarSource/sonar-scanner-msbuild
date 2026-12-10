@@ -99,7 +99,7 @@ public class ProcessRunnerArguments
 
         foreach (var arg in CmdLineArgs.Select(x => x.Value))
         {
-            if (ContainsSensitiveData(arg))
+            if (SonarProperties.ContainsSensitiveData(arg))
             {
                 hasSensitiveData = true;
             }
@@ -116,22 +116,6 @@ public class ProcessRunnerArguments
         }
 
         return sb.ToString();
-    }
-
-    /// <summary>
-    /// Determines whether the text contains sensitive data that
-    /// should not be logged/written to file.
-    /// </summary>
-    public static bool ContainsSensitiveData(string text)
-    {
-        Debug.Assert(SonarProperties.SensitivePropertyKeys is not null, "SensitiveDataMarkers array should not be null");
-
-        if (text is null)
-        {
-            return false;
-        }
-
-        return SonarProperties.SensitivePropertyKeys.Any(x => text.IndexOf(x, StringComparison.OrdinalIgnoreCase) > -1);
     }
 
     public readonly record struct Argument(string Value, bool Escaped = false)
