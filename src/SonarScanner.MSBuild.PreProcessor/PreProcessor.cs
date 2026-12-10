@@ -84,8 +84,10 @@ public class PreProcessor
         var jreResolver = factory.CreateJreResolver(client, localSettings.UserHome);
         var resolvedJavaExePath = await jreResolver.ResolvePath(localSettings);
 
-        var scannerEngineJarPath = await factory.CreateEngineResolver(client, localSettings.UserHome).ResolvePath(localSettings);
-        if (scannerEngineJarPath is null)
+        // Skip engine resolution in dump mode since the end step exports the input instead of running the engine.
+        var dumpToFile = localSettings.TryGetSetting(SonarProperties.DumpToFile, out _);
+        var scannerEngineJarPath = dumpToFile ? null : await factory.CreateEngineResolver(client, localSettings.UserHome).ResolvePath(localSettings);
+        if (scannerEngineJarPath is null && !dumpToFile)
         {
             runtime.LogError(Resources.ERR_ScannerEngineDownloadFailed);
             return false;
