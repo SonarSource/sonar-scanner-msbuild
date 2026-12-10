@@ -53,6 +53,9 @@ public static class SonarProperties
     public const string ScanAllAnalysis = "sonar.scanner.scanAll";
     public const string TruststorePath = "sonar.scanner.truststorePath";
     public const string TruststorePassword = "sonar.scanner.truststorePassword";
+    public const string KeystorePassword = "sonar.scanner.keystorePassword";
+    public const string ProxyUser = "sonar.scanner.proxyUser";
+    public const string ProxyPassword = "sonar.scanner.proxyPassword";
 
     // SonarQube project settings
     public const string ProjectKey = "sonar.projectKey";
@@ -90,6 +93,7 @@ public static class SonarProperties
     public const string JavaxNetSslTrustStore = "javax.net.ssl.trustStore";
     public const string JavaxNetSslTrustStorePassword = "javax.net.ssl.trustStorePassword";
     public const string JavaxNetSslTrustStoreType = "javax.net.ssl.trustStoreType";
+    public const string JavaxNetSslKeyStorePassword = "javax.net.ssl.keyStorePassword";
 
     /// <summary>
     /// Strings that are used to indicate arguments that contain sensitive data that should not be logged.
@@ -101,7 +105,11 @@ public static class SonarProperties
         SonarUserName,
         ClientCertPassword,
         TruststorePassword,
-        JavaxNetSslTrustStorePassword
+        KeystorePassword,
+        ProxyUser,
+        ProxyPassword,
+        JavaxNetSslTrustStorePassword,
+        JavaxNetSslKeyStorePassword
     ];
 }
 
