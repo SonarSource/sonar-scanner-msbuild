@@ -19,17 +19,13 @@
  */
 
 using System.IO.Compression;
-using System.Reflection.PortableExecutable;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography.Pkcs;
 
 namespace SonarScanner.MSBuild.PackagingTest.Utilities;
 
+// Signatures are verified by scripts/verify-signatures.ps1. This class validates the content of the packages.
 public static class Verifier
 {
     public const string PackageSignatureEntryName = ".signature.p7s";
-
-    private const int HeaderSize = 8; // WIN_CERTIFICATE header: dwLength(4) + wRevision(2) + wCertificateType(2) = 8 bytes, followed by the PKCS#7 blob
 
     public static ZipArchive UnzipFile(string directoryName, string pattern)
     {
@@ -44,41 +40,38 @@ public static class Verifier
         return archive.Entries.Select(x => x.FullName).ToArray();
     }
 
-    public static bool IsSonarBinary(ZipArchiveEntry entry) =>
-        entry.Name.StartsWith("Sonar", StringComparison.OrdinalIgnoreCase)
-        && (entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) || entry.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
-
-    public static void ValidateDllSignature(ZipArchiveEntry entry)
+    // Protects against corrupted archives: https://github.com/SonarSource/sonar-scanner-msbuild/issues/2086 and ZipSlip
+    public static void ValidateEntries(ZipArchive archive)
     {
-        using var peReader = new PEReader(ImmutableCollectionsMarshal.AsImmutableArray(ReadBytes(entry)));
-        var certificates = peReader.PEHeaders.PEHeader.CertificateTableDirectory;
-        certificates.Size.Should().NotBe(0, $"file {entry.FullName} should contain signature");
-        var cms = new SignedCms();
-        cms.Decode(peReader.GetEntireImage().GetContent().AsSpan(certificates.RelativeVirtualAddress + HeaderSize, certificates.Size - HeaderSize));
-        ValidateSignerCertificate(cms, entry.FullName);
+        var names = archive.Entries.Select(x => x.FullName).ToArray();
+        // Case-insensitive: such names would collide when extracted on Windows and macOS
+        names.Should().OnlyHaveUniqueItems(x => x.ToUpperInvariant()).And.Contain(x => x.Contains('/'), "the archive should contain nested entries");
+        foreach (var entry in archive.Entries)
+        {
+            ValidateEntryName(entry.FullName);
+            ValidateEntryContent(entry);
+        }
     }
 
-    public static void ValidatePackageSignature(ZipArchive archive)
+    private static void ValidateEntryName(string name)
     {
-        var entry = archive.GetEntry(PackageSignatureEntryName);
-        entry.Should().NotBeNull($"the package should contain the '{PackageSignatureEntryName}' entry");
-        var cms = new SignedCms();
-        cms.Decode(ReadBytes(entry));
-        ValidateSignerCertificate(cms, entry.FullName);
+        name.Should().NotContain("\\", $"'{name}' should use '/' as path separator");
+        name.Should().NotStartWith("/", $"'{name}' should be a relative path");
+        name.Should().NotContain(":", $"'{name}' should not contain a drive or a stream name");
+        name.Split('/').Should().NotContain("..", $"'{name}' should not point outside of the extraction directory");
     }
 
-    private static void ValidateSignerCertificate(SignedCms cms, string entryName) =>
-        cms.Certificates.Should().ContainSingle(
-            x => x.Subject == """CN="SonarSource US, Inc.", O="SonarSource US, Inc.", L=Austin, S=Texas, C=US"""                   // Azure Trusted Signing (release)
-                    || x.Subject == """CN="SonarSource US, Inc.(TEST ONLY)", O="SonarSource US, Inc.", L=Austin, S=Texas, C=US"""  // Azure Trusted Signing (test, PR builds)
-                    || x.Subject == "CN=SonarSource SA, O=SonarSource SA, L=Vernier, S=Genève, C=CH",                              // NuGet package signature (DigiCert-chained release only)
-            $"'{entryName}' should be signed with a SonarSource certificate.");
-
-    private static byte[] ReadBytes(ZipArchiveEntry entry)
+    // .NET 10 doesn't validate the CRC, but a corrupted deflate stream throws and a truncated one has the wrong length
+    private static void ValidateEntryContent(ZipArchiveEntry entry)
     {
-        var buffer = new byte[entry.Length];
-        using var entryStream = entry.Open();
-        entryStream.ReadExactly(buffer);
-        return buffer;
+        using var stream = entry.Open();
+        var buffer = new byte[81920];
+        var length = 0L;
+        int read;
+        while ((read = stream.Read(buffer)) > 0)
+        {
+            length += read;
+        }
+        length.Should().Be(entry.Length, $"'{entry.FullName}' should decompress to its declared size");
     }
 }
