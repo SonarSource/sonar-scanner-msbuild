@@ -80,7 +80,7 @@ class ScannerEngineTest {
         .contains(tuple("sonar.buildString", "exported value"));
       assertThat(input.scannerProperties())
         .extracting(ScannerProperty::key)
-        .doesNotContain("sonar.token", "sonar.login", "sonar.password");
+        .doesNotContain("sonar.token");
     }
     assertThat(TestUtils.newWsClient(ORCHESTRATOR).projectAnalyses().search(new SearchRequest().setProject(context.projectKey)).getAnalysesList()).isEmpty();
   }

@@ -105,8 +105,7 @@ public static class SonarProperties
     ];
 
     /// <summary>
-    /// Determines whether the text contains sensitive data that
-    /// should not be logged/written to file.
+    /// Determines whether the text contains sensitive data that should not be logged/written to file.
     /// </summary>
     public static bool ContainsSensitiveData(string text) =>
         text is not null && SensitivePropertyKeys.Any(x => text.IndexOf(x, StringComparison.OrdinalIgnoreCase) > -1);
