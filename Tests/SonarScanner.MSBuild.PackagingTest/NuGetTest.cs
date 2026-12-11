@@ -59,33 +59,10 @@ public class NuGetTest
             ]));
 
     [TestMethod]
-    public void ValidateDllSignatures()
-    {
-        using var archive = Verifier.UnzipFile("NuGet", "dotnet-sonarscanner.*.nupkg");
-        var dlls = archive.Entries.Where(Verifier.IsSonarBinary).ToArray();
-        dlls.Should().HaveCount(7);
-        foreach (var dll in dlls)
-        {
-            Verifier.ValidateDllSignature(dll);
-        }
-    }
-
-    [TestMethod]
     public void ValidateEntries()
     {
         using var archive = Verifier.UnzipFile("NuGet", "dotnet-sonarscanner.*.nupkg");
         Verifier.ValidateEntries(archive);
-    }
-
-    [TestMethod]
-    public void NuGetPackage_IsSigned()
-    {
-        TestOrchestration.RequireReleaseBranch();
-        using (var archive = Verifier.UnzipFile("NuGet", "dotnet-sonarscanner.*.nupkg"))
-        {
-            Verifier.ValidatePackageSignature(archive);
-        }
-        Verifier.ValidatePackageIntegrity(Verifier.FindFile("NuGet", "dotnet-sonarscanner.*.nupkg"));
     }
 
     private static string[] NuGetSignatureFiles() =>

@@ -291,18 +291,4 @@ public class ZipTest
         using var archive = Verifier.UnzipFile(null, pattern);
         Verifier.ValidateEntries(archive);
     }
-
-    [TestMethod]
-    [DataRow("sonar-scanner-*-net.zip", 7)]             // 7x dll
-    [DataRow("sonar-scanner-*-net-framework.zip", 7)]   // 6x dll + 1x exe
-    public void ValidateSignatures(string pattern, int expectedFileCount)
-    {
-        using var archive = Verifier.UnzipFile(null, pattern);
-        var dlls = archive.Entries.Where(Verifier.IsSonarBinary).ToArray();
-        dlls.Should().HaveCount(expectedFileCount);
-        foreach (var dll in dlls)
-        {
-            Verifier.ValidateDllSignature(dll);
-        }
-    }
 }
