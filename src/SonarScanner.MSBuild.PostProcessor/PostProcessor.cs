@@ -76,7 +76,10 @@ public class PostProcessor
             runtime.Telemetry[TelemetryKeys.EndstepCoverageConversion] = ProcessCoverageReport(config, settings, input);
             runtime.Telemetry.Write(settings.SonarOutputDirectory);
             DumpScannerEngineInput(settings, input);
-            return sonarEngine.Execute(config, input.ToString(), cmdLineArgs);
+            // Export runs last (after coverage and telemetry) so the file matches what a regular analysis sends to the engine.
+            return config.CreatePropertyProvider(true, runtime.Logger).TryGetProperty(SonarProperties.DumpToFile, out var dumpToFile)
+                ? ExportScannerEngineInput(input, dumpToFile.Value)
+                : sonarEngine.Execute(config, input.ToString(), cmdLineArgs);
         }
         else
         {
@@ -86,6 +89,23 @@ public class PostProcessor
 
     internal void SetScannerEngineInputGenerator(ScannerEngineInputGenerator scannerEngineInputGenerator) =>
         this.scannerEngineInputGenerator = scannerEngineInputGenerator;
+
+    private bool ExportScannerEngineInput(ScannerEngineInput input, string path)
+    {
+        // The exported file is meant to be used as scanner engine input again, so sensitive properties are removed instead of masked.
+        runtime.LogDebug(Resources.MSG_WritingScannerEngineInput, path);
+        try
+        {
+            runtime.File.WriteAllText(path, input.CloneWithoutSensitiveData(null).ToString());
+            runtime.LogInfo(Resources.MSG_DumpedScannerEngineInput, path);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            runtime.LogError(Resources.ERROR_WritingScannerEngineInput, path, ex.Message);
+            return false;
+        }
+    }
 
     private void LogStartupSettings(AnalysisConfig config, BuildSettings settings)
     {

@@ -58,7 +58,7 @@ public class Property
     private Property() { }   // For serialization
 
     public bool ContainsSensitiveData() =>
-        ProcessRunnerArguments.ContainsSensitiveData(Id) || ProcessRunnerArguments.ContainsSensitiveData(Value);
+        SonarProperties.ContainsSensitiveData(Id) || SonarProperties.ContainsSensitiveData(Value);
 
     public bool IsKey(string id) =>
         AreKeysEqual(Id, id);

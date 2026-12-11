@@ -48,6 +48,8 @@ public static class SonarProperties
     public const string SocketTimeout = "sonar.scanner.socketTimeout";
     public const string ResponseTimeout = "sonar.scanner.responseTimeout";
     public const string UserHome = "sonar.userHome";
+    // Internal: at the end step, write the scanner engine input to this path instead of running the analysis.
+    public const string DumpToFile = "sonar.scanner.internal.dumpToFile";
     public const string ScanAllAnalysis = "sonar.scanner.scanAll";
     public const string TruststorePath = "sonar.scanner.truststorePath";
     public const string TruststorePassword = "sonar.scanner.truststorePassword";
@@ -101,6 +103,12 @@ public static class SonarProperties
         TruststorePassword,
         JavaxNetSslTrustStorePassword
     ];
+
+    /// <summary>
+    /// Determines whether the text contains sensitive data that should not be logged/written to file.
+    /// </summary>
+    public static bool ContainsSensitiveData(string text) =>
+        text is not null && SensitivePropertyKeys.Any(x => text.IndexOf(x, StringComparison.OrdinalIgnoreCase) > -1);
 }
 
 public static class SonarPropertiesDefault
