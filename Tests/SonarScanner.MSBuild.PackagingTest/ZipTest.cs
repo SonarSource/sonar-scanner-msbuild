@@ -283,28 +283,12 @@ public class ZipTest
             "Licenses/THIRD_PARTY_LICENSES/System.Xml.XPath-LICENSE.txt",
             "Licenses/THIRD_PARTY_LICENSES/System.Xml.XPath.XDocument-LICENSE.txt");
 
-    // https://github.com/SonarSource/sonar-scanner-msbuild/issues/2086
     [TestMethod]
     [DataRow("sonar-scanner-*-net.zip")]
     [DataRow("sonar-scanner-*-net-framework.zip")]
-    public void ValidatePathSeparator(string pattern)
-    {
-        var entries = Verifier.UnzippedFileList(null, pattern);
-        entries.Should().Contain(x => x.Contains('/'), "the archive should contain nested entries");
-        entries.Should().NotContain(x => x.Contains('\\'), "archive entries should use '/' as path separator");
-    }
-
-    [TestMethod]
-    [DataRow("sonar-scanner-*-net.zip", 7)]             // 7x dll
-    [DataRow("sonar-scanner-*-net-framework.zip", 7)]   // 6x dll + 1x exe
-    public void ValidateSignatures(string pattern, int expectedFileCount)
+    public void ValidateEntries(string pattern)
     {
         using var archive = Verifier.UnzipFile(null, pattern);
-        var dlls = archive.Entries.Where(Verifier.IsSonarBinary).ToArray();
-        dlls.Should().HaveCount(expectedFileCount);
-        foreach (var dll in dlls)
-        {
-            Verifier.ValidateDllSignature(dll);
-        }
+        Verifier.ValidateEntries(archive);
     }
 }

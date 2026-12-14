@@ -48,6 +48,16 @@ public class ChocolateyTest
     [TestMethod]
     [DataRow("net")]
     [DataRow("net-framework")]
+    public void ValidateEntries(string framework)
+    {
+        using var archive = Verifier.UnzipFile("Chocolatey", $"sonarscanner-{framework}.*.nupkg");
+        Verifier.ValidateEntries(archive);
+    }
+
+    // Chocolatey packages are not signed: the integrity of the downloaded zip is ensured by this checksum.
+    [TestMethod]
+    [DataRow("net")]
+    [DataRow("net-framework")]
     public void ValidateScriptContent(string framework)
     {
         const string formattingWhitespace = "    "; // This piece of whitespace makes the powershell script nicely formatted, and is hard to assert without const

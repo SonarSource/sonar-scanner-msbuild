@@ -115,6 +115,11 @@ jobs:
         with:
           files: ${{ env.PACKAGING_BINARIES_NUGET }}/dotnet-sonarscanner*.nupkg
 
+      - name: Verify signatures
+        env:
+          IS_RELEASE_BRANCH: ${{ needs.version.outputs.IS_RELEASE_BRANCH }}
+        run: ./scripts/verify-signatures.ps1 -Binaries "$env:PACKAGING_BINARIES" -Release:($env:IS_RELEASE_BRANCH -eq 'true')
+
       - name: Run packaging tests
         env:
           IS_RELEASE_BRANCH: ${{ needs.version.outputs.IS_RELEASE_BRANCH }}
