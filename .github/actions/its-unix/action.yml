@@ -59,16 +59,20 @@ runs:
           development/github/token/licenses-ro token | GH_LICENSES_TOKEN;
 
     # Points NuGet.Config (copied into the IT projects) at Repox and exports ARTIFACTORY_USER / ARTIFACTORY_PASSWORD.
-    # The default Repox URL is the production Edge on self-hosted runners and SaaS on GitHub-hosted macOS.
+    # repox-url is set explicitly here and on config-maven so GitHub-hosted macOS also resolves through the production
+    # Edge (the actions' default there is SaaS). The macOS jobs reach the Edge through Cloudflare WARP, set up as their first step.
     - name: Config NuGet
       uses: SonarSource/ci-github-actions/config-nuget@v2
       with:
         artifactory-reader-role: private-reader
+        repox-url: https://repox.sonar.build
 
+    # Also exports ARTIFACTORY_URL, which Orchestrator uses to download SonarQube and the plugins.
     - name: Configure Maven
       uses: SonarSource/ci-github-actions/config-maven@v2
       with:
         artifactory-reader-role: private-reader
+        repox-url: https://repox.sonar.build
         working-directory: its
       # Opts config-maven out of its automatic build-number bump. Otherwise it would update pom.xml with wrong values.
       # We do not deploy, so dummy values are fine.

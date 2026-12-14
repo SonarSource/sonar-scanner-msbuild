@@ -22,8 +22,10 @@ runs:
       run: ${{ runner.os == 'Windows' && 'powershell' || 'pwsh' }} -File ./scripts/set-version-ci.ps1
 
     # Points NuGet.Config at Repox and exports ARTIFACTORY_USER / ARTIFACTORY_PASSWORD for its credentials.
-    # The default Repox URL is the production Edge on self-hosted runners and SaaS on GitHub-hosted macOS.
+    # repox-url is set explicitly so GitHub-hosted macOS also resolves through the production Edge (the action's
+    # default there is SaaS). The macOS jobs reach the Edge through Cloudflare WARP, set up as their first step.
     - name: Config NuGet
       uses: SonarSource/ci-github-actions/config-nuget@v2
       with:
         artifactory-reader-role: private-reader
+        repox-url: https://repox.sonar.build
