@@ -32,7 +32,11 @@ public class TelemetryUtilsTests
     [DataRow(SonarProperties.SonarUserName, "secret")]
     [DataRow(SonarProperties.ClientCertPassword, "secret")]
     [DataRow(SonarProperties.TruststorePassword, "secret")]
+    [DataRow(SonarProperties.KeystorePassword, "secret")]
+    [DataRow(SonarProperties.ProxyUser, "secret")]
+    [DataRow(SonarProperties.ProxyPassword, "secret")]
     [DataRow(SonarProperties.JavaxNetSslTrustStorePassword, "secret")]
+    [DataRow(SonarProperties.JavaxNetSslKeyStorePassword, "secret")]
     [DataRow(SonarProperties.Organization, "secret")]
     [DataRow(SonarProperties.ProjectKey, "secret")]
     // Excluded

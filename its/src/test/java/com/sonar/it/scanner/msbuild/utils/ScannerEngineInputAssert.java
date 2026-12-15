@@ -36,7 +36,11 @@ public class ScannerEngineInputAssert extends AbstractAssert<ScannerEngineInputA
     "sonar.login",
     "sonar.clientcert.password",
     "sonar.scanner.truststorePassword",
-    "javax.net.ssl.trustStorePassword");
+    "sonar.scanner.keystorePassword",
+    "sonar.scanner.proxyUser",
+    "sonar.scanner.proxyPassword",
+    "javax.net.ssl.trustStorePassword",
+    "javax.net.ssl.keyStorePassword");
 
   protected ScannerEngineInputAssert(ScannerEngineInput scannerEngineInput) {
     super(scannerEngineInput, ScannerEngineInputAssert.class);

@@ -100,9 +100,6 @@ public static class TelemetryUtils
             // Further senstive parameters
             || property.IsKey(SonarProperties.Organization)
             || property.IsKey(SonarProperties.ProjectKey)
-            || property.IsKey("sonar.scanner.proxyUser")
-            || property.IsKey("sonar.scanner.proxyPassword")
-            || property.IsKey("sonar.scanner.keystorePassword")
             // Should be extracted from ServerInfo
             || property.IsKey(SonarProperties.HostUrl)
             || property.IsKey(SonarProperties.ApiBaseUrl)
