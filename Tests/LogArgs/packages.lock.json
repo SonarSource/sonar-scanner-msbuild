@@ -1,7 +1,33 @@
 {
   "version": 1,
   "dependencies": {
-    ".NETFramework,Version=v4.8": {},
-    "net10.0": {}
+    ".NETFramework,Version=v4.8": {
+      "SonarAnalyzer.CSharp.Styling": {
+        "type": "Direct",
+        "requested": "[10.38.0.16364, )",
+        "resolved": "10.38.0.16364",
+        "contentHash": "Jwi5+2DkAuyTDQcDjAjRkzyz3LlLbkNdKF1/uqb55iTViTKYxQqm0pSQMIo66Be6Pd5usUzxEwCGn8dj/umjRg=="
+      },
+      "StyleCop.Analyzers": {
+        "type": "Direct",
+        "requested": "[1.3.180, )",
+        "resolved": "1.3.180",
+        "contentHash": "/TDyrO3tUJOsnyTazvaX+qwwBt4aixQLNLtxmkyWQZE94IOZ9PnClHrwKUVn/NSXdXUUWrKMHTtlxUkZ1F8JWg=="
+      }
+    },
+    "net10.0": {
+      "SonarAnalyzer.CSharp.Styling": {
+        "type": "Direct",
+        "requested": "[10.38.0.16364, )",
+        "resolved": "10.38.0.16364",
+        "contentHash": "Jwi5+2DkAuyTDQcDjAjRkzyz3LlLbkNdKF1/uqb55iTViTKYxQqm0pSQMIo66Be6Pd5usUzxEwCGn8dj/umjRg=="
+      },
+      "StyleCop.Analyzers": {
+        "type": "Direct",
+        "requested": "[1.3.180, )",
+        "resolved": "1.3.180",
+        "contentHash": "/TDyrO3tUJOsnyTazvaX+qwwBt4aixQLNLtxmkyWQZE94IOZ9PnClHrwKUVn/NSXdXUUWrKMHTtlxUkZ1F8JWg=="
+      }
+    }
   }
 }
