@@ -1965,7 +1965,7 @@
         "type": "Project",
         "dependencies": {
           "Newtonsoft.Json": "[13.0.4, )",
-          "SonarScanner.MSBuild.Common": "[12.2.0, )",
+          "SonarScanner.MSBuild.Common": "[12.3.0, )",
           "System.ValueTuple": "[4.6.2, )"
         }
       },
@@ -1978,7 +1978,7 @@
           "MSTest.TestFramework": "[4.5.2, )",
           "Microsoft.NET.Test.Sdk": "[18.13.0, )",
           "NSubstitute": "[6.2.0, )",
-          "SonarScanner.MSBuild.Common": "[12.2.0, )",
+          "SonarScanner.MSBuild.Common": "[12.3.0, )",
           "WireMock.Net": "[2.34.0, )",
           "altcover": "[9.1.2, )"
         }
@@ -3668,7 +3668,7 @@
         "type": "Project",
         "dependencies": {
           "Newtonsoft.Json": "[13.0.4, )",
-          "SonarScanner.MSBuild.Common": "[12.2.0, )",
+          "SonarScanner.MSBuild.Common": "[12.3.0, )",
           "System.ValueTuple": "[4.6.2, )"
         }
       },
@@ -3681,7 +3681,7 @@
           "MSTest.TestFramework": "[4.5.2, )",
           "Microsoft.NET.Test.Sdk": "[18.13.0, )",
           "NSubstitute": "[6.2.0, )",
-          "SonarScanner.MSBuild.Common": "[12.2.0, )",
+          "SonarScanner.MSBuild.Common": "[12.3.0, )",
           "WireMock.Net": "[2.34.0, )",
           "altcover": "[9.1.2, )"
         }
