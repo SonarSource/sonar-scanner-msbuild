@@ -264,8 +264,29 @@ jobs:
             powershell-core 7.5.4
           persist_github_token: false
 
+      - name: "TEMP SCAN4NET-1930 diagnostics: shim vs real dotnet"
+        shell: bash
+        run: |
+          set -x
+          command -v dotnet
+          readlink -f "$(command -v dotnet)"
+          mise which dotnet
+          echo "PATH=$PATH"
+          tmp=$(mktemp -d)
+          cat > "$tmp/noop.proj" <<'EOF'
+          <Project><Target Name="Noop"><Message Text="noop" Importance="high" /></Target></Project>
+          EOF
+          cd "$tmp"
+          time (dotnet --version | cat)
+          time ("$(mise which dotnet)" --version | cat)
+          time (dotnet msbuild noop.proj -t:Noop | cat)
+          time ("$(mise which dotnet)" msbuild noop.proj -t:Noop | cat)
+          time ("$(mise which dotnet)" msbuild noop.proj -t:Noop > out.txt)
+          time (DOTNET_CLI_TELEMETRY_OPTOUT=1 "$(mise which dotnet)" msbuild noop.proj -t:Noop | cat)
+
       - name: Make dotnet discoverable at the well-known Linux path
-        run: sudo ln -sfn "$(command -v dotnet)" /usr/local/bin/dotnet
+        # Link the real dotnet host, not the mise shim: every Tasks.IntegrationTest test spawns `dotnet msbuild` through this path.
+        run: sudo ln -sfn "$(mise which dotnet)" /usr/local/bin/dotnet
 
       - name: QA UTs
         uses: ./.github/actions/qa-unix
