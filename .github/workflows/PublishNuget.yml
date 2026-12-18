@@ -31,12 +31,20 @@ jobs:
     env:
       PACKAGE_NAME: sonar-scanner-${{ inputs.version }}.nupkg
     steps:
+      # Checkout first: the tool versions come from the repository's mise.toml and global.json.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Install tools
         uses: SonarSource/mise-action-wrapper@v2
+        env:
+          # Makes mise read the .NET SDK version from global.json, so it is not duplicated in mise.toml.
+          MISE_IDIOMATIC_VERSION_FILE_ENABLE_TOOLS: dotnet
         with:
-          tool_versions: |
-            dotnet 11.0.100
-            github-cli 2.92
+          install_args: dotnet github-cli
+          # The SDK version comes from global.json, which is not part of the wrapper's cache key: add it, so that an SDK bump creates a new cache entry.
+          cache_key_prefix: mise-${{ hashFiles('global.json') }}
           persist_github_token: false
 
       - name: Download release assets
