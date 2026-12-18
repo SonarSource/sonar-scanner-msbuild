@@ -15,6 +15,9 @@ concurrency:
 
 env:
   NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+  # The telemetry upload cannot reach its endpoint from the self-hosted runners, so every dotnet CLI invocation idles ~5-9 s before exiting.
+  # Tasks.IntegrationTest spawns `dotnet msbuild` once per test, which made "UTs Linux" ~15 min slower.
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
 
 jobs:
   version:
