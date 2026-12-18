@@ -15,6 +15,9 @@ concurrency:
 
 env:
   NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+  # The telemetry upload cannot reach its endpoint from the self-hosted runners, so every dotnet CLI invocation idles ~5-9 s before exiting.
+  # Tasks.IntegrationTest spawns `dotnet msbuild` once per test, which made "UTs Linux" ~15 min slower.
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
 
 jobs:
   version:
@@ -263,33 +266,6 @@ jobs:
             dotnet 11.0.100 10 9
             powershell-core 7.5.4
           persist_github_token: false
-
-      - name: "TEMP SCAN4NET-1930 diagnostics: shim vs real dotnet"
-        shell: bash
-        run: |
-          TIMEFORMAT='    -> real %R s, user %U s, sys %S s'
-          env | cut -d= -f1 | grep -i -E 'dotnet|nuget|msbuild|proxy|telemetry' | sort
-          tmp=$(mktemp -d)
-          cat > "$tmp/noop.proj" <<'EOF'
-          <Project><Target Name="Noop"><Message Text="noop" Importance="high" /></Target></Project>
-          EOF
-          cd "$tmp"
-          run() { echo "== $1"; shift; time ( "$@" ) || echo "    (exit $?)"; }
-          for i in 1 2 3; do run "version | pipe #$i" bash -c 'dotnet --version | cat > /dev/null'; done
-          for i in 1 2; do run "version > file #$i" bash -c 'dotnet --version > out.txt'; done
-          for i in 1 2; do run "version telemetry-off | pipe #$i" bash -c 'DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet --version | cat > /dev/null'; done
-          for i in 1 2; do run "msbuild | pipe #$i" bash -c 'dotnet msbuild noop.proj -t:Noop | cat > /dev/null'; done
-          for i in 1 2; do run "msbuild > file #$i" bash -c 'dotnet msbuild noop.proj -t:Noop > out.txt'; done
-          for i in 1 2; do run "msbuild telemetry-off | pipe #$i" bash -c 'DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet msbuild noop.proj -t:Noop | cat > /dev/null'; done
-          for i in 1 2; do run "msbuild nodeReuse:false | pipe #$i" bash -c 'dotnet msbuild noop.proj -t:Noop -nodeReuse:false | cat > /dev/null'; done
-          echo "== processes left behind"; ps -eo pid,ppid,etimes,args | grep -i -E 'dotnet|msbuild' | grep -v grep || true
-          if command -v strace > /dev/null; then
-            echo "== strace dotnet --version"
-            strace -f -tt -e trace=execve,clone,clone3,connect,exit_group -o strace.txt bash -c 'dotnet --version | cat > /dev/null' || true
-            grep -E 'execve|connect|exit_group|clone' strace.txt | cut -c1-220 | head -80
-          else
-            echo "strace not available"
-          fi
 
       - name: Make dotnet discoverable at the well-known Linux path
         run: sudo ln -sfn "$(command -v dotnet)" /usr/local/bin/dotnet
