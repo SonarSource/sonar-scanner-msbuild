@@ -16,7 +16,7 @@ on:
 jobs:
   its_windows:
     name: ${{ matrix.scenario }}
-    runs-on: warp-custom-dotnet-bubble-ci
+    runs-on: warp-custom-pr-576-dotnet-bubble-ci-v20261218094636
     permissions:
       id-token: write
       contents: read
