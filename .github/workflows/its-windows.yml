@@ -39,6 +39,13 @@ jobs:
             testInclude: "**/server/*"
             msbuildPathVar: MSBUILD_15_PATH
             jdkHomeVar: JAVA_HOME_21_X64
+          - scenario: DEV_MsBuild15
+            runnerName: control
+            runner: warp-custom-pr-577-dotnet-bubble-ci-v20261218132019
+            sqVersion: DEV
+            testInclude: "**/server/*"
+            msbuildPathVar: MSBUILD_15_PATH
+            jdkHomeVar: JAVA_HOME_21_X64
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
