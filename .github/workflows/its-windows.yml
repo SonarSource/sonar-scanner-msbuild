@@ -27,14 +27,14 @@ jobs:
         include:
           - scenario: DEV_MsBuild15
             runnerName: pr-605
-            runner: warp-custom-pr-605-dotnet-bubble-ci-v20261221114141
+            runner: warp-custom-pr-605-dotnet-bubble-ci-v20261221160954
             sqVersion: DEV
             testInclude: "**/server/*"
             msbuildPathVar: MSBUILD_15_PATH
             jdkHomeVar: JAVA_HOME_21_X64
           - scenario: DEV_MsBuild16
             runnerName: pr-605
-            runner: warp-custom-pr-605-dotnet-bubble-ci-v20261221114141
+            runner: warp-custom-pr-605-dotnet-bubble-ci-v20261221160954
             sqVersion: DEV
             testInclude: "**/server/*"
             msbuildPathVar: MSBUILD_16_PATH
@@ -151,6 +151,9 @@ jobs:
           $failedTimestampChains = @($timestampChains | Where-Object { $_ -match 'Call_CryptSvc_ADD_THIRD_PARTY_ROOT|800B0109' })
           "MSBuild.exe event 11 Symantec TimeStamping chains: $($timestampChains.Count)"
           "MSBuild.exe event 11 Symantec TimeStamping chains with ADD_THIRD_PARTY_ROOT or 800B0109: $($failedTimestampChains.Count)"
+          $cryptSvcCalls = @($timestampChains | ForEach-Object { [regex]::Matches($_, 'Call_CryptSvc_[A-Z_]+') | ForEach-Object Value } | Group-Object | ForEach-Object { "$($_.Name)=$($_.Count)" })
+          $cryptSvcChains = @($timestampChains | Where-Object { $_ -match 'Call_CryptSvc_' })
+          "MSBuild.exe event 11 Symantec TimeStamping chains with any CryptSvc call: $($cryptSvcChains.Count) $($cryptSvcCalls -join ' ')"
           $events | Where-Object { $_.ToXml() -match 'VeriSign Universal|3679CA35|Symantec SHA256 TimeStamping' } | Select-Object -Last 40 | ForEach-Object {
             $xml = $_.ToXml()
             $results = ([regex]::Matches($xml, '<Result value=.([0-9A-Fa-f]+).') | ForEach-Object { $_.Groups[1].Value }) -join ','
