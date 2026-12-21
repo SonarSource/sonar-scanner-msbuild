@@ -25,6 +25,7 @@ import com.sonar.it.scanner.msbuild.utils.QualityProfile;
 import com.sonar.orchestrator.Orchestrator;
 import com.sonar.orchestrator.container.Edition;
 import com.sonar.orchestrator.locator.FileLocation;
+import java.util.UUID;
 import org.sonarqube.ws.client.HttpConnector;
 import org.sonarqube.ws.client.WsClientFactories;
 import org.sonarqube.ws.client.qualityprofiles.SearchRequest;
@@ -37,7 +38,8 @@ public class OrchestratorState {
 
   private final Orchestrator orchestrator;
   private volatile int usageCount;
-  private volatile boolean isStarted;
+  // Never reset, a failed startup should not be retried by the next test class. Only accessed under the lock.
+  private Throwable startupFailure;
   private String token;
 
   public OrchestratorState(Orchestrator orchestrator) {
@@ -47,29 +49,17 @@ public class OrchestratorState {
   public void startOnce() {
     synchronized (OrchestratorState.class) {
       usageCount += 1;
-      if (usageCount == 1) {
-        orchestrator.start();
-        var server = orchestrator.getServer();
-        for (var profile : QualityProfile.allProfiles()) {
-          server.restoreProfile(FileLocation.of(String.format("qualityProfiles/%s.xml", profile)));
+      // Fail fast without restarting the server, and propagate the original failure to every caller
+      if (startupFailure != null) {
+        throw new IllegalStateException("Previous OrchestratorState startup failed", startupFailure);
+      } else if (usageCount == 1) {
+        // Warmup failures are AssertionFailedError, hence AssertionError
+        try {
+          start();
+        } catch (RuntimeException | AssertionError e) {
+          startupFailure = e;
+          throw e;
         }
-        var wsClient = WsClientFactories.getDefault().newClient(HttpConnector.newBuilder().url(server.getUrl()).credentials("admin", "admin").build());
-        if (server.getEdition() == Edition.COMMUNITY || server.version().isGreaterThan(2026, 1)) {  // Sonar way comperhansive is available after 2026.1 LTA, somewhere from 2026.4.1+
-          for (var profile : wsClient.qualityprofiles().search(new SearchRequest()).getProfilesList()) {
-            if (profile.getName().equals("Sonar way comprehensive")) {
-              wsClient.qualityprofiles().setDefault(new SetDefaultRequest().setLanguage(profile.getLanguage()).setQualityProfile(profile.getName()));
-            }
-          }
-        }
-        token = wsClient
-          .userTokens()
-          .generate(new GenerateRequest().setName("ITs"))
-          .getToken();
-        // To avoid a race condition in scanner file cache mechanism we analyze single project before any test to populate the cache
-        analyzeEmptyProject();
-        isStarted = true;
-      } else if (!isStarted) {  // The second, third and any other caller should fail fast if something went wrong for the first one
-        throw new IllegalStateException("Previous OrchestratorState startup failed");
       }
     }
   }
@@ -79,9 +69,31 @@ public class OrchestratorState {
       usageCount -= 1;
       if (usageCount == 0) {
         orchestrator.stop();
-        isStarted = false;
       }
     }
+  }
+
+  private void start() {
+    orchestrator.start();
+    var server = orchestrator.getServer();
+    for (var profile : QualityProfile.allProfiles()) {
+      server.restoreProfile(FileLocation.of(String.format("qualityProfiles/%s.xml", profile)));
+    }
+    var wsClient = WsClientFactories.getDefault().newClient(HttpConnector.newBuilder().url(server.getUrl()).credentials("admin", "admin").build());
+    // Sonar way comperhansive is available after 2026.1 LTA, somewhere from 2026.4.1+
+    if (server.getEdition() == Edition.COMMUNITY || server.version().isGreaterThan(2026, 1)) {
+      for (var profile : wsClient.qualityprofiles().search(new SearchRequest()).getProfilesList()) {
+        if (profile.getName().equals("Sonar way comprehensive")) {
+          wsClient.qualityprofiles().setDefault(new SetDefaultRequest().setLanguage(profile.getLanguage()).setQualityProfile(profile.getName()));
+        }
+      }
+    }
+    token = wsClient
+      .userTokens()
+      .generate(new GenerateRequest().setName("ITs-" + UUID.randomUUID()))
+      .getToken();
+    // To avoid a race condition in scanner file cache mechanism we analyze single project before any test to populate the cache
+    analyzeEmptyProject();
   }
 
   public String token() {
@@ -93,10 +105,13 @@ public class OrchestratorState {
 
   private void analyzeEmptyProject() {
     ContextExtension.init("OrchestratorState.Startup." + Thread.currentThread().getName());
-    var result = AnalysisContext.forServer("Empty").runAnalysis();
-    assertTrue(result.begin().isSuccess(), "Orchestrator warmup failed - begin step");
-    assertTrue(result.build().isSuccess(), "Orchestrator warmup failed - build");
-    assertTrue(result.end().isSuccess(), "Orchestrator warmup failed - end step");
-    ContextExtension.cleanup();
+    try {
+      var result = AnalysisContext.forServer("Empty").runAnalysis();
+      assertTrue(result.begin().isSuccess(), "Orchestrator warmup failed - begin step");
+      assertTrue(result.build().isSuccess(), "Orchestrator warmup failed - build");
+      assertTrue(result.end().isSuccess(), "Orchestrator warmup failed - end step");
+    } finally {
+      ContextExtension.cleanup();
+    }
   }
 }
