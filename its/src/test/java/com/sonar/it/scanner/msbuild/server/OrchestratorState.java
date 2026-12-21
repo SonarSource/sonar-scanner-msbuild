@@ -110,6 +110,7 @@ public class OrchestratorState {
       assertTrue(result.begin().isSuccess(), "Orchestrator warmup failed - begin step");
       assertTrue(result.build().isSuccess(), "Orchestrator warmup failed - build");
       assertTrue(result.end().isSuccess(), "Orchestrator warmup failed - end step");
+      assertTrue(false, "DO NOT MERGE: forced warmup failure to validate SCAN4NET-1947");
     } catch (RuntimeException | AssertionError e) {
       cleanupAfterFailure(e);
       throw e;
