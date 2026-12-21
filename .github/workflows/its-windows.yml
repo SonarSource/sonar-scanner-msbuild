@@ -27,14 +27,14 @@ jobs:
         include:
           - scenario: DEV_MsBuild15
             runnerName: pr-605
-            runner: warp-custom-pr-605-dotnet-bubble-ci-v20261221094726
+            runner: warp-custom-pr-605-dotnet-bubble-ci-v20261221114141
             sqVersion: DEV
             testInclude: "**/server/*"
             msbuildPathVar: MSBUILD_15_PATH
             jdkHomeVar: JAVA_HOME_21_X64
           - scenario: DEV_MsBuild16
             runnerName: pr-605
-            runner: warp-custom-pr-605-dotnet-bubble-ci-v20261221094726
+            runner: warp-custom-pr-605-dotnet-bubble-ci-v20261221114141
             sqVersion: DEV
             testInclude: "**/server/*"
             msbuildPathVar: MSBUILD_16_PATH
@@ -146,11 +146,14 @@ jobs:
           '## CAPI2 operational events mentioning the VeriSign Universal Root or Symantec timestamping'
           $events = Get-WinEvent -LogName Microsoft-Windows-CAPI2/Operational -ErrorAction SilentlyContinue
           "total CAPI2 events: $($events.Count)"
-          $failedTimestampChains = @($events | Where-Object { $_.Id -eq 11 } | Where-Object { $xml = $_.ToXml(); $xml -match 'ProcessName="MSBuild\.exe"' -and $xml -match 'Symantec SHA256 TimeStamping' -and $xml -match 'Call_CryptSvc_ADD_THIRD_PARTY_ROOT|800B0109' })
+          # CAPI2 XML uses single-quoted attributes, so match either quote
+          $timestampChains = @($events | Where-Object { $_.Id -eq 11 } | ForEach-Object { $_.ToXml() } | Where-Object { $_ -match 'ProcessName=.MSBuild\.exe.' -and $_ -match 'Symantec SHA256 TimeStamping' })
+          $failedTimestampChains = @($timestampChains | Where-Object { $_ -match 'Call_CryptSvc_ADD_THIRD_PARTY_ROOT|800B0109' })
+          "MSBuild.exe event 11 Symantec TimeStamping chains: $($timestampChains.Count)"
           "MSBuild.exe event 11 Symantec TimeStamping chains with ADD_THIRD_PARTY_ROOT or 800B0109: $($failedTimestampChains.Count)"
           $events | Where-Object { $_.ToXml() -match 'VeriSign Universal|3679CA35|Symantec SHA256 TimeStamping' } | Select-Object -Last 40 | ForEach-Object {
             $xml = $_.ToXml()
-            $results = ([regex]::Matches($xml, '<Result value="([0-9A-Fa-f]+)"') | ForEach-Object { $_.Groups[1].Value }) -join ','
+            $results = ([regex]::Matches($xml, '<Result value=.([0-9A-Fa-f]+).') | ForEach-Object { $_.Groups[1].Value }) -join ','
             $urls = ([regex]::Matches($xml, '<URL[^>]*>([^<]+)</URL>') | ForEach-Object { $_.Groups[1].Value }) -join ' '
             $errors = ([regex]::Matches($xml, '<TrustStatus>.*?</TrustStatus>') | Select-Object -First 1 | ForEach-Object { $_.Value -replace '<[^>]+>', ' ' -replace '\s+', ' ' })
             "$($_.TimeCreated.ToString('o')) id=$($_.Id) level=$($_.Level) result=$results urls=$urls trust=$errors"
