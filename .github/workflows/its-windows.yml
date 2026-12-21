@@ -26,25 +26,18 @@ jobs:
       matrix:
         include:
           - scenario: DEV_MsBuild15
-            runnerName: pr
-            runner: warp-custom-pr-576-dotnet-bubble-ci-v20261218094636
+            runnerName: pr-605
+            runner: warp-custom-pr-605-dotnet-bubble-ci-v20261221094726
             sqVersion: DEV
             testInclude: "**/server/*"
             msbuildPathVar: MSBUILD_15_PATH
             jdkHomeVar: JAVA_HOME_21_X64
-          - scenario: DEV_MsBuild15
-            runnerName: prod
-            runner: warp-custom-dotnet-bubble-ci
+          - scenario: DEV_MsBuild16
+            runnerName: pr-605
+            runner: warp-custom-pr-605-dotnet-bubble-ci-v20261221094726
             sqVersion: DEV
             testInclude: "**/server/*"
-            msbuildPathVar: MSBUILD_15_PATH
-            jdkHomeVar: JAVA_HOME_21_X64
-          - scenario: DEV_MsBuild15
-            runnerName: control
-            runner: warp-custom-pr-577-dotnet-bubble-ci-v20261218132019
-            sqVersion: DEV
-            testInclude: "**/server/*"
-            msbuildPathVar: MSBUILD_15_PATH
+            msbuildPathVar: MSBUILD_16_PATH
             jdkHomeVar: JAVA_HOME_21_X64
     steps:
       - name: Checkout
@@ -97,7 +90,7 @@ jobs:
       - name: NET-5412 diagnostics before ITs
         shell: powershell
         run: |
-          wevtutil sl Microsoft-Windows-CAPI2/Operational /e:true /ms:209715200
+          wevtutil sl Microsoft-Windows-CAPI2/Operational /e:true /ms:1073741824
           $universalRoot = '3679CA35668772304D30A5FB873B0FA77BB70D54'
           "VeriSign Universal Root LocalMachine=$(Test-Path "Cert:\LocalMachine\Root\$universalRoot") CurrentUser=$(Test-Path "Cert:\CurrentUser\Root\$universalRoot")"
           $sync = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\SystemCertificates\AuthRoot\AutoUpdate'
@@ -153,6 +146,8 @@ jobs:
           '## CAPI2 operational events mentioning the VeriSign Universal Root or Symantec timestamping'
           $events = Get-WinEvent -LogName Microsoft-Windows-CAPI2/Operational -ErrorAction SilentlyContinue
           "total CAPI2 events: $($events.Count)"
+          $failedTimestampChains = @($events | Where-Object { $_.Id -eq 11 } | Where-Object { $xml = $_.ToXml(); $xml -match 'ProcessName="MSBuild\.exe"' -and $xml -match 'Symantec SHA256 TimeStamping' -and $xml -match 'Call_CryptSvc_ADD_THIRD_PARTY_ROOT|800B0109' })
+          "MSBuild.exe event 11 Symantec TimeStamping chains with ADD_THIRD_PARTY_ROOT or 800B0109: $($failedTimestampChains.Count)"
           $events | Where-Object { $_.ToXml() -match 'VeriSign Universal|3679CA35|Symantec SHA256 TimeStamping' } | Select-Object -Last 40 | ForEach-Object {
             $xml = $_.ToXml()
             $results = ([regex]::Matches($xml, '<Result value="([0-9A-Fa-f]+)"') | ForEach-Object { $_.Groups[1].Value }) -join ','
@@ -166,7 +161,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: capi2-${{ matrix.runnerName }}
+          name: capi2-${{ matrix.scenario }}-${{ matrix.runnerName }}
           path: ${{ runner.temp }}/capi2.evtx
 
       - name: Publish IT results
