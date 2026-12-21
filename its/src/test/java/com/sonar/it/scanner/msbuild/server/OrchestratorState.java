@@ -110,8 +110,19 @@ public class OrchestratorState {
       assertTrue(result.begin().isSuccess(), "Orchestrator warmup failed - begin step");
       assertTrue(result.build().isSuccess(), "Orchestrator warmup failed - build");
       assertTrue(result.end().isSuccess(), "Orchestrator warmup failed - end step");
-    } finally {
+    } catch (RuntimeException | AssertionError e) {
+      cleanupAfterFailure(e);
+      throw e;
+    }
+    ContextExtension.cleanup();
+  }
+
+  // A cleanup failure must not replace the warmup failure, which is the one reported to every test class
+  private static void cleanupAfterFailure(Throwable failure) {
+    try {
       ContextExtension.cleanup();
+    } catch (RuntimeException e) {
+      failure.addSuppressed(e);
     }
   }
 }
