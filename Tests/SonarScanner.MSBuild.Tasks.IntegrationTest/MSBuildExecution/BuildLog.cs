@@ -19,6 +19,7 @@
  */
 
 using Microsoft.Build.Logging.StructuredLogger;
+using BinlogConstructor = Microsoft.Build.Logging.StructuredLogger.StructuredLogger;
 using Property = Microsoft.Build.Logging.StructuredLogger.Property;
 using Task = Microsoft.Build.Logging.StructuredLogger.Task;
 
@@ -42,7 +43,7 @@ public class BuildLog
     public BuildLog(string filePath)
     {
         var successSet = false;
-        var root = BinaryLog.ReadBuild(filePath);
+        var root = ReadBuild(filePath);
         root.VisitAllChildren<Build>(ProcessBuild);
         root.VisitAllChildren<Target>(ProcessTarget);
         root.VisitAllChildren<Task>(x => tasks.Add(x.Name));
@@ -112,6 +113,37 @@ public class BuildLog
 
     public IEnumerable<BuildItem> GetItem(string itemName) =>
         items.TryGetValue(itemName, out var values) ? values : Enumerable.Empty<BuildItem>();
+
+    /// <summary>
+    /// Equivalent of <see cref="BinaryLog.ReadBuild(string)"/> that never runs two background tasks of the reader at the same time.
+    /// BinaryLog.ReadBuild fills the property folders in parallel from shared dictionaries. ArrayDictionary.Sort() marks a dictionary as sorted before sorting it,
+    /// so another task can enumerate it while it is being sorted, and properties randomly end up with the value of another property.
+    /// </summary>
+    private Build ReadBuild(string filePath)
+    {
+        BinlogConstructor.SaveLogToDisk = false;
+        var reader = new BinLogReader();
+        var constructor = new BinlogConstructor { Parameters = "build.buildlog" };  // The parameter is mandatory, but the file is not written.
+        constructor.Initialize(reader);
+        var build = constructor.Construction.Build;
+        reader.OnFileFormatVersionRead += x =>
+        {
+            build.FileFormatVersion = x;
+            build.StringTable.NormalizeLineEndings = false;
+            build.StringTable.HasDeduplicatedStrings = true;
+        };
+        reader.OnException += x => Errors.Add($"Error when reading the file: {x}");
+        reader.RecoverableReadError += x => Warnings.Add($"Skipped some data unknown to this version of StructuredLogger: {x.GetFormattedMessage()}");
+        reader.AnyEventRaised += (_, _) => build.WaitForBackgroundTasks();          // Raised after the constructor has handled the event and started its background task.
+        reader.Replay(filePath);
+        constructor.Shutdown();
+        build.WaitForBackgroundTasks();
+        if (reader.HasEncounteredTruncation)
+        {
+            Errors.Add("The binlog is truncated.");
+        }
+        return build;
+    }
 }
 
 public class BuildItem
