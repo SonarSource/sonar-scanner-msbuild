@@ -47,7 +47,11 @@ public static class BuildRunner
             projectFile,
             "/bl:" + binaryLogPath,
             // The projects must not inherit Tests/Directory.Build.targets, regardless of where they are located.
-            "/p:ImportDirectoryBuildTargets=false"
+            "/p:ImportDirectoryBuildTargets=false",
+            // The projects must not import the user-level ImportBefore/ImportAfter targets: TargetsInstallerTests writes there while these builds run in parallel,
+            // so the builds would pick up its dummy targets, and their reads block its writes on Unix (FileShare is enforced via flock).
+            "/p:ImportUserLocationsByWildcardBeforeMicrosoftCommonTargets=false",
+            "/p:ImportUserLocationsByWildcardAfterMicrosoftCommonTargets=false"
         ];
         Console.WriteLine("Project Directory: " + projectDir);
 
