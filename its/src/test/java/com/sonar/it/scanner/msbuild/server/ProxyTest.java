@@ -24,7 +24,6 @@ import com.sonar.it.scanner.msbuild.utils.ContextExtension;
 import com.sonar.it.scanner.msbuild.utils.ProxyAuthenticator;
 import com.sonar.it.scanner.msbuild.utils.QualityProfile;
 import com.sonar.it.scanner.msbuild.utils.TestUtils;
-import com.sonar.orchestrator.util.NetworkUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -110,8 +109,6 @@ class ProxyTest {
   }
 
   private static void startProxy(boolean needProxyAuth) throws Exception {
-    httpProxyPort = NetworkUtils.getNextAvailablePort(NetworkUtils.getLocalhost());
-
     // Setup Threadpool
     QueuedThreadPool threadPool = new QueuedThreadPool();
     threadPool.setMaxThreads(500);
@@ -130,10 +127,12 @@ class ProxyTest {
     server.setHandler(handlers);
 
     ServerConnector http = new ServerConnector(server, new HttpConnectionFactory(httpConfig));
-    http.setPort(httpProxyPort);
+    // The OS assigns a free port while binding. Picking one upfront is racy, another process can take it before we bind.
+    http.setPort(0);
     server.addConnector(http);
 
     server.start();
+    httpProxyPort = http.getLocalPort();
   }
 
   private static ServletContextHandler proxyHandler(boolean needProxyAuth) {
