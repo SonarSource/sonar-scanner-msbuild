@@ -114,10 +114,13 @@ jobs:
 
       - name: Install tools
         uses: SonarSource/mise-action-wrapper@v2
+        env:
+          # Makes mise read the .NET SDK version from global.json, so it is not duplicated in mise.toml.
+          MISE_IDIOMATIC_VERSION_FILE_ENABLE_TOOLS: dotnet
         with:
-          tool_versions: |
-            powershell-core 7.6.1
-            dotnet 11.0.100
+          install_args: powershell-core dotnet
+          # The SDK version comes from global.json, which is not part of the wrapper's cache key: add it, so that an SDK bump creates a new cache entry.
+          cache_key_prefix: mise-${{ hashFiles('global.json') }}
           persist_github_token: false
 
       - name: Normalize version to X.Y.Z
