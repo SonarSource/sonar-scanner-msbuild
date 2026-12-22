@@ -19,12 +19,10 @@
  */
 package com.sonar.it.scanner.msbuild.utils;
 
-import com.sonar.orchestrator.util.NetworkUtils;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.net.InetAddress;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import org.eclipse.jetty.ee10.proxy.ProxyServlet;
@@ -74,10 +72,6 @@ public class HttpsReverseProxy implements AutoCloseable {
 
   // https://github.com/SonarSource/sonar-scanner-java-library/blob/6f65b90dad474521e0711f80b637a1ebe6c7c493/its/it-tests/src/test/java/com/sonar/scanner/lib/it/SSLTest.java#L99-L159
   public void start() throws Exception {
-    int httpPort = NetworkUtils.getNextAvailablePort(InetAddress.getLocalHost());
-    httpsPort = NetworkUtils.getNextAvailablePort(InetAddress.getLocalHost());
-    LOG.info("Starting HTTPS reverse proxy on port {}", httpsPort);
-
     // Setup Threadpool
     QueuedThreadPool threadPool = new QueuedThreadPool();
     threadPool.setMaxThreads(500);
@@ -86,8 +80,6 @@ public class HttpsReverseProxy implements AutoCloseable {
 
     // HTTP Configuration
     HttpConfiguration httpConfig = new HttpConfiguration();
-    httpConfig.setSecureScheme("https");
-    httpConfig.setSecurePort(httpsPort);
     httpConfig.setSendServerVersion(true);
     httpConfig.setSendDateHeader(false);
 
@@ -95,10 +87,6 @@ public class HttpsReverseProxy implements AutoCloseable {
     var handlers = new Handler.Sequence();
     handlers.setHandlers(new Handler[]{proxyHandler(), new DefaultHandler()});
     server.setHandler(handlers);
-
-    ServerConnector http = new ServerConnector(server, new HttpConnectionFactory(httpConfig));
-    http.setPort(httpPort);
-    server.addConnector(http);
 
     Path serverKeyStore = Paths.get(keystorePath).toAbsolutePath();
     assertThat(serverKeyStore).exists();
@@ -117,17 +105,16 @@ public class HttpsReverseProxy implements AutoCloseable {
       "SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA",
       "SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA");
 
-    // SSL HTTP Configuration
-    HttpConfiguration httpsConfig = new HttpConfiguration(httpConfig);
-
     // SSL Connector
     ServerConnector sslConnector = new ServerConnector(server,
       new SslConnectionFactory(sslContextFactory, HttpVersion.HTTP_1_1.asString()),
-      new HttpConnectionFactory(httpsConfig));
-    sslConnector.setPort(httpsPort);
+      new HttpConnectionFactory(httpConfig));
+    // The OS assigns a free port while binding. Picking one upfront is racy, another process can take it before we bind.
+    sslConnector.setPort(0);
     server.addConnector(sslConnector);
 
     server.start();
+    httpsPort = sslConnector.getLocalPort();
     LOG.info("HTTPS reverse proxy started on {}", getUrl());
   }
 
