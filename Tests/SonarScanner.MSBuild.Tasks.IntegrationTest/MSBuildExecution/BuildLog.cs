@@ -114,11 +114,7 @@ public class BuildLog
     public IEnumerable<BuildItem> GetItem(string itemName) =>
         items.TryGetValue(itemName, out var values) ? values : Enumerable.Empty<BuildItem>();
 
-    /// <summary>
-    /// Equivalent of <see cref="BinaryLog.ReadBuild(string)"/> that never runs two background tasks of the reader at the same time.
-    /// BinaryLog.ReadBuild fills the property folders in parallel from shared dictionaries. ArrayDictionary.Sort() marks a dictionary as sorted before sorting it,
-    /// so another task can enumerate it while it is being sorted, and properties randomly end up with the value of another property.
-    /// </summary>
+    // Workaround for https://github.com/KirillOsenkov/MSBuildStructuredLog/issues/987: BinaryLog.ReadBuild can mix up property values.
     private Build ReadBuild(string filePath)
     {
         BinlogConstructor.SaveLogToDisk = false;
