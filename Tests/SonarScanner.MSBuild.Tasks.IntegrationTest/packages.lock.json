@@ -58,9 +58,9 @@
       },
       "MSBuild.StructuredLogger": {
         "type": "Direct",
-        "requested": "[2.3.269, )",
-        "resolved": "2.3.269",
-        "contentHash": "m3mgwxcJ3cl8+FA8k99lwIjGybfJsDdcnkrVZheTyr/WQS+2DV55tgc7AQsBfOstJfNYNFXhBsXvi28fjAbD1Q==",
+        "requested": "[2.3.285, )",
+        "resolved": "2.3.285",
+        "contentHash": "bfosH8+2SX8MwzhXH1GKnVKL+kwmlchiRrGmK/7GgI2XiNxOoleb1zlnwSeU40w5c8tEitJgWgpdMEtFyt0N5g==",
         "dependencies": {
           "Microsoft.Build.Framework": "17.5.0",
           "Microsoft.Build.Utilities.Core": "17.5.0",
@@ -2154,9 +2154,9 @@
       },
       "MSBuild.StructuredLogger": {
         "type": "Direct",
-        "requested": "[2.3.269, )",
-        "resolved": "2.3.269",
-        "contentHash": "m3mgwxcJ3cl8+FA8k99lwIjGybfJsDdcnkrVZheTyr/WQS+2DV55tgc7AQsBfOstJfNYNFXhBsXvi28fjAbD1Q==",
+        "requested": "[2.3.285, )",
+        "resolved": "2.3.285",
+        "contentHash": "bfosH8+2SX8MwzhXH1GKnVKL+kwmlchiRrGmK/7GgI2XiNxOoleb1zlnwSeU40w5c8tEitJgWgpdMEtFyt0N5g==",
         "dependencies": {
           "Microsoft.Build.Framework": "17.5.0",
           "Microsoft.Build.Utilities.Core": "17.5.0"
