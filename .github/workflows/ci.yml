@@ -114,7 +114,7 @@ jobs:
       # We can't use Azure Artifact Signing for NuGets: https://github.com/NuGet/NuGetGallery/issues/10027
       - name: Sign NuGet package
         if: needs.version.outputs.IS_RELEASE_BRANCH == 'true'
-        uses: SonarSource/core-languages-tooling-public/dotnet_pipeline/digicert-sign@master
+        uses: SonarSource/analysis-platform-tooling-public/dotnet_pipeline/digicert-sign@master
         with:
           files: ${{ env.PACKAGING_BINARIES_NUGET }}/dotnet-sonarscanner*.nupkg
 
@@ -438,7 +438,7 @@ jobs:
       id-token: write # required for vault-action-wrapper in the shared slack-notify action
     steps:
       - name: Slack Notification
-        uses: SonarSource/core-languages-tooling-public/common-actions/slack-notify@v1
+        uses: SonarSource/analysis-platform-tooling-public/common-actions/slack-notify@v1
         with:
           slack-channel: squad-dotnet-notifs
           branch-patterns: ${{ format('{0},branch-*,dogfood-*', github.event.repository.default_branch || 'master') }}
