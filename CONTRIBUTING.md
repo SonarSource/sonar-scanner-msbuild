@@ -37,7 +37,7 @@ Before submitting the PR, make sure all tests are passing (all checks must be gr
     1. `ARTIFACTORY_USER`: your repox.jfrog username (see e.g. `orchestrator.properties`)
     1. `ARTIFACTORY_PASSWORD`: the identity token for repox.jfrog
 
-    `NuGet.Config` points at https://repox.sonar.build, which is only reachable from the internal network (Cloudflare WARP).
+    `NuGet.Config` points at https://repox.sonar.build. Turn on Cloudflare WARP on your machine to reach it.
 
 - If you are an external contributor you'll have to delete the `NuGet.config` file.
 
