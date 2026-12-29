@@ -58,12 +58,9 @@ runs:
         secrets: |
           development/github/token/licenses-ro token | GH_LICENSES_TOKEN;
 
-    # Points NuGet.Config (copied into the IT projects) at Repox and exports ARTIFACTORY_USER / ARTIFACTORY_PASSWORD.
-    # The default Repox URL is the production Edge on self-hosted runners and SaaS on GitHub-hosted macOS.
+    # NuGet.Config is copied into the IT projects, so this must run before the ITs.
     - name: Config NuGet
-      uses: SonarSource/ci-github-actions/config-nuget@v2
-      with:
-        artifactory-reader-role: private-reader
+      uses: ./.github/actions/config-nuget
 
     - name: Configure Maven
       uses: SonarSource/ci-github-actions/config-maven@v2

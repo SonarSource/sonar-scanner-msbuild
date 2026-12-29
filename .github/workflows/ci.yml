@@ -191,7 +191,7 @@ jobs:
           path: ${{ runner.temp }}/S4NET
           key: s4net-${{ runner.os }}-${{ env.CACHE_DATE }}
 
-      # NuGet.Config was rewritten by config-nuget in the Prepare step, so this resolves through Repox Edge.
+      # NuGet.Config points at the Repox Edge. config-nuget exported its credentials in the Prepare step.
       - name: Install SonarScanner for .NET
         if: steps.s4net-cache.outputs.cache-hit != 'true'
         run: dotnet tool update dotnet-sonarscanner --tool-path "$env:RUNNER_TEMP/S4NET" --configfile "NuGet.Config"

@@ -165,7 +165,7 @@ jobs:
           secrets: |
             development/github/token/licenses-ro token | GH_LICENSES_TOKEN;
 
-      # Points NuGet.Config (copied into the IT projects) at the Edge and exports ARTIFACTORY_USER / ARTIFACTORY_PASSWORD.
+      # Exports ARTIFACTORY_USER / ARTIFACTORY_PASSWORD for NuGet.Config (copied into the IT projects).
       - name: Config NuGet
         uses: SonarSource/ci-github-actions/config-nuget@v2
         with:

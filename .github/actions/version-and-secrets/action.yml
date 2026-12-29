@@ -21,9 +21,5 @@ runs:
         BUILD_SOURCEVERSION:    ${{ github.sha }}
       run: ${{ runner.os == 'Windows' && 'powershell' || 'pwsh' }} -File ./scripts/set-version-ci.ps1
 
-    # Points NuGet.Config at Repox and exports ARTIFACTORY_USER / ARTIFACTORY_PASSWORD for its credentials.
-    # The default Repox URL is the production Edge on self-hosted runners and SaaS on GitHub-hosted macOS.
     - name: Config NuGet
-      uses: SonarSource/ci-github-actions/config-nuget@v2
-      with:
-        artifactory-reader-role: private-reader
+      uses: ./.github/actions/config-nuget
