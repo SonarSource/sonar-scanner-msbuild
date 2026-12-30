@@ -22,6 +22,13 @@
       "enabled": false
     },
     {
+      "description": "NET-5536: JGit 8 is compiled for Java 25, but the ITs build and run on Java 17 and 21. Remove once the ITs move to Java 25",
+      "matchPackageNames": [
+        "org.eclipse.jgit:org.eclipse.jgit"
+      ],
+      "allowedVersions": "<8"
+    },
+    {
       "description": "Refresh NuGet lockfiles with .NET 11 after dependency updates",
       "matchManagers": [
         "nuget"
