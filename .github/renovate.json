@@ -42,6 +42,16 @@
           "**/packages.lock.json"
         ]
       }
+    },
+    {
+      "description": "Only propose Java LTS releases (Adoptium marks them with a .LTS suffix): SonarQube Server runs only on LTS Java",
+      "matchManagers": [
+        "mise"
+      ],
+      "matchDepNames": [
+        "java"
+      ],
+      "allowedVersions": "/\\.LTS$/"
     }
   ]
 }

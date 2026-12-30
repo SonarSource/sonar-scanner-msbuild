@@ -1,0 +1,17 @@
+# The one place that declares the versions of the tools CI installs through SonarSource/mise-action-wrapper.
+# Each workflow step installs only the tools it needs, through the wrapper's install_args input.
+# The .NET SDK is not declared here: mise reads it from global.json (MISE_IDIOMATIC_VERSION_FILE_ENABLE_TOOLS=dotnet).
+
+# Some test jobs also need older .NET SDKs side by side with the global.json one.
+# A `dotnet` entry here would replace the global.json version instead of adding to it, so they use an alias of the same backend.
+# mise installs them into the same shared DOTNET_ROOT, where the dotnet muxer finds them.
+[tool_alias]
+dotnet-side-by-side = "core:dotnet"
+
+[tools]
+dotnet-side-by-side = ["10", "9", "8"]
+github-cli = "2.106.1"
+java = "temurin-21"
+maven = "3.9.15"
+node = "24"
+powershell-core = "7.6.1"
