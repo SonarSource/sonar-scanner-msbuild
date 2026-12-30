@@ -191,7 +191,7 @@ jobs:
           path: ${{ runner.temp }}/S4NET
           key: s4net-${{ runner.os }}-${{ env.CACHE_DATE }}
 
-      # NuGet.Config was rewritten by config-nuget in the Prepare step, so this resolves through Repox Edge.
+      # NuGet.Config points at the Repox Edge. config-nuget exported its credentials in the Prepare step.
       - name: Install SonarScanner for .NET
         if: steps.s4net-cache.outputs.cache-hit != 'true'
         run: dotnet tool update dotnet-sonarscanner --tool-path "$env:RUNNER_TEMP/S4NET" --configfile "NuGet.Config"
@@ -301,6 +301,10 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref_name }}
 
+      # GitHub-hosted runners can't reach the Edge, and config-nuget doesn't switch NuGet.Config back to SaaS.
+      - name: Use Repox SaaS in NuGet.Config
+        run: sed -i.bak 's#https://repox\.sonar\.build/#https://repox.jfrog.io/#' NuGet.Config
+
       - name: QA UTs
         uses: ./.github/actions/qa-unix
         with:
@@ -394,6 +398,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.head_ref || github.ref_name }}
+
+      # GitHub-hosted runners can't reach the Edge, and config-nuget doesn't switch NuGet.Config back to SaaS.
+      - name: Use Repox SaaS in NuGet.Config
+        run: sed -i.bak 's#https://repox\.sonar\.build/#https://repox.jfrog.io/#' NuGet.Config
 
       - name: Run ITs
         uses: ./.github/actions/its-unix

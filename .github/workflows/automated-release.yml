@@ -135,6 +135,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      - name: Config NuGet
+        uses: SonarSource/ci-github-actions/config-nuget@v2
+        with:
+          artifactory-reader-role: private-reader
+
       - name: Run version bump script
         shell: pwsh
         env:
